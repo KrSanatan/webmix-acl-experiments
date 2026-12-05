@@ -1,0 +1,104 @@
+{
+ "reversed_split": {
+  "GPT-2 LRR": {
+   "n": 787,
+   "auroc": 0.9881201550387597,
+   "wordcount_same_rows": 0.06844961240310078,
+   "cap_step3_matched_auroc": 0.9664291752203841,
+   "matched_n": 182,
+   "spearman_score_vs_length": 0.7123829558944054
+  },
+  "GPT-2 log-likelihood": {
+   "n": 787,
+   "auroc": 0.980826873385013,
+   "wordcount_same_rows": 0.06844961240310078,
+   "cap_step3_matched_auroc": 0.9623233908948194,
+   "matched_n": 182,
+   "spearman_score_vs_length": 0.6807210045632498
+  },
+  "GPT-2 log-rank": {
+   "n": 787,
+   "auroc": 0.9876485788113695,
+   "wordcount_same_rows": 0.06844961240310078,
+   "cap_step3_matched_auroc": 0.9700519260958821,
+   "matched_n": 182,
+   "spearman_score_vs_length": 0.6963857256668399
+  },
+  "RADAR (trained)": {
+   "n": 787,
+   "auroc": 0.7297674418604652,
+   "wordcount_same_rows": 0.06844961240310078,
+   "cap_step3_matched_auroc": 0.9596667069194542,
+   "matched_n": 182,
+   "spearman_score_vs_length": -0.0075748146146188125
+  }
+ },
+ "out_of_domain": {
+  "GPT-2 LRR": {
+   "n": 1478,
+   "auroc": 0.6642588495575222,
+   "wordcount_same_rows": 0.5482061209439527,
+   "cap_step3_matched_auroc": 0.6545087901110782,
+   "matched_n": 1034,
+   "spearman_score_vs_length": 0.18200372710212323
+  },
+  "GPT-2 log-likelihood": {
+   "n": 1478,
+   "auroc": 0.7435527286135692,
+   "wordcount_same_rows": 0.5482061209439527,
+   "cap_step3_matched_auroc": 0.7450849080957317,
+   "matched_n": 1034,
+   "spearman_score_vs_length": 0.08990479571233348
+  },
+  "GPT-2 log-rank": {
+   "n": 1478,
+   "auroc": 0.7310389011799411,
+   "wordcount_same_rows": 0.5482061209439527,
+   "cap_step3_matched_auroc": 0.7297943424532997,
+   "matched_n": 1034,
+   "spearman_score_vs_length": 0.11905406907684961
+  },
+  "RADAR (trained)": {
+   "n": 1478,
+   "auroc": 0.7541085914454276,
+   "wordcount_same_rows": 0.5482061209439527,
+   "cap_step3_matched_auroc": 0.7822880851812084,
+   "matched_n": 1034,
+   "spearman_score_vs_length": -0.6237524146810519
+  }
+ },
+ "in_domain": {
+  "GPT-2 LRR": {
+   "n": 300,
+   "auroc": 0.5901809954751132,
+   "wordcount_same_rows": 0.9278280542986427,
+   "cap_step3_matched_auroc": 0.6372,
+   "matched_n": 100,
+   "spearman_score_vs_length": -0.10754779039721146
+  },
+  "GPT-2 log-likelihood": {
+   "n": 300,
+   "auroc": 0.668552036199095,
+   "wordcount_same_rows": 0.9278280542986427,
+   "cap_step3_matched_auroc": 0.7136,
+   "matched_n": 100,
+   "spearman_score_vs_length": -0.2000631131146441
+  },
+  "GPT-2 log-rank": {
+   "n": 300,
+   "auroc": 0.651131221719457,
+   "wordcount_same_rows": 0.9278280542986427,
+   "cap_step3_matched_auroc": 0.6928000000000001,
+   "matched_n": 100,
+   "spearman_score_vs_length": -0.17974759218326297
+  },
+  "RADAR (trained)": {
+   "n": 300,
+   "auroc": 0.9332126696832579,
+   "wordcount_same_rows": 0.9278280542986427,
+   "cap_step3_matched_auroc": 0.9304,
+   "matched_n": 100,
+   "spearman_score_vs_length": -0.6063981991763687
+  }
+ }
+}
