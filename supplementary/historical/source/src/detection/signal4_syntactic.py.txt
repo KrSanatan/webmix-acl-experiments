@@ -1,0 +1,145 @@
+import os
+import json
+import numpy as np
+import spacy
+from tqdm import tqdm
+
+# ── Config ────────────────────────────────────────────────
+BENCHMARK_PATH = "data/benchmark/webmix_collapse_v5_train.jsonl"
+OUTPUT_PATH    = "experiments/results/signal4_syntactic.jsonl"
+os.makedirs("experiments/results", exist_ok=True)
+
+print("=" * 60)
+print("SynDet-Lite — Signal 4: Syntactic Depth")
+print("=" * 60)
+
+print("\nLoading spaCy model...")
+nlp = spacy.load("en_core_web_sm")
+# Disable unused components for speed
+nlp.disable_pipes(["ner"])
+print("spaCy loaded.")
+
+# ── Feature Extractor ─────────────────────────────────────
+def get_tree_depth(token):
+    """Recursively compute depth of dependency parse tree."""
+    if not list(token.children):
+        return 0
+    return 1 + max(get_tree_depth(child) for child in token.children)
+
+def get_syntactic_features(text):
+    """
+    Measures variance in dependency parse tree depth.
+
+    Human text: HIGH variance in sentence complexity.
+                Mix of simple and complex sentences.
+    AI text:    LOW variance — syntactically uniform.
+                Models produce consistently medium-complexity sentences.
+    """
+    try:
+        # Limit text length for spaCy processing speed
+        doc = nlp(text[:2000])
+
+        sentences   = list(doc.sents)
+        if len(sentences) < 3:
+            return None
+
+        # ── Metric 1: Parse Tree Depth Variance ─────────────
+        # For each sentence, find its root and compute tree depth
+        depths = []
+        for sent in sentences:
+            root = [t for t in sent if t.dep_ == "ROOT"]
+            if root:
+                depth = get_tree_depth(root[0])
+                depths.append(depth)
+
+        if len(depths) < 2:
+            return None
+
+        depth_mean = float(np.mean(depths))
+        depth_var  = float(np.var(depths))
+
+        # ── Metric 2: Dependency Distance ───────────────────
+        # Average distance between dependent and head tokens
+        # Human: wider range of dependency distances
+        # AI: more local, shorter dependency arcs
+        dep_distances = []
+        for token in doc:
+            if token.dep_ != "ROOT":
+                dist = abs(token.i - token.head.i)
+                dep_distances.append(dist)
+
+        dep_dist_mean = float(np.mean(dep_distances)) if dep_distances else 0.0
+        dep_dist_var  = float(np.var(dep_distances))  if dep_distances else 0.0
+
+        # ── Metric 3: Sentence Length Variance ──────────────
+        # Human: high variance in sentence lengths
+        # AI: more uniform sentence lengths
+        sent_lengths = [len(list(sent)) for sent in sentences]
+        sent_len_var = float(np.var(sent_lengths))
+
+        return {
+            "syn_depth_mean":    depth_mean,
+            "syn_depth_var":     depth_var,
+            "syn_dep_dist_mean": dep_dist_mean,
+            "syn_sent_len_var":  sent_len_var,
+        }
+
+    except Exception as e:
+        return None
+
+# ── Process benchmark ─────────────────────────────────────
+print("\nLoading benchmark...")
+docs = []
+with open(BENCHMARK_PATH) as f:
+    for line in f:
+        docs.append(json.loads(line))
+print(f"Loaded {len(docs)} documents")
+print(f"Extracting syntactic features (spaCy CPU)...\n")
+
+results = []
+skipped = 0
+
+for doc in tqdm(docs, desc="Signal 4"):
+    features = get_syntactic_features(doc["text"])
+    if features is None:
+        skipped += 1
+        continue
+
+    result = {
+        "id":                  doc["id"],
+        "is_synthetic":        doc["is_synthetic"],
+        "generation":          doc["generation"],
+        "model":               doc.get("model", "human"),
+        "contamination_level": doc.get("contamination_level", 0.0),
+        "split":               doc.get("split", "unknown"),
+    }
+    result.update(features)
+    results.append(result)
+
+# ── Save ──────────────────────────────────────────────────
+with open(OUTPUT_PATH, "w") as f:
+    for r in results:
+        f.write(json.dumps(r) + "\n")
+
+print(f"\n✅ Processed : {len(results)} documents")
+print(f"⚠️  Skipped  : {skipped} documents")
+print(f"💾 Saved to  : {OUTPUT_PATH}")
+
+# ── Analysis ──────────────────────────────────────────────
+print("\n" + "=" * 60)
+print("Signal 4 Analysis — Human vs Synthetic")
+print("=" * 60)
+
+human_results = [r for r in results if not r["is_synthetic"]]
+synth_results = [r for r in results if r["is_synthetic"]]
+
+for feature in ["syn_depth_mean", "syn_depth_var", "syn_dep_dist_mean", "syn_sent_len_var"]:
+    h_vals = [r[feature] for r in human_results]
+    s_vals = [r[feature] for r in synth_results]
+    gap    = abs(np.mean(h_vals) - np.mean(s_vals))
+    print(f"\n{feature}:")
+    print(f"  Human    : mean={np.mean(h_vals):.4f}  std={np.std(h_vals):.4f}")
+    print(f"  Synthetic: mean={np.mean(s_vals):.4f}  std={np.std(s_vals):.4f}")
+    print(f"  Gap      : {gap:.4f}  {'✅ DISCRIMINATIVE' if gap > 0.1 else '⚠️ weak'}")
+
+print("\n✅ Signal 4 complete.")

@@ -1,0 +1,44 @@
+{
+  "auroc": 0.6483040000000001,
+  "bench": "data/ood_v2/ood_large_benchmark.jsonl",
+  "bench_sha256": "450197d923403fcdf913395500a121518e31e52aaf137b63304247c545882939",
+  "combined_from": [
+    "detectgpt_b100_shard0.json",
+    "detectgpt_b100_shard1.json",
+    "detectgpt_b100_shard2.json",
+    "detectgpt_b100_shard3.json"
+  ],
+  "device": "accelerator:0",
+  "devices": [
+    "accelerator:0",
+    "accelerator:1",
+    "accelerator:2",
+    "accelerator:3"
+  ],
+  "dtype": "torch.float32",
+  "environment": {
+    "numpy": "1.26.4",
+    "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.8.0"
+  },
+  "limitations": [
+    "The shipped 0.660 and 0.653 fixed no torch seed, so this run confirms an effect and its magnitude rather than regenerating those two values."
+  ],
+  "max_tokens": 256,
+  "method": "DetectGPT probability curvature (Mitchell et al. 2023)",
+  "metric_source": "verbatim copy of audit/scripts/detectgpt_configurable_scorer.py",
+  "n_docs": 500,
+  "n_perturb": 100,
+  "n_skipped": 0,
+  "n_synth": 250,
+  "per_document_file": "detectgpt_b100.jsonl",
+  "per_document_seeding": "sha256(seed:id)[:4], so a resumed run equals an uninterrupted one",
+  "perturber": "t5-small",
+  "runtime_seconds": 10916.9,
+  "score_orientation": "higher curvature z-score means synthetic",
+  "scorer": "gpt2",
+  "seed": 42,
+  "selection_rule": "seeded_class_balanced_draw",
+  "sharding": "4 shards over the sorted subset, one per accelerator. Per-document seeding makes each shard's scores identical to the same documents' scores in an unsharded run; combine_shards.py checked configuration agreement, disjoint ids and full coverage."
+}

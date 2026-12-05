@@ -1,0 +1,223 @@
+{
+  "analysis": "exact_text_duplicate_leakage_in_the_in_domain_set",
+  "cache_sha256": {
+    "signal1_perplexity.jsonl": "6765d9676b3fd702c6b4d3d143dd442a9dcb36b3bab97091d772f20a714f5d6b",
+    "signal2_lexical.jsonl": "41223f24a8bf4904206bd6998e1faf695c16e9396f897d265e67670b3afba4e9",
+    "signal3_burstiness.jsonl": "f12fa0c4f1d115e540f5f5f0e26e8ecb3ddeda375aa18b1e1075f53ae7c2b1dd",
+    "signal4_syntactic.jsonl": "04b55172169a3d98d8796ae030fc331eb1987dd8a98184037efa40d0aea1b0be",
+    "signal5_similarity.jsonl": "4422b033c4740556a7c1c7e27892bb8cbd58ebff2b38d697cec70d064b63ef7c"
+  },
+  "duplicate_groups_by_size": {
+    "2": 679
+  },
+  "duplicate_groups_mixing_labels": 0,
+  "duplicate_groups_split_across_folds_under_seed_grouping": 523,
+  "duplicate_rows_by_label": {
+    "human": 1358,
+    "synthetic": 0
+  },
+  "duplicate_text_groups": 679,
+  "environment": {
+    "numpy": "1.26.4",
+    "platform": "Linux-5.15.0-116-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12"
+  },
+  "example_duplicate_pairs": [
+    [
+      "c4_000000",
+      "c4_000000_human"
+    ],
+    [
+      "c4_000001",
+      "c4_000001_human"
+    ],
+    [
+      "c4_000003",
+      "c4_000003_human"
+    ],
+    [
+      "c4_000004",
+      "c4_000004_human"
+    ],
+    [
+      "c4_000005",
+      "c4_000005_human"
+    ]
+  ],
+  "limitations": [
+    "Duplicates are exact byte matches; near-duplicates and paraphrase overlap are not measured.",
+    "Features come from the packaged caches; this reproduces the CV protocol, not extraction.",
+    "StandardScaler is fitted on all rows before cross-validation, reproducing the original scripts. Gradient-boosted trees split on feature order, so this does not move AUROC.",
+    "The dedup protocol changes the evaluation set as well as the folds, so its AUROC and the other two are not measured on the same documents."
+  ],
+  "n_documents": 9462,
+  "n_synthetic": 4167,
+  "protocols": {
+    "dedup_seed_and_text": "One copy of each duplicated text dropped, then the merged grouping. Evaluated on fewer documents, so not the same evaluation set.",
+    "seed": "5-fold GroupKFold on the group derived from the document id, as shipped.",
+    "seed_and_text": "Same rows, but identical-text rows are merged into one group so a duplicate pair cannot straddle a fold boundary."
+  },
+  "results": {
+    "dedup_seed_and_text": {
+      "folds": [
+        {
+          "auroc": 0.9832516467393001,
+          "f1": 0.9223119950279677,
+          "n_synthetic_test": 824,
+          "n_test": 1757,
+          "precision": 0.9452229299363057,
+          "recall": 0.9004854368932039
+        },
+        {
+          "auroc": 0.9853924116424116,
+          "f1": 0.9356014580801945,
+          "n_synthetic_test": 832,
+          "n_test": 1757,
+          "precision": 0.9459459459459459,
+          "recall": 0.9254807692307693
+        },
+        {
+          "auroc": 0.9871617058854086,
+          "f1": 0.9329305135951662,
+          "n_synthetic_test": 837,
+          "n_test": 1757,
+          "precision": 0.9437652811735942,
+          "recall": 0.9223416965352449
+        },
+        {
+          "auroc": 0.9854405034324942,
+          "f1": 0.9409638554216867,
+          "n_synthetic_test": 836,
+          "n_test": 1756,
+          "precision": 0.9478155339805825,
+          "recall": 0.9342105263157895
+        },
+        {
+          "auroc": 0.9887466787298319,
+          "f1": 0.9403973509933775,
+          "n_synthetic_test": 838,
+          "n_test": 1756,
+          "precision": 0.9489671931956257,
+          "recall": 0.931980906921241
+        }
+      ],
+      "mean_auroc": 0.9859985892858895,
+      "mean_f1": 0.9344410346236784,
+      "mean_precision": 0.9463433768464107,
+      "mean_recall": 0.9228998671792497,
+      "n_documents": 8783,
+      "n_groups": 3970,
+      "pooled_oof_auroc": 0.9859780195054065,
+      "std_auroc": 0.0018509154667601647
+    },
+    "seed": {
+      "folds": [
+        {
+          "auroc": 0.985733792569344,
+          "f1": 0.928,
+          "n_synthetic_test": 834,
+          "n_test": 1893,
+          "precision": 0.9532237673830595,
+          "recall": 0.9040767386091128
+        },
+        {
+          "auroc": 0.9896785121477889,
+          "f1": 0.9430992736077481,
+          "n_synthetic_test": 834,
+          "n_test": 1893,
+          "precision": 0.9523227383863081,
+          "recall": 0.934052757793765
+        },
+        {
+          "auroc": 0.9885953374455733,
+          "f1": 0.9366626065773447,
+          "n_synthetic_test": 832,
+          "n_test": 1892,
+          "precision": 0.9493827160493827,
+          "recall": 0.9242788461538461
+        },
+        {
+          "auroc": 0.9893559632445272,
+          "f1": 0.9445460085313833,
+          "n_synthetic_test": 834,
+          "n_test": 1892,
+          "precision": 0.9603469640644362,
+          "recall": 0.9292565947242206
+        },
+        {
+          "auroc": 0.9883828885661914,
+          "f1": 0.9349544072948328,
+          "n_synthetic_test": 833,
+          "n_test": 1892,
+          "precision": 0.9470443349753694,
+          "recall": 0.9231692677070829
+        }
+      ],
+      "mean_auroc": 0.9883492987946848,
+      "mean_f1": 0.9374524592022618,
+      "mean_precision": 0.9524641041717112,
+      "mean_recall": 0.9229668409976055,
+      "n_documents": 9462,
+      "n_groups": 4632,
+      "pooled_oof_auroc": 0.9882907497711797,
+      "std_auroc": 0.0013915974675116447
+    },
+    "seed_and_text": {
+      "folds": [
+        {
+          "auroc": 0.9858399786212982,
+          "f1": 0.9278592375366569,
+          "n_synthetic_test": 874,
+          "n_test": 1893,
+          "precision": 0.9518652226233454,
+          "recall": 0.9050343249427918
+        },
+        {
+          "auroc": 0.984976323230488,
+          "f1": 0.9339853300733496,
+          "n_synthetic_test": 823,
+          "n_test": 1893,
+          "precision": 0.939729397293973,
+          "recall": 0.928311057108141
+        },
+        {
+          "auroc": 0.9870260703832279,
+          "f1": 0.9313253012048193,
+          "n_synthetic_test": 830,
+          "n_test": 1892,
+          "precision": 0.9313253012048193,
+          "recall": 0.9313253012048193
+        },
+        {
+          "auroc": 0.9887569225526115,
+          "f1": 0.9325980392156863,
+          "n_synthetic_test": 825,
+          "n_test": 1892,
+          "precision": 0.942998760842627,
+          "recall": 0.9224242424242424
+        },
+        {
+          "auroc": 0.9890926283530141,
+          "f1": 0.9342347879532883,
+          "n_synthetic_test": 815,
+          "n_test": 1892,
+          "precision": 0.9359605911330049,
+          "recall": 0.9325153374233128
+        }
+      ],
+      "mean_auroc": 0.987138384628128,
+      "mean_f1": 0.9320005391967602,
+      "mean_precision": 0.9403758546195539,
+      "mean_recall": 0.9239220526206615,
+      "n_documents": 9462,
+      "n_groups": 3970,
+      "pooled_oof_auroc": 0.9870257631514125,
+      "std_auroc": 0.0016007320628132816
+    }
+  },
+  "rows_dropped_by_dedup": 679,
+  "rows_in_a_duplicate_group": 1358,
+  "runtime_seconds": 2552.8,
+  "test_rows_with_an_exact_twin_in_their_training_fold": 1046,
+  "zero_substitutions_for_missing_or_nan": 0
+}

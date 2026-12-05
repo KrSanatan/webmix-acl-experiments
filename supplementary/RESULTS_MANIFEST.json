@@ -1,0 +1,961 @@
+{
+  "artifact": "WebMix-Collapse supplementary material",
+  "purpose": "Maps the benchmark-level numbers in the paper, and every historical result file the paper compares against, to the file it came from, the script that produces it, and how much confidence that file supports. The cross-detector and recomputation results are listed under experiments_results.",
+  "generated": "2026-09-25",
+  "how_to_read": "The paper quotes one in-domain basis throughout, 0.987, which is the component-grouped reading the shipped out-of-fold predictions give. Entries below that name a different protocol are the value that protocol produces, not the value the abstract quotes. Paper locations refer to the ICLR 2027 submission. {'evidence_status': 'Values produced by the audit scripts use the vocabulary defined in historical/provenance.json. Values inherited from the original experiments use the two keys below, which are specific to this manifest.', 'historical_summary_not_revalidated': 'Shipped from the original experiments as a summary. Its runner is preserved only as an inert copy under historical/source/, so the number is evidence of what was reported, not a reproduction of it.', 'corrected': 'The historical value is wrong or not reproducible. The paper reports a different number and says why; the original file is shipped so the correction can be checked.'}",
+  "corrections_to_historical_files": [
+    "In-domain AUROC: historical/results/ablation_results.json reports 0.981, which is not reproducible from the released caches under either fold rule (0.9883 grouped, 0.9880 ungrouped). The paper quotes 0.987.",
+    "OOD Binoculars: historical/results/binoculars_ood.json reports 0.378, from an implementation with an error in its cross-perplexity computation. Implemented as published, the same model pair gives 0.722.",
+    "The controlled splits are not disjoint: 773 of their 2,048 distinct documents appear in more than one split.",
+    "RoBERTa's overall OOD AUROC is 0.9475, which rounds to 0.947.",
+    "SynDet-Lite's shipped OOD predictions cover 1,428 documents and the learned detectors 1,478; the per-domain table gives each its own n.",
+    "CAP Step 4 on the shipped predictions: a figure of 0.92 has no retained computation behind it. The value is 0.97 with the word-count ratios of the full 1,478 rows and 0.96 with the ratios of the 1,428 rows those predictions cover, which is the value the paper prints.",
+    "Two original figures carried stale labels (0.981 for the full model, 0.992 for DBpedia's RoBERTa AUROC). The paper's figures are drawn by experiments/scripts/make_paper_figures.py from files in this archive."
+  ],
+  "entries": [
+    {
+      "claim": "Master corpus size",
+      "paper_location": "Section 3.2; Appendix R",
+      "value": {
+        "rows": 10668,
+        "valid": 10644,
+        "human": 5274,
+        "synthetic": 5370
+      },
+      "source_file": "data/benchmark/webmix_collapse_v5_master.jsonl",
+      "script": "python -m webmix audit",
+      "evidence_status": "local_cpu_reproduced",
+      "note": "24 rows fail the strict reader; they are the mojibake defect, not a schema disagreement."
+    },
+    {
+      "claim": "In-domain training pool",
+      "paper_location": "Section 3.2",
+      "value": {
+        "rows": 9512,
+        "valid": 9488,
+        "human": 5274,
+        "synthetic_generation_1": 4214
+      },
+      "source_file": "data/benchmark/webmix_collapse_v5_train.jsonl",
+      "script": "python -m webmix audit",
+      "evidence_status": "local_cpu_reproduced"
+    },
+    {
+      "claim": "Documents in the in-domain detection set",
+      "paper_location": "Section 5.1",
+      "value": 9462,
+      "source_file": "intersection of the five feature caches",
+      "script": "python -m webmix folds --cached-intersection",
+      "evidence_status": "local_cpu_reproduced",
+      "note": "Three caches cover all 9,512 rows; burstiness is missing 16 and syntactic 35, one row missing from both, so the intersection is 9,462."
+    },
+    {
+      "claim": "Synthetic documents per generation depth",
+      "paper_location": "Section 3.2; Appendices E and AA",
+      "value": {
+        "1": 4214,
+        "2": 296,
+        "3": 287,
+        "4": 287,
+        "5": 286
+      },
+      "source_file": "data/benchmark/webmix_collapse_v5_master.jsonl",
+      "script": "python -m webmix audit",
+      "evidence_status": "local_cpu_reproduced"
+    },
+    {
+      "claim": "Mean document length by generation depth",
+      "paper_location": "Section 5.4; Appendices E and AA",
+      "value": {
+        "1": 193,
+        "2": 142,
+        "3": 133,
+        "4": 128,
+        "5": 120
+      },
+      "source_file": "audit/results/corpus/depth_stats.json",
+      "script": "audit/scripts/corpus_depth_stats.py",
+      "evidence_status": "local_cpu_reproduced",
+      "note": "Reproduced from the released files: document counts, mean word counts and unique-word counts all match the published appendix table exactly. The unique-word column uses lowercased whitespace tokens, which the paper did not state and which the script now records."
+    },
+    {
+      "claim": "Seed corpus",
+      "paper_location": "Section 3.2",
+      "value": {
+        "rows": 2000,
+        "valid": 1992
+      },
+      "source_file": "data/seed/seed_corpus.jsonl",
+      "script": "python -m webmix audit",
+      "evidence_status": "local_cpu_reproduced"
+    },
+    {
+      "claim": "OOD evaluation set",
+      "paper_location": "Section 3.3; Appendix G",
+      "value": {
+        "rows": 1478,
+        "valid": 1469,
+        "human": 791,
+        "synthetic": 678
+      },
+      "source_file": "data/ood_v2/ood_large_benchmark.jsonl",
+      "script": "python -m webmix audit",
+      "evidence_status": "local_cpu_reproduced"
+    },
+    {
+      "claim": "Controlled splits are not disjoint",
+      "paper_location": "Appendix N",
+      "value": {
+        "rows_total": 3000,
+        "distinct_documents": 2048,
+        "in_more_than_one_split": 773,
+        "human": 688,
+        "synthetic": 85,
+        "pairwise_overlap_range": [
+          46,
+          120
+        ]
+      },
+      "source_file": "data/controlled_splits/*.jsonl",
+      "script": "python -m webmix audit",
+      "evidence_status": "local_cpu_reproduced",
+      "note": "The splits are not disjoint; Appendix N gives the overlap."
+    },
+    {
+      "claim": "Lineage of the split documents",
+      "paper_location": "Appendix N",
+      "value": {
+        "distinct_synthetic": 588,
+        "generation_1_also_in_pool": 376,
+        "generation_2_to_5_published_only_here": 212,
+        "per_depth": {
+          "2": 56,
+          "3": 53,
+          "4": 50,
+          "5": 53
+        }
+      },
+      "source_file": "data/controlled_splits/*.jsonl and data/benchmark/*.jsonl",
+      "script": "python -m webmix audit",
+      "evidence_status": "local_cpu_reproduced"
+    },
+    {
+      "claim": "SynDet-Lite in-domain AUROC",
+      "paper_location": "Abstract; Section 5.1 and its footnote",
+      "value": {
+        "mean": 0.9885168791079322,
+        "std": 0.0014451923987638198,
+        "protocol": "5-fold GroupKFold by seed id"
+      },
+      "source_file": "historical/results/classifier_results.json",
+      "script": "audit/scripts/ablation_grouped.py",
+      "evidence_status": "local_cpu_reproduced",
+      "note": "historical/results/ablation_results.json reports 0.981 for this cell, from ungrouped folds. The fold rule does not account for the gap: recomputing the ablation under both rules gives 0.9883 grouped and 0.9880 ungrouped, so 0.981 is not reproducible from the released caches. See the entry for the historical ablation file.",
+      "abstract_value": 0.987,
+      "abstract_value_basis": "component-grouped pooled out-of-fold, 0.98688; the mean-over-folds reading is 0.98711"
+    },
+    {
+      "claim": "SynDet-Lite in-domain F1, precision, recall",
+      "paper_location": "Appendix B",
+      "value": {
+        "f1": 0.9373766968168887,
+        "precision": 0.9495113946297847,
+        "recall": 0.9256055957247316
+      },
+      "source_file": "historical/results/classifier_results.json",
+      "script": "audit/scripts/ablation_grouped.py",
+      "evidence_status": "local_cpu_reproduced"
+    },
+    {
+      "claim": "Word-count-only baseline AUROC",
+      "paper_location": "Abstract; Section 5.2, Table 1",
+      "value": {
+        "logistic_regression": 0.9420553260802734,
+        "xgboost": 0.9458961273703623
+      },
+      "source_file": "historical/results/length_confound_analysis.json",
+      "script": "not retained",
+      "evidence_status": "historical_summary_not_revalidated",
+      "note": "The paper quotes the logistic-regression value, 0.942. The packaged CLI reproduces it: python -m webmix evaluate-cached gives a length-only mean fold AUROC of 0.94215 on the same 9,462 documents, against 0.94206 here. The original runner was not retained."
+    },
+    {
+      "claim": "Bigram entropy feature importance",
+      "paper_location": "Section 4; Appendix M",
+      "value": 0.33617261052131653,
+      "source_file": "historical/results/classifier_results.json",
+      "script": "audit/scripts/ablation_grouped.py",
+      "evidence_status": "local_cpu_reproduced"
+    },
+    {
+      "claim": "Strongest length correlations among the 19 features",
+      "paper_location": "Section 5.2; Appendix M",
+      "value": {
+        "lex_bigram_entropy": 0.9299442151424773,
+        "lex_ttr": -0.6736668064410624,
+        "lex_hapax_ratio": -0.5901342386743758,
+        "sim_compression_ratio": -0.5840652275220085
+      },
+      "source_file": "historical/results/length_confound_analysis.json",
+      "script": "not retained",
+      "evidence_status": "historical_summary_not_revalidated",
+      "note": "Pearson r against document word count."
+    },
+    {
+      "claim": "Fine-tuned transformer in-domain AUROC",
+      "paper_location": "Appendices B, H and I",
+      "value": {
+        "roberta_base_3fold": 0.9970575053706104,
+        "deberta_v3_base_5fold": 0.9973496180190106
+      },
+      "source_file": "historical/results/roberta_baseline/roberta_metrics.json and historical/results/deberta_results.json",
+      "script": "not retained",
+      "evidence_status": "historical_summary_not_revalidated",
+      "note": "RoBERTa used 3 grouped folds over 9,512 rows in 4,634 groups at max_length 128."
+    },
+    {
+      "claim": "SynDet-Lite OOD AUROC",
+      "paper_location": "Appendices D, V and W (the release's shipped predictions, printed beside the recomputation)",
+      "value": {
+        "auroc": 0.565766607952924,
+        "n": 1428,
+        "per_domain": {
+          "ag_news": 0.34534478466517304,
+          "amazon_reviews": 0.5884132705411876,
+          "dbpedia": 0.5343852459016394,
+          "imdb": 0.7455102040816327
+        }
+      },
+      "source_file": "historical/results/ood_eval_v2/ood_v2_summary.json",
+      "script": "not retained",
+      "evidence_status": "historical_summary_not_revalidated",
+      "note": "n is 1,428 rather than 1,478 because the feature extractor drops rows where a signal family fails; the transformer rows use all 1,478. These shipped predictions come from a second implementation of the nineteen features (Appendix V). The paper's 0.855 is the recomputation with the extractors that wrote the training caches, in experiments/results/recompute_syndet_ood.json.",
+      "abstract_value": 0.855,
+      "abstract_value_basis": "recomputed under the single feature implementation on the 1,074 rows it scores; the 0.566 recorded here is the shipped prediction file on 1,428 rows"
+    },
+    {
+      "claim": "RoBERTa OOD AUROC",
+      "paper_location": "Abstract; Section 5.5; Appendix D",
+      "value": {
+        "auroc": 0.9474907817109145,
+        "n": 1478
+      },
+      "source_file": "historical/results/ood_eval_v2/ood_v2_summary.json",
+      "script": "not retained",
+      "evidence_status": "historical_summary_not_revalidated"
+    },
+    {
+      "claim": "DeBERTa OOD AUROC",
+      "paper_location": "Appendices D and I",
+      "value": {
+        "auroc": 0.9720879424778761,
+        "ci95": [
+          0.963945968845498,
+          0.9795746726264408
+        ]
+      },
+      "source_file": "historical/results/deberta_results.json",
+      "script": "not retained",
+      "evidence_status": "historical_summary_not_revalidated"
+    },
+    {
+      "claim": "Ghostbuster-style baseline OOD AUROC",
+      "paper_location": "not reported in the paper",
+      "value": {
+        "logistic_regression": 0.6322769174041298,
+        "with_polynomial_features": 0.651072087020649
+      },
+      "source_file": "historical/results/ghostbuster_style_results.json",
+      "script": "not retained",
+      "evidence_status": "historical_summary_not_revalidated"
+    },
+    {
+      "claim": "Length-matched OOD control",
+      "paper_location": "Appendix Z, final paragraph",
+      "value": {
+        "unmatched": {
+          "n": 1478,
+          "auroc": 0.7704480088495576,
+          "human_mean_words": 124.75,
+          "synthetic_mean_words": 98.67846607669617
+        },
+        "length_matched": {
+          "n": 804,
+          "auroc": 0.7708225043934556,
+          "human_mean_words": 102.34328358208955,
+          "synthetic_mean_words": 103.24378109452736
+        }
+      },
+      "source_file": "historical/results/length_matched_ood_results.json",
+      "script": "not retained",
+      "evidence_status": "historical_summary_not_revalidated"
+    },
+    {
+      "claim": "Binoculars, first-run value",
+      "paper_location": "Appendix T",
+      "value": {
+        "in_domain": 0.4858987703840701,
+        "ood": 0.37826143067846607
+      },
+      "source_file": "historical/results/binoculars_baseline.json and historical/results/binoculars_ood.json",
+      "script": "not retained",
+      "evidence_status": "corrected",
+      "note": "Both came from an implementation with an error in its cross-perplexity computation. Implemented as published, with AUROC taken against the negated ratio, the same pair gives 0.722. Retained only so the correction is auditable."
+    },
+    {
+      "claim": "Binoculars corrected ladder, full OOD set",
+      "paper_location": "Section 5.5; Appendices T and U",
+      "value": {
+        "gpt2/gpt2-medium": 0.7219,
+        "gpt2-large/gpt2-xl": 0.7872,
+        "falcon-7b/falcon-7b-instruct": 0.8486,
+        "n": 1478
+      },
+      "source_file": "audit/results/binoculars/*_full1478.json",
+      "script": "audit/scripts/binoculars_scale_ladder.py",
+      "evidence_status": "mixed: local_cpu_deterministic (gpt2 pair), schema_variant_single_run (gpt2-large/xl), accelerator_single_run_not_retained (falcon)",
+      "note": "All three rungs score the same 1,478 documents. They were re-run with one score per document by experiments/scripts/binoculars_per_document.py: 0.7219487 (CPU float32, identical), 0.7871552 and 0.8486394 (accelerator float16), in experiments/results/raw/. The paper's cross-detector table is computed from those reruns."
+    },
+    {
+      "claim": "Binoculars corrected ladder, 500-document subset",
+      "paper_location": "Appendix T",
+      "value": {
+        "gpt2/gpt2-medium": 0.7742815187749109,
+        "gpt2-large/gpt2-xl": 0.8268,
+        "falcon-7b/falcon-7b-instruct": 0.8516,
+        "n": 500,
+        "n_synthetic": 227
+      },
+      "source_file": "audit/results/binoculars/*_subset500.json",
+      "script": "audit/scripts/binoculars_scale_ladder.py and binoculars_independent_verifier.py",
+      "evidence_status": "local_cpu_reproduced",
+      "note": "The 0.774 value was reproduced twice by two independent implementations. A first run reported 0.834 for this cell; it came from a runner revision edited later the same day and not retained, and it is kept under audit/results/binoculars/superseded/. This subset uses a class-proportional permutation, so it is not the same 500 documents as the DetectGPT and judge runs, which drew a class-balanced sample."
+    },
+    {
+      "claim": "DetectGPT AUROC",
+      "paper_location": "Appendices S and T",
+      "value": {
+        "in_domain": 0.6601279999999999,
+        "ood": 0.6525599999999999,
+        "n": 500,
+        "n_perturbations": 25,
+        "scorer": "gpt2 124M",
+        "perturber": "t5-small"
+      },
+      "source_file": "historical/results/detectgpt_baseline.json and historical/results/detectgpt_ood.json",
+      "script": "audit/scripts/detectgpt_configurable_scorer.py",
+      "evidence_status": "historical_summary_not_revalidated",
+      "note": "These two first-run values fixed no torch seed and the perturber samples, so they are not bit-reproducible. The runs the paper reports are in experiments/results/raw/: 25 perturbations, 0.6429, and the prescribed 100, 0.6483, on the same 500 documents with every document's perturbations seeded from its id."
+    },
+    {
+      "claim": "LLM-as-a-judge OOD AUROC",
+      "paper_location": "Appendix T",
+      "value": {
+        "auroc": 0.797296,
+        "judge_score_vs_word_count_pearson_r": -0.07604,
+        "model": "Qwen2.5-32B-Instruct",
+        "n": 500
+      },
+      "source_file": "audit/results/llm_judge/llm_judge_ood_500.json",
+      "script": "no runner retained",
+      "evidence_status": "accelerator_single_run_not_retained",
+      "note": "First run; its prompt and per-document scores were not retained. Two annotations inside the file are wrong: its shipped_context.detectgpt_ood value of 0.486 is the in-domain Binoculars number, and its claim of a shared balanced subset cannot hold for Binoculars, whose subset has 227 synthetic rows. The paper's judge row is the rerun in experiments/results/raw/llm_judge_qwen32b_accel.json, AUROC 0.8165, with the prompt and per-document scores released."
+    },
+    {
+      "claim": "Scale generalization, train on 1B to 4B and test on larger",
+      "paper_location": "Section 5.4; Appendix P",
+      "value": {
+        "overall": 0.9807984746735703,
+        "per_model": {
+          "llama-3.1-8b": 0.978,
+          "llama-3.1-8b-instant": 0.986,
+          "Llama-4-Maverick-17B": 0.981,
+          "Meta-Llama-3.3-70B": 0.992,
+          "DeepSeek-R1-671B-stripped": 0.9935920788379804
+        }
+      },
+      "source_file": "audit/results/r1/corrected_scale_invariance.json",
+      "script": "audit/scripts/r1_corrected_scale.py",
+      "evidence_status": "local_cpu_deterministic",
+      "note": "The uncorrected run is historical/results/scale_invariance_test.json, overall 0.9526 with R1 at 0.562. S1 and S2 are recomputed on the stripped text; S3 to S5 are reused, which is the conservative direction."
+    },
+    {
+      "claim": "DeepSeek-R1 reasoning-trace artifact",
+      "paper_location": "Section 5.4; Appendix J",
+      "value": {
+        "n_documents": 245,
+        "with_think_residue": 217,
+        "pct": 88.6,
+        "mean_words": {
+          "human": 422,
+          "r1_raw": 368,
+          "r1_stripped": 135
+        },
+        "word_count_only_auroc": {
+          "r1_raw": 0.513,
+          "r1_stripped": 0.996
+        }
+      },
+      "source_file": "audit/results/r1/r1_think_length_analysis.json",
+      "script": "audit/scripts/r1_corrected_scale.py",
+      "evidence_status": "local_cpu_deterministic"
+    },
+    {
+      "claim": "DeepSeek-R1 versus human, with confidence intervals",
+      "paper_location": "Section 5.4",
+      "value": {
+        "raw": {
+          "auroc": 0.5404636246166301,
+          "ci95": [
+            0.5043972798993963,
+            0.5765408935003372
+          ]
+        },
+        "stripped": {
+          "auroc": 0.9925469255159601,
+          "ci95": [
+            0.9858513107077275,
+            0.9974563356309422
+          ]
+        },
+        "n_r1": 243,
+        "n_human": 3965
+      },
+      "source_file": "audit/results/r1/r1_bootstrap_ci.json",
+      "script": "audit/scripts/r1_bootstrap_ci.py",
+      "evidence_status": "local_cpu_deterministic",
+      "note": "The table quotes 0.994 from the scale run, which scores 245 documents; the bootstrap scores the 243 that survive fold assignment, hence 0.9925."
+    },
+    {
+      "claim": "R1 stripped text shipped in the release",
+      "paper_location": "Appendix J",
+      "value": {
+        "stripped": 217,
+        "no_tags": 27,
+        "malformed_preserved": 1,
+        "total": 245
+      },
+      "source_file": "derived/r1/stripped/",
+      "script": "webmix/text.py via python -m webmix",
+      "evidence_status": "local_cpu_reproduced",
+      "note": "The original rows in data/ are unchanged so the Croissant digests keep verifying."
+    },
+    {
+      "claim": "Original-generation length inversion",
+      "paper_location": "Section 5.6 (the release's figure, reported for the record)",
+      "value": {
+        "syndet_lite_auroc": 0.2042764857881137,
+        "human_mean_words": 189.8175,
+        "synthetic_mean_words": 523.1059431524548,
+        "n_human": 400,
+        "n_synthetic": 387
+      },
+      "source_file": "historical/results/original_gen_evaluation.json",
+      "script": "not retained",
+      "evidence_status": "historical_summary_not_revalidated",
+      "note": "The release's own figure for the reversed-length split. It comes from a fourth implementation of the features read through a StandardScaler the published in-domain path does not use (Appendix V). The paper reads the recomputation instead: 0.289 against 0.091 for word count, and 0.853 after length matching, in experiments/results/recompute_original_gen.json."
+    },
+    {
+      "claim": "DeBERTa on the original-generation set",
+      "paper_location": "Section 5.6; Appendix I",
+      "value": {
+        "auroc": 0.989547803617571,
+        "ci95": [
+          0.9810511714436562,
+          0.9967151809297284
+        ]
+      },
+      "source_file": "historical/results/deberta_results.json",
+      "script": "not retained",
+      "evidence_status": "historical_summary_not_revalidated"
+    },
+    {
+      "claim": "Contamination robustness at a fixed operating point",
+      "paper_location": "Section 6; Appendix O",
+      "value": {
+        "threshold": 0.3478,
+        "pooled_auroc": 0.98837,
+        "per_level": {
+          "0.05": {
+            "n": 228,
+            "synthetic_fraction": 0.044,
+            "auroc": 0.973,
+            "precision": 0.529,
+            "recall": 0.9,
+            "f1": 0.667
+          },
+          "0.10": {
+            "n": 297,
+            "synthetic_fraction": 0.071,
+            "auroc": 0.974,
+            "precision": 0.679,
+            "recall": 0.905,
+            "f1": 0.776
+          },
+          "0.20": {
+            "n": 362,
+            "synthetic_fraction": 0.13,
+            "auroc": 0.947,
+            "precision": 0.822,
+            "recall": 0.787,
+            "f1": 0.804
+          },
+          "0.40": {
+            "n": 369,
+            "synthetic_fraction": 0.257,
+            "auroc": 0.974,
+            "precision": 0.814,
+            "recall": 0.874,
+            "f1": 0.843
+          },
+          "0.60": {
+            "n": 396,
+            "synthetic_fraction": 0.495,
+            "auroc": 0.978,
+            "precision": 0.983,
+            "recall": 0.883,
+            "f1": 0.93
+          }
+        }
+      },
+      "source_file": "audit/results/contamination/contamination_robustness.json",
+      "script": "audit/scripts/contamination_robustness.py",
+      "evidence_status": "local_cpu_deterministic",
+      "note": "Evaluated on the documents carrying each contamination label inside the 9,462-document in-domain set, not on the 500-row split files. The clean level is absent because it has no synthetic documents, which leaves AUROC, precision and F1 undefined."
+    },
+    {
+      "claim": "Pooled out-of-fold AUROC stratified by contamination and by source model",
+      "paper_location": "Appendix P",
+      "value": {
+        "overall": 0.9885,
+        "n": 9462,
+        "by_contamination": {
+          "0.0": 0.9897,
+          "0.05": 0.9839,
+          "0.1": 0.9719,
+          "0.2": 0.9554,
+          "0.4": 0.9721,
+          "0.6": 0.9772
+        },
+        "weakest_model": {
+          "phi3:mini": 0.8863,
+          "n": 38
+        },
+        "strongest_model": {
+          "llama3.2:1b": 0.9973,
+          "n": 27
+        },
+        "deepseek_r1_stripped": {
+          "auroc": 0.9762,
+          "n": 243
+        }
+      },
+      "source_file": "audit/results/stratified/stratified_oof_by_contamination_and_model.json",
+      "script": "audit/scripts/stratified_oof.py",
+      "evidence_status": "local_cpu_run_order_dependent",
+      "note": "Each per-model AUROC scores that model's synthetic documents against the full human set, so the small-n rows are noisy. The run is also not repeatable as shipped: the script iterates an unordered set of identifiers, so row order, fold composition and the subsample draw change from run to run. Six runs gave overall 0.9884 to 0.9887, the phi3:mini row spans 0.011 and the 0.05 contamination cell spans 0.018. The values here are the shipped run and they sit inside that spread. audit/run_imported_runner.py pins PYTHONHASHSEED, which makes the run repeat."
+    },
+    {
+      "claim": "Vocabulary statistics by generation depth",
+      "paper_location": "Appendix E",
+      "value": {
+        "human_seeds": {
+          "documents": 2000,
+          "mean_words": 439,
+          "unique_words": 83076
+        },
+        "generation_1": {
+          "documents": 4214,
+          "mean_words": 193,
+          "unique_words": 73777
+        },
+        "generation_2": {
+          "documents": 296,
+          "mean_words": 142,
+          "unique_words": 8983
+        },
+        "generation_3": {
+          "documents": 287,
+          "mean_words": 133,
+          "unique_words": 8778
+        },
+        "generation_4": {
+          "documents": 287,
+          "mean_words": 128,
+          "unique_words": 8759
+        },
+        "generation_5": {
+          "documents": 286,
+          "mean_words": 120,
+          "unique_words": 8257
+        }
+      },
+      "source_file": "audit/results/corpus/depth_stats.json",
+      "script": "audit/scripts/corpus_depth_stats.py",
+      "evidence_status": "local_cpu_reproduced",
+      "note": "Tokenization for the unique-word column is lowercased whitespace splitting."
+    },
+    {
+      "claim": "Per-domain OOD AUROC and bootstrap 95% confidence intervals",
+      "paper_location": "Appendix D, per-domain OOD table, RoBERTa and shipped-prediction row groups",
+      "value": {
+        "syndet_lite": {
+          "overall": {
+            "auroc": 0.5658,
+            "ci95": [
+              0.538,
+              0.595
+            ],
+            "n": 1428
+          },
+          "ag_news": {
+            "auroc": 0.3453,
+            "ci95": [
+              0.28,
+              0.414
+            ],
+            "n": 259
+          },
+          "amazon_reviews": {
+            "auroc": 0.5884,
+            "ci95": [
+              0.53,
+              0.648
+            ],
+            "n": 390
+          },
+          "dbpedia": {
+            "auroc": 0.5344,
+            "ci95": [
+              0.476,
+              0.595
+            ],
+            "n": 383
+          },
+          "imdb": {
+            "auroc": 0.7455,
+            "ci95": [
+              0.696,
+              0.789
+            ],
+            "n": 396
+          }
+        },
+        "roberta": {
+          "overall": {
+            "auroc": 0.9475,
+            "ci95": [
+              0.937,
+              0.958
+            ],
+            "n": 1478
+          },
+          "ag_news": {
+            "auroc": 0.8864,
+            "ci95": [
+              0.845,
+              0.925
+            ],
+            "n": 303
+          },
+          "amazon_reviews": {
+            "auroc": 0.9808,
+            "ci95": [
+              0.969,
+              0.991
+            ],
+            "n": 393
+          },
+          "dbpedia": {
+            "auroc": 0.9915,
+            "ci95": [
+              0.983,
+              0.997
+            ],
+            "n": 386
+          },
+          "imdb": {
+            "auroc": 0.9852,
+            "ci95": [
+              0.973,
+              0.995
+            ],
+            "n": 396
+          }
+        }
+      },
+      "source_file": "audit/results/ood/bootstrap_ci.json",
+      "script": "audit/scripts/ood_bootstrap_ci.py",
+      "evidence_status": "local_cpu_reproduced",
+      "note": "Recomputed from the retained per-document scores in historical/results/ood_eval_v2/*_predictions.csv with a seeded 2,000-resample percentile bootstrap. SynDet-Lite's shipped predictions cover 1,428 of the 1,478 OOD documents because they need all five feature families; the learned detectors cover all 1,478. RoBERTa's overall AUROC is 0.9475.",
+      "also_shipped": "historical/results/bootstrap_ci_results.json reports overall SynDet-Lite 0.600 [0.571, 0.629] and RoBERTa 0.970 [0.961, 0.978] on an undocumented row set; no paper table is drawn from it."
+    },
+    {
+      "claim": "Per-signal in-domain and OOD AUROC with length correlation",
+      "paper_location": "not the paper's per-signal table, which Appendix AB recomputes (experiments/results/recompute_syndet_ood.json)",
+      "value": {
+        "S1_perplexity": {
+          "in_domain": 0.8645614212666597,
+          "ood": 0.7107927728613569,
+          "avg_length_correlation": 0.12
+        },
+        "S2_lexical": {
+          "in_domain": 0.9679971900646986,
+          "ood": 0.6044745575221239,
+          "drop": 0.3635226325425748,
+          "avg_length_correlation": 0.72
+        }
+      },
+      "source_file": "historical/results/per_signal_ood_breakdown.json",
+      "script": "not retained; inert copy under historical/source/",
+      "evidence_status": "historical_summary_not_revalidated",
+      "note": "Historical summary. Its lexical-family figures (length correlation 0.72, OOD drop 0.363) come from the shipped second implementation. The paper's per-signal table uses the extractors that wrote the training caches, where the lexical family's mean length correlation is 0.60 and its drop 0.316."
+    },
+    {
+      "claim": "Length-debiasing strategies",
+      "paper_location": "Section 6; Appendix Z",
+      "value": {
+        "original": {
+          "in_domain": 0.9893870874375217,
+          "ood": 0.7938716814159291
+        },
+        "length_normalized": {
+          "in_domain": 0.9883241151517279,
+          "ood": 0.6288274336283186
+        }
+      },
+      "source_file": "historical/results/debiased_syndet_results.json",
+      "script": "not retained; inert copy under historical/source/",
+      "evidence_status": "historical_summary_not_revalidated",
+      "note": "The OOD column here (0.794 for the original features) is computed on a different row set from the 0.566 in the main OOD table; the paper reports them in separate tables for that reason."
+    },
+    {
+      "claim": "100-word prefix control",
+      "paper_location": "Appendix V, final paragraph (historical summary, not built on)",
+      "value": {
+        "syndet_lite_in_domain": 0.7981869535130512,
+        "syndet_lite_ood": 0.8017643805309734,
+        "prefix_words": 100,
+        "n_ood": 1478
+      },
+      "source_file": "historical/results/prefix_syndet_results.json",
+      "script": "not retained; inert copy under historical/source/",
+      "evidence_status": "historical_summary_not_revalidated",
+      "note": "Historical summary with no retained script. The paper mentions it only as one of three historical summaries it does not build on (Appendix V)."
+    },
+    {
+      "claim": "Per-generator word-count-only AUROC and length ratios",
+      "paper_location": "Appendix D",
+      "value": {
+        "sambanova_original": {
+          "n_human": 800,
+          "n_synthetic": 678,
+          "h_avg_words": 124.8,
+          "s_avg_words": 98.7,
+          "hs_ratio": 1.26,
+          "word_count_only_auroc": 0.548
+        }
+      },
+      "source_file": "historical/results/multigen_ood_results.json",
+      "script": "not retained; inert copy under historical/source/",
+      "evidence_status": "historical_summary_not_revalidated"
+    },
+    {
+      "claim": "Signal ablation, historical file",
+      "paper_location": "Appendix L, historical column",
+      "value": {
+        "full_model_auroc": 0.980990327541447,
+        "full_model_f1": 0.9073987023679508,
+        "protocol": "5-fold StratifiedKFold, ungrouped"
+      },
+      "source_file": "historical/results/ablation_results.json",
+      "script": "no script reproduces this file; audit/scripts/ablation_grouped.py runs both protocols and disagrees with it",
+      "evidence_status": "corrected",
+      "note": "Neither fold rule reproduces this file: audit/scripts/ablation_grouped.py gives 0.9883 grouped and 0.9880 ungrouped for the full model on the same 9,462 rows, tree-method variation moves it by 0.0003, and the per-configuration differences run in both directions (Only_S1 0.752 here against 0.832 recomputed, Only_S5 0.906 against 0.834). The likeliest cause is an earlier version of the feature caches, which was not recorded. The paper reports the recomputation under both protocols and prints this file's values beside it."
+    },
+    {
+      "claim": "Exact-duplicate text leakage in the in-domain set",
+      "paper_location": "Section 5.1; Appendix K",
+      "value": {
+        "duplicate_text_pairs": 679,
+        "all_pairs_human": true,
+        "pairs_straddling_a_fold_boundary_under_seed_grouping": 523,
+        "test_rows_with_an_exact_twin_in_their_training_fold": 1046,
+        "auroc_seed_grouping": 0.9883492987946848,
+        "auroc_seed_and_text_grouping": 0.987138384628128,
+        "auroc_after_dropping_one_copy": 0.9859985892858895,
+        "n_documents_after_dropping_one_copy": 8783
+      },
+      "source_file": "audit/results/ablation/duplicate_text_leakage.json",
+      "script": "audit/scripts/duplicate_text_leakage.py",
+      "evidence_status": "local_cpu_deterministic",
+      "note": "The leakage is worth about 0.001 AUROC. This script's grouped baseline is 0.9883 against the headline 0.9885 in classifier_results.json; both run GroupKFold by seed id on the same 9,462 rows and differ in XGBoost thread count, which moves the fourth decimal place."
+    },
+    {
+      "claim": "CAP Step 4: per-domain length ratio against per-domain AUROC",
+      "paper_location": "Appendix D; Appendix AC figure caption",
+      "value": {
+        "syndet_lite_pearson_r": 0.9698077172194548,
+        "syndet_lite_auroc_range": 0.40016541941645967,
+        "roberta_pearson_r": 0.6645417654104423,
+        "roberta_auroc_range": 0.10506811775759473,
+        "n_domains": 4
+      },
+      "source_file": "audit/results/ood/bootstrap_ci.json",
+      "script": "audit/scripts/ood_bootstrap_ci.py",
+      "evidence_status": "corrected",
+      "note": "Computed on the release's shipped predictions over the four per-domain AUROCs. With the word-count ratios of the full 1,478 rows it is 0.9698; with the ratios of the 1,428 rows those predictions cover it is 0.9595, which is the +0.96 the paper prints. Four observations, so the paper treats Step 4 as descriptive and reports it for every detector in experiments/results/cap_step4_cross.json, where it orders none of them."
+    },
+    {
+      "claim": "Original figures regenerated from the released files",
+      "paper_location": "not the paper's figures, which experiments/scripts/make_paper_figures.py draws",
+      "value": {
+        "cap_full_model_bar": 0.9885168791079322,
+        "cap_bar_in_original_figure": 0.980990327541447,
+        "dbpedia_roberta": 0.9914516129032258,
+        "dbpedia_roberta_in_original_figure": 0.992
+      },
+      "source_file": "audit/results/figures/",
+      "script": "audit/scripts/make_length_confound_figure.py, audit/scripts/make_ood_domain_figure.py",
+      "evidence_status": "corrected",
+      "note": "The original figures were drawn by a script that is not in this archive. These two scripts redraw them from result files in the archive. The paper's own figures come from experiments/scripts/make_paper_figures.py."
+    },
+    {
+      "claim": "In-domain evaluation reproduced end to end from the packaged CLI",
+      "paper_location": "Section 5.1 footnote; Appendix K",
+      "value": {
+        "documents": 9462,
+        "components": 3855,
+        "full_19_features_mean": 0.9871095666235087,
+        "full_19_features_pooled": 0.9868838594895412,
+        "length_only_mean": 0.9421510901389842,
+        "length_residualized_mean": 0.8977981140334013,
+        "shared_band_full_19_features_mean": 0.879663462242347,
+        "shared_band_n": 763,
+        "fold_assignment_signature_sha256": "a99697e38b3aef4f356a45745cbb49399b653fe45f32fc1c5ffb4e0a91ecc9b1",
+        "fold_assignment_sha256": "edaf0fccf851331bfafc96a3430894f990504beee09b3729adc09207647651dd"
+      },
+      "source_file": "results/verified_indomain/",
+      "script": "tools/repair_mojibake_text.py, then python -m webmix folds --cached-intersection and python -m webmix evaluate-cached on the repaired copies",
+      "evidence_status": "local_cpu_reproduced",
+      "note": "Steps 2 to 4 of reproduce.sh, run twice into separate output directories under the pinned environment with diff -r reporting no difference in any of the nine files. A third run with OMP_NUM_THREADS and MKL_NUM_THREADS set to 1 gave identical metrics and identical per-document out-of-fold predictions, differing only in the recorded thread environment. The full-model figure is 0.9871 rather than the paper's 0.9883 because the package merges duplicate text and lineage into one component; see the duplicate-text-leakage entry. numpy 2.2.6 in place of the pinned 1.26.4 moves it to 0.98847, so a digit-for-digit diff needs requirements.txt honoured. The cached features themselves carry no hash of the text they were computed from, so this verifies the evaluation protocol and not the caches."
+    },
+    {
+      "claim": "CAP Step 2 depends on the assumed functional form of length",
+      "paper_location": "Section 5.2; Appendix C",
+      "value": {
+        "shipped_step_2": 0.9642954448306919,
+        "recomputed_shipped_protocol": 0.9633973694243061,
+        "order_probe_mean_aurocs": [
+          0.9643251490559356,
+          0.9635988027255362,
+          0.9635624175572135
+        ],
+        "raw_word_count_fitted_on_training_rows": 0.963240710369117,
+        "log_word_count_fitted_on_training_rows": 0.9098509138313331,
+        "log_word_count_component_grouped": 0.8977981140334013,
+        "attributable_to": {
+          "fitting_protocol": 0.00015665905518913448,
+          "functional_form_raw_minus_log": 0.05338979653778386,
+          "grouping_rule": 0.012052799797931835
+        },
+        "shipped_step_3": 0.8942541907785866,
+        "recomputed_step_3": 0.8900895833408778,
+        "recomputed_step_3_fold_std": 0.03191119842750553
+      },
+      "source_file": "audit/results/confound/residualization_protocol.json",
+      "script": "audit/scripts/residualization_protocol.py",
+      "evidence_status": "local_cpu_reproduced",
+      "note": "The historical 0.9643 is not an error: it recomputes at 0.9634, inside the spread the original script's unordered row iteration produces. Fitting the length regression on the held-out rows, which that script does, is worth 0.0002. Regressing against log word count instead of raw word count is worth 0.053 and the grouping rule a further 0.012, which is the whole distance to the packaged 0.8978. The paper reports the range and reads Step 2 as an upper bound."
+    },
+    {
+      "claim": "cp1252 mojibake repair for the 114 rejected rows",
+      "paper_location": "Appendix R, known defects",
+      "value": {
+        "rows_repaired": 114,
+        "files": 14,
+        "characters_substituted": 459,
+        "characters_removed": 13,
+        "repair_rule": "latin1-utf8-run-decode-then-cp1252-c1-remap-v1",
+        "released_files_modified": false
+      },
+      "source_file": "derived/text_repair/text_repair_report.json",
+      "script": "tools/repair_mojibake_text.py",
+      "evidence_status": "local_cpu_reproduced",
+      "note": "The strict reader in webmix/io.py raises on the first affected row, so folds and evaluate-cached could not read the released benchmark files at all. The repair writes copies under derived/, re-reads each released file's SHA-256 after writing, and refuses to write unless only the text field changed and the partition of document IDs by normalized text is unchanged, which is what leaves the components and the fold assignment fixed. Two runs produced byte-identical output. Every substitution is listed in the report rather than summarized, because a rule inferred from bytes would be wrong about text edited after the mis-decode."
+    }
+  ],
+  "experiments_results": [
+    {
+      "file": "experiments/results/cap_cross_detector.json",
+      "script": "experiments/scripts/cap_cross_detector.py",
+      "paper_location": "Section 5.2 Table 1; Section 5.3; Appendix U table",
+      "check": "experiments/scripts/check_cap_table.py"
+    },
+    {
+      "file": "experiments/results/cap_step4_cross.json",
+      "script": "experiments/scripts/cap_step4_cross.py",
+      "paper_location": "Section 5.3; Appendix D"
+    },
+    {
+      "file": "experiments/results/bootstrap_cap_table.json",
+      "script": "experiments/scripts/bootstrap_cap_table.py",
+      "paper_location": "Sections 5.2 and 5.5; Appendix D.1"
+    },
+    {
+      "file": "experiments/results/ood_common_rows.json",
+      "script": "experiments/scripts/ood_common_rows.py",
+      "paper_location": "Section 5.5; Appendix W"
+    },
+    {
+      "file": "experiments/results/operating_points.json",
+      "script": "experiments/scripts/operating_points.py",
+      "paper_location": "Section 5.5; Section 6; Appendix Y"
+    },
+    {
+      "file": "experiments/results/protocol_robustness.json",
+      "script": "experiments/scripts/protocol_robustness.py",
+      "paper_location": "Appendix X"
+    },
+    {
+      "file": "experiments/results/recompute_syndet_ood.json",
+      "script": "experiments/scripts/recompute_syndet_ood.py",
+      "paper_location": "Section 5.5; Appendices V and AB"
+    },
+    {
+      "file": "experiments/results/recompute_original_gen.json",
+      "script": "experiments/scripts/recompute_original_gen.py",
+      "paper_location": "Section 5.6"
+    },
+    {
+      "file": "experiments/results/depth_evaluation.json",
+      "script": "experiments/scripts/depth_evaluation.py",
+      "paper_location": "Abstract; Section 5.4; Appendix AA"
+    },
+    {
+      "file": "experiments/results/verify_syndet_features.json",
+      "script": "experiments/scripts/verify_syndet_features.py",
+      "paper_location": "Appendix V"
+    },
+    {
+      "file": "experiments/results/length_distribution.json",
+      "script": "experiments/scripts/length_distribution.py",
+      "paper_location": "Section 6 (scope); Appendix A item 4"
+    },
+    {
+      "file": "experiments/results/raw/",
+      "script": "experiments/scripts/*_per_document.py",
+      "paper_location": "Appendices T and U"
+    },
+    {
+      "file": "experiments/results/inversion_zero_shot.json",
+      "script": "experiments/scripts/inversion_zero_shot.py",
+      "paper_location": "Abstract; Section 5.6; Appendix U"
+    },
+    {
+      "file": "experiments/results/generator_length_check.json",
+      "script": "experiments/scripts/generator_length_check.py",
+      "paper_location": "Sections 3.2 and 3.3; Appendix G"
+    }
+  ],
+  "experiments_results_note": "Every analysis file above (all but verify_syndet_features.json and the raw detector runs) was regenerated from this archive on a second machine before release, with Python 3.11 and the pinned packages; the regenerated files matched the shipped ones in every number, differing only in platform strings. verify_syndet_features.py needs the feature-extraction environment of build_featenv.sh, and the raw runs need language-model weights. The two CPU runs behind inversion_zero_shot.json were produced on that second machine, after it had repeated the recorded Fast-DetectGPT GPT-2 out-of-domain run and reproduced the recorded AUROC exactly. tools/combine_original_generation.py builds the file those two runs scored."
+}

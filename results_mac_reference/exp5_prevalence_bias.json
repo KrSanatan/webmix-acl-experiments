@@ -1,0 +1,698 @@
+{
+ "webmix_collapse_10pct": {
+  "n_scored": 480,
+  "true_share": 0.06458333333333334,
+  "SynDet-Lite (19 feat.)": {
+   "matched": {
+    "CC": 0.052083333333333336,
+    "ACC": 0.05198080336213145,
+    "MLE": 0.045,
+    "ACC-L": 0.05787062984483797,
+    "calibration_TPR": 0.8213249516441006,
+    "calibration_FPR": 0.00990507635163021
+   },
+   "long-calib": {
+    "CC": 0.25,
+    "ACC": 0.2445469440066017,
+    "MLE": 0.20600000000000002,
+    "ACC-L": 0.24653543351757706,
+    "calibration_TPR": 0.9912959381044487,
+    "calibration_FPR": 0.01003584229390681
+   },
+   "floor-300": {
+    "CC": 0.003205128205128205,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.0,
+    "calibration_TPR": 0.8213249516441006,
+    "calibration_FPR": 0.00990507635163021,
+    "true_share_in_kept_documents": 0.00641025641025641,
+    "share_of_corpus_kept": 0.65
+   }
+  },
+  "word count": {
+   "matched": {
+    "CC": 0.04583333333333333,
+    "ACC": 0.053143178053946735,
+    "MLE": 0.041,
+    "ACC-L": 0.22291666666666668,
+    "calibration_TPR": 0.7006769825918762,
+    "calibration_FPR": 0.009079653322327692
+   },
+   "long-calib": {
+    "CC": 0.7270833333333333,
+    "ACC": 0.7255091925018025,
+    "MLE": 0.704,
+    "ACC-L": 0.7259710814510609,
+    "calibration_TPR": 1.0,
+    "calibration_FPR": 0.005734767025089606
+   },
+   "floor-300": {
+    "CC": 0.0,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.0,
+    "calibration_TPR": 0.7006769825918762,
+    "calibration_FPR": 0.009079653322327692,
+    "true_share_in_kept_documents": 0.00641025641025641,
+    "share_of_corpus_kept": 0.65
+   }
+  },
+  "Fast-DetectGPT (GPT-2)": {
+   "matched": {
+    "CC": 0.022916666666666665,
+    "ACC": 0.392723599273158,
+    "MLE": 0.24,
+    "ACC-L": 0.5577992293992551,
+    "calibration_TPR": 0.043036750483559,
+    "calibration_FPR": 0.00990507635163021
+   },
+   "long-calib": {
+    "CC": 0.022916666666666665,
+    "ACC": 0.3687067759443557,
+    "MLE": 0.122,
+    "ACC-L": 0.4795267637729908,
+    "calibration_TPR": 0.04497098646034816,
+    "calibration_FPR": 0.01003584229390681
+   },
+   "floor-300": {
+    "CC": 0.028846153846153848,
+    "ACC": 0.571690926908829,
+    "MLE": 0.457,
+    "ACC-L": 0.7447204534094053,
+    "calibration_TPR": 0.043036750483559,
+    "calibration_FPR": 0.00990507635163021,
+    "true_share_in_kept_documents": 0.00641025641025641,
+    "share_of_corpus_kept": 0.65
+   }
+  },
+  "Binoculars (GPT-2)": {
+   "matched": {
+    "CC": 0.014583333333333334,
+    "ACC": 0.0657793639680394,
+    "MLE": 0.139,
+    "ACC-L": 0.09346144507223444,
+    "calibration_TPR": 0.07809477756286266,
+    "calibration_FPR": 0.01011143210895584
+   },
+   "long-calib": {
+    "CC": 0.020833333333333332,
+    "ACC": 0.11830304158176683,
+    "MLE": 0.162,
+    "ACC-L": 0.27906142865064704,
+    "calibration_TPR": 0.10130560928433269,
+    "calibration_FPR": 0.01003584229390681
+   },
+   "floor-300": {
+    "CC": 0.01282051282051282,
+    "ACC": 0.03984918208230508,
+    "MLE": 0.146,
+    "ACC-L": 0.08909392808999,
+    "calibration_TPR": 0.07809477756286266,
+    "calibration_FPR": 0.01011143210895584,
+    "true_share_in_kept_documents": 0.00641025641025641,
+    "share_of_corpus_kept": 0.65
+   }
+  }
+ },
+ "webmix_collapse_20pct": {
+  "n_scored": 460,
+  "true_share": 0.13260869565217392,
+  "SynDet-Lite (19 feat.)": {
+   "matched": {
+    "CC": 0.09782608695652174,
+    "ACC": 0.10812308298258196,
+    "MLE": 0.108,
+    "ACC-L": 0.09218286196947564,
+    "calibration_TPR": 0.8222113979542134,
+    "calibration_FPR": 0.010008169934640522
+   },
+   "long-calib": {
+    "CC": 0.3065217391304348,
+    "ACC": 0.3018085572854118,
+    "MLE": 0.253,
+    "ACC-L": 0.3021570939395227,
+    "calibration_TPR": 0.9909887968826108,
+    "calibration_FPR": 0.0106458481192335
+   },
+   "floor-300": {
+    "CC": 0.0037174721189591076,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.003948555174947117,
+    "calibration_TPR": 0.8222113979542134,
+    "calibration_FPR": 0.010008169934640522,
+    "true_share_in_kept_documents": 0.0,
+    "share_of_corpus_kept": 0.5847826086956521
+   }
+  },
+  "word count": {
+   "matched": {
+    "CC": 0.09130434782608696,
+    "ACC": 0.11874803975157211,
+    "MLE": 0.113,
+    "ACC-L": 0.10904296722509943,
+    "calibration_TPR": 0.7006819288845592,
+    "calibration_FPR": 0.009191176470588236
+   },
+   "long-calib": {
+    "CC": 0.7478260869565218,
+    "ACC": 0.7451125943484499,
+    "MLE": 0.716,
+    "ACC-L": 0.74473361910594,
+    "calibration_TPR": 1.0,
+    "calibration_FPR": 0.0106458481192335
+   },
+   "floor-300": {
+    "CC": 0.0,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.0,
+    "calibration_TPR": 0.7006819288845592,
+    "calibration_FPR": 0.009191176470588236,
+    "true_share_in_kept_documents": 0.0,
+    "share_of_corpus_kept": 0.5847826086956521
+   }
+  },
+  "Fast-DetectGPT (GPT-2)": {
+   "matched": {
+    "CC": 0.013043478260869565,
+    "ACC": 0.09170260571084166,
+    "MLE": 0.148,
+    "ACC-L": 0.13965060478517471,
+    "calibration_TPR": 0.04310764734534827,
+    "calibration_FPR": 0.010008169934640522
+   },
+   "long-calib": {
+    "CC": 0.013043478260869565,
+    "ACC": 0.0727681584423268,
+    "MLE": 0.04,
+    "ACC-L": 0.103064811281571,
+    "calibration_TPR": 0.043594739405747686,
+    "calibration_FPR": 0.0106458481192335
+   },
+   "floor-300": {
+    "CC": 0.01486988847583643,
+    "ACC": 0.14688203323787621,
+    "MLE": 0.301,
+    "ACC-L": 0.14032131771296094,
+    "calibration_TPR": 0.04310764734534827,
+    "calibration_FPR": 0.010008169934640522,
+    "true_share_in_kept_documents": 0.0,
+    "share_of_corpus_kept": 0.5847826086956521
+   }
+  },
+  "Binoculars (GPT-2)": {
+   "matched": {
+    "CC": 0.010869565217391304,
+    "ACC": 0.013055757718242123,
+    "MLE": 0.129,
+    "ACC-L": 0.042820338193960576,
+    "calibration_TPR": 0.07598636142230882,
+    "calibration_FPR": 0.010008169934640522
+   },
+   "long-calib": {
+    "CC": 0.010869565217391304,
+    "ACC": 0.011785606182090414,
+    "MLE": 0.17200000000000001,
+    "ACC-L": 0.05030575599452324,
+    "calibration_TPR": 0.08913784705309304,
+    "calibration_FPR": 0.0099361249112846
+   },
+   "floor-300": {
+    "CC": 0.007434944237918215,
+    "ACC": 0.0,
+    "MLE": 0.11900000000000001,
+    "ACC-L": 0.0,
+    "calibration_TPR": 0.07598636142230882,
+    "calibration_FPR": 0.010008169934640522,
+    "true_share_in_kept_documents": 0.0,
+    "share_of_corpus_kept": 0.5847826086956521
+   }
+  }
+ },
+ "webmix_collapse_40pct": {
+  "n_scored": 414,
+  "true_share": 0.2777777777777778,
+  "SynDet-Lite (19 feat.)": {
+   "matched": {
+    "CC": 0.21014492753623187,
+    "ACC": 0.24571055596570662,
+    "MLE": 0.26,
+    "ACC-L": 0.25921211014076556,
+    "calibration_TPR": 0.8245310957551826,
+    "calibration_FPR": 0.010008006405124099
+   },
+   "long-calib": {
+    "CC": 0.45893719806763283,
+    "ACC": 0.45707344476824424,
+    "MLE": 0.445,
+    "ACC-L": 0.4532302882635974,
+    "calibration_TPR": 0.991609081934847,
+    "calibration_FPR": 0.010496850944716585
+   },
+   "floor-300": {
+    "CC": 0.0,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.008593020456093222,
+    "calibration_TPR": 0.8245310957551826,
+    "calibration_FPR": 0.010008006405124099,
+    "true_share_in_kept_documents": 0.0049261083743842365,
+    "share_of_corpus_kept": 0.49033816425120774
+   }
+  },
+  "word count": {
+   "matched": {
+    "CC": 0.1956521739130435,
+    "ACC": 0.26984197856073877,
+    "MLE": 0.263,
+    "ACC-L": 0.4228532812250444,
+    "calibration_TPR": 0.7001480750246791,
+    "calibration_FPR": 0.009207365892714172
+   },
+   "long-calib": {
+    "CC": 0.7705314009661836,
+    "ACC": 0.7682610402690292,
+    "MLE": 0.733,
+    "ACC-L": 0.7676064311594203,
+    "calibration_TPR": 1.0,
+    "calibration_FPR": 0.00979706088173548
+   },
+   "floor-300": {
+    "CC": 0.0,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.14486401872260807,
+    "calibration_TPR": 0.7001480750246791,
+    "calibration_FPR": 0.009207365892714172,
+    "true_share_in_kept_documents": 0.0049261083743842365,
+    "share_of_corpus_kept": 0.49033816425120774
+   }
+  },
+  "Fast-DetectGPT (GPT-2)": {
+   "matched": {
+    "CC": 0.014492753623188406,
+    "ACC": 0.13824673503007784,
+    "MLE": 0.323,
+    "ACC-L": 0.37982773996698754,
+    "calibration_TPR": 0.04244817374136229,
+    "calibration_FPR": 0.010008006405124099
+   },
+   "long-calib": {
+    "CC": 0.014492753623188406,
+    "ACC": 0.12702447019696303,
+    "MLE": 0.217,
+    "ACC-L": 0.4022751594282463,
+    "calibration_TPR": 0.041954590325765054,
+    "calibration_FPR": 0.010496850944716585
+   },
+   "floor-300": {
+    "CC": 0.014778325123152709,
+    "ACC": 0.14704975682106894,
+    "MLE": 0.401,
+    "ACC-L": 0.5537359721328129,
+    "calibration_TPR": 0.04244817374136229,
+    "calibration_FPR": 0.010008006405124099,
+    "true_share_in_kept_documents": 0.0049261083743842365,
+    "share_of_corpus_kept": 0.49033816425120774
+   }
+  },
+  "Binoculars (GPT-2)": {
+   "matched": {
+    "CC": 0.012077294685990338,
+    "ACC": 0.031587241471640055,
+    "MLE": 0.309,
+    "ACC-L": 0.12586379252450958,
+    "calibration_TPR": 0.0755182625863771,
+    "calibration_FPR": 0.010008006405124099
+   },
+   "long-calib": {
+    "CC": 0.021739130434782608,
+    "ACC": 0.15107373385352624,
+    "MLE": 0.313,
+    "ACC-L": 0.20774295724045785,
+    "calibration_TPR": 0.08884501480750247,
+    "calibration_FPR": 0.00979706088173548
+   },
+   "floor-300": {
+    "CC": 0.0,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.0,
+    "calibration_TPR": 0.0755182625863771,
+    "calibration_FPR": 0.010008006405124099,
+    "true_share_in_kept_documents": 0.0049261083743842365,
+    "share_of_corpus_kept": 0.49033816425120774
+   }
+  }
+ },
+ "webmix_collapse_5pct": {
+  "n_scored": 487,
+  "true_share": 0.026694045174537988,
+  "SynDet-Lite (19 feat.)": {
+   "matched": {
+    "CC": 0.018480492813141684,
+    "ACC": 0.010523831094427501,
+    "MLE": 0.016,
+    "ACC-L": 0.023357834721656322,
+    "calibration_TPR": 0.8199325950890708,
+    "calibration_FPR": 0.009956440572495333
+   },
+   "long-calib": {
+    "CC": 0.2299794661190965,
+    "ACC": 0.2243359962960536,
+    "MLE": 0.184,
+    "ACC-L": 0.22450567621741302,
+    "calibration_TPR": 0.9901299951853635,
+    "calibration_FPR": 0.010130246020260492
+   },
+   "floor-300": {
+    "CC": 0.0,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.01131545063485773,
+    "calibration_TPR": 0.8199325950890708,
+    "calibration_FPR": 0.009956440572495333,
+    "true_share_in_kept_documents": 0.0031545741324921135,
+    "share_of_corpus_kept": 0.6509240246406571
+   }
+  },
+  "word count": {
+   "matched": {
+    "CC": 0.028747433264887063,
+    "ACC": 0.02869946931641604,
+    "MLE": 0.017,
+    "ACC-L": 0.19917864476386038,
+    "calibration_TPR": 0.6998074145402022,
+    "calibration_FPR": 0.008919311346193736
+   },
+   "long-calib": {
+    "CC": 0.7084188911704312,
+    "ACC": 0.705434873974807,
+    "MLE": 0.669,
+    "ACC-L": 0.7034220374908923,
+    "calibration_TPR": 1.0,
+    "calibration_FPR": 0.010130246020260492
+   },
+   "floor-300": {
+    "CC": 0.0,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.0,
+    "calibration_TPR": 0.6998074145402022,
+    "calibration_FPR": 0.008919311346193736,
+    "true_share_in_kept_documents": 0.0031545741324921135,
+    "share_of_corpus_kept": 0.6509240246406571
+   }
+  },
+  "Fast-DetectGPT (GPT-2)": {
+   "matched": {
+    "CC": 0.008213552361396304,
+    "ACC": 0.0,
+    "MLE": 0.041,
+    "ACC-L": 0.06363944297090092,
+    "calibration_TPR": 0.04236880115551276,
+    "calibration_FPR": 0.010163866417755652
+   },
+   "long-calib": {
+    "CC": 0.008213552361396304,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.06267961709320324,
+    "calibration_TPR": 0.04236880115551276,
+    "calibration_FPR": 0.010130246020260492
+   },
+   "floor-300": {
+    "CC": 0.012618296529968454,
+    "ACC": 0.07621285781819097,
+    "MLE": 0.271,
+    "ACC-L": 0.09535242381785397,
+    "calibration_TPR": 0.04236880115551276,
+    "calibration_FPR": 0.010163866417755652,
+    "true_share_in_kept_documents": 0.0031545741324921135,
+    "share_of_corpus_kept": 0.6509240246406571
+   }
+  },
+  "Binoculars (GPT-2)": {
+   "matched": {
+    "CC": 0.008213552361396304,
+    "ACC": 0.0,
+    "MLE": 0.009000000000000001,
+    "ACC-L": 0.010734784669959814,
+    "calibration_TPR": 0.07679345209436687,
+    "calibration_FPR": 0.010163866417755652
+   },
+   "long-calib": {
+    "CC": 0.008213552361396304,
+    "ACC": 0.0,
+    "MLE": 0.046,
+    "ACC-L": 0.011446238055100236,
+    "calibration_TPR": 0.08858931150698122,
+    "calibration_FPR": 0.009406657018813314
+   },
+   "floor-300": {
+    "CC": 0.00946372239747634,
+    "ACC": 0.0,
+    "MLE": 0.012,
+    "ACC-L": 0.0,
+    "calibration_TPR": 0.07679345209436687,
+    "calibration_FPR": 0.010163866417755652,
+    "true_share_in_kept_documents": 0.0031545741324921135,
+    "share_of_corpus_kept": 0.6509240246406571
+   }
+  }
+ },
+ "webmix_collapse_60pct": {
+  "n_scored": 396,
+  "true_share": 0.494949494949495,
+  "SynDet-Lite (19 feat.)": {
+   "matched": {
+    "CC": 0.37373737373737376,
+    "ACC": 0.44699781228215757,
+    "MLE": 0.437,
+    "ACC-L": 0.4746156743455849,
+    "calibration_TPR": 0.8237219843868043,
+    "calibration_FPR": 0.01000981354268891
+   },
+   "long-calib": {
+    "CC": 0.5833333333333334,
+    "ACC": 0.5821303860491488,
+    "MLE": 0.578,
+    "ACC-L": 0.5806328877425828,
+    "calibration_TPR": 0.9947116595316041,
+    "calibration_FPR": 0.010245901639344262
+   },
+   "floor-300": {
+    "CC": 0.0,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.0027730024665520592,
+    "calibration_TPR": 0.8237219843868043,
+    "calibration_FPR": 0.01000981354268891,
+    "true_share_in_kept_documents": 0.032679738562091505,
+    "share_of_corpus_kept": 0.38636363636363635
+   }
+  },
+  "word count": {
+   "matched": {
+    "CC": 0.3181818181818182,
+    "ACC": 0.4454264393478808,
+    "MLE": 0.444,
+    "ACC-L": 0.6034256614201162,
+    "calibration_TPR": 0.7028456308234702,
+    "calibration_FPR": 0.009224730127576054
+   },
+   "long-calib": {
+    "CC": 0.8409090909090909,
+    "ACC": 0.839925023430178,
+    "MLE": 0.808,
+    "ACC-L": 0.8403554778554779,
+    "calibration_TPR": 1.0,
+    "calibration_FPR": 0.006147540983606557
+   },
+   "floor-300": {
+    "CC": 0.0,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.20233047008082347,
+    "calibration_TPR": 0.7028456308234702,
+    "calibration_FPR": 0.009224730127576054,
+    "true_share_in_kept_documents": 0.032679738562091505,
+    "share_of_corpus_kept": 0.38636363636363635
+   }
+  },
+  "Fast-DetectGPT (GPT-2)": {
+   "matched": {
+    "CC": 0.027777777777777776,
+    "ACC": 0.5819050422250783,
+    "MLE": 0.454,
+    "ACC-L": 0.2720599942280399,
+    "calibration_TPR": 0.040543943591035005,
+    "calibration_FPR": 0.01000981354268891
+   },
+   "long-calib": {
+    "CC": 0.027777777777777776,
+    "ACC": 0.5834969705643814,
+    "MLE": 0.342,
+    "ACC-L": 0.4032104210850454,
+    "calibration_TPR": 0.040292117854444726,
+    "calibration_FPR": 0.010245901639344262
+   },
+   "floor-300": {
+    "CC": 0.006535947712418301,
+    "ACC": 0.0,
+    "MLE": 0.155,
+    "ACC-L": 0.09210555225979389,
+    "calibration_TPR": 0.040543943591035005,
+    "calibration_FPR": 0.01000981354268891,
+    "true_share_in_kept_documents": 0.032679738562091505,
+    "share_of_corpus_kept": 0.38636363636363635
+   }
+  },
+  "Binoculars (GPT-2)": {
+   "matched": {
+    "CC": 0.04040404040404041,
+    "ACC": 0.46555446537655426,
+    "MLE": 0.495,
+    "ACC-L": 0.3819524980112927,
+    "calibration_TPR": 0.07529589524049358,
+    "calibration_FPR": 0.01000981354268891
+   },
+   "long-calib": {
+    "CC": 0.050505050505050504,
+    "ACC": 0.5168512445666376,
+    "MLE": 0.542,
+    "ACC-L": 0.4696472369761219,
+    "calibration_TPR": 0.08813900780659784,
+    "calibration_FPR": 0.010245901639344262
+   },
+   "floor-300": {
+    "CC": 0.013071895424836602,
+    "ACC": 0.04690252198502912,
+    "MLE": 0.052000000000000005,
+    "ACC-L": 0.40210875803732976,
+    "calibration_TPR": 0.07529589524049358,
+    "calibration_FPR": 0.01000981354268891,
+    "true_share_in_kept_documents": 0.032679738562091505,
+    "share_of_corpus_kept": 0.38636363636363635
+   }
+  }
+ },
+ "webmix_collapse_clean": {
+  "n_scored": 500,
+  "true_share": 0.0,
+  "SynDet-Lite (19 feat.)": {
+   "matched": {
+    "CC": 0.016,
+    "ACC": 0.007366126840466273,
+    "MLE": 0.0,
+    "ACC-L": 0.013009394373933534,
+    "calibration_TPR": 0.8231341492680585,
+    "calibration_FPR": 0.010010427528675704
+   },
+   "long-calib": {
+    "CC": 0.19,
+    "ACC": 0.18353064813210368,
+    "MLE": 0.095,
+    "ACC-L": 0.18419839631170468,
+    "calibration_TPR": 0.9899208063354932,
+    "calibration_FPR": 0.010189228529839884
+   },
+   "floor-300": {
+    "CC": 0.0,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.005950720619461251,
+    "calibration_TPR": 0.8231341492680585,
+    "calibration_FPR": 0.010010427528675704,
+    "true_share_in_kept_documents": 0.0,
+    "share_of_corpus_kept": 0.71
+   }
+  },
+  "word count": {
+   "matched": {
+    "CC": 0.008,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.3302912205567452,
+    "calibration_TPR": 0.6995440364770819,
+    "calibration_FPR": 0.009384775808133473
+   },
+   "long-calib": {
+    "CC": 0.7,
+    "ACC": 0.6969117647058823,
+    "MLE": 0.622,
+    "ACC-L": 0.6972,
+    "calibration_TPR": 1.0,
+    "calibration_FPR": 0.010189228529839884
+   },
+   "floor-300": {
+    "CC": 0.0,
+    "ACC": 0.0,
+    "MLE": 0.0,
+    "ACC-L": 0.3408450704225352,
+    "calibration_TPR": 0.6995440364770819,
+    "calibration_FPR": 0.009384775808133473,
+    "true_share_in_kept_documents": 0.0,
+    "share_of_corpus_kept": 0.71
+   }
+  },
+  "Fast-DetectGPT (GPT-2)": {
+   "matched": {
+    "CC": 0.016,
+    "ACC": 0.1829724263157817,
+    "MLE": 0.156,
+    "ACC-L": 0.2666972062788877,
+    "calibration_TPR": 0.04367650587952964,
+    "calibration_FPR": 0.009801876955161626
+   },
+   "long-calib": {
+    "CC": 0.016,
+    "ACC": 0.18837097431716265,
+    "MLE": 0.0,
+    "ACC-L": 0.3137352221769262,
+    "calibration_TPR": 0.04103671706263499,
+    "calibration_FPR": 0.010189228529839884
+   },
+   "floor-300": {
+    "CC": 0.022535211267605635,
+    "ACC": 0.37589590548353347,
+    "MLE": 0.375,
+    "ACC-L": 0.3718483282871416,
+    "calibration_TPR": 0.04367650587952964,
+    "calibration_FPR": 0.009801876955161626,
+    "true_share_in_kept_documents": 0.0,
+    "share_of_corpus_kept": 0.71
+   }
+  },
+  "Binoculars (GPT-2)": {
+   "matched": {
+    "CC": 0.006,
+    "ACC": 0.0,
+    "MLE": 0.098,
+    "ACC-L": 0.056102691345293644,
+    "calibration_TPR": 0.07439404847612191,
+    "calibration_FPR": 0.010010427528675704
+   },
+   "long-calib": {
+    "CC": 0.008,
+    "ACC": 0.0,
+    "MLE": 0.069,
+    "ACC-L": 0.03298227702896473,
+    "calibration_TPR": 0.08327333813294936,
+    "calibration_FPR": 0.010189228529839884
+   },
+   "floor-300": {
+    "CC": 0.0028169014084507044,
+    "ACC": 0.0,
+    "MLE": 0.056,
+    "ACC-L": 0.0,
+    "calibration_TPR": 0.07439404847612191,
+    "calibration_FPR": 0.010010427528675704,
+    "true_share_in_kept_documents": 0.0,
+    "share_of_corpus_kept": 0.71
+   }
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "stage_a_surface_cues": {
+  "n": 9462,
+  "single_cue_auroc": {
+   "log_words": 0.9419943741611152,
+   "has_blank_line": 0.9760019198464123,
+   "blank_lines_per_100w": 0.9760019198464123,
+   "newlines_per_100w": 0.8798370577945832,
+   "markdown_lines_per_100w": 0.597477686204367,
+   "bold_markers": 0.5129469302512456,
+   "em_dashes_per_1000w": 0.4595325971655979
+  },
+  "z_tests_binary_cues": {
+   "has_blank_line": {
+    "docs_with_cue": 3967,
+    "share_synthetic_given_cue": 1.0,
+    "base_rate": 0.4403931515535828,
+    "z": 70.9990164099018
+   },
+   "bold_markers": {
+    "docs_with_cue": 149,
+    "share_synthetic_given_cue": 0.8456375838926175,
+    "base_rate": 0.4403931515535828,
+    "z": 9.964336885983329
+   }
+  },
+  "has_blank_line_human_docs_with_cue": 0,
+  "has_blank_line_synthetic_docs_with_cue": 3967,
+  "bold_markers_human_docs_with_cue": 23,
+  "bold_markers_synthetic_docs_with_cue": 126,
+  "cross_validated_logistic_auroc": {
+   "length_only": 0.9298408082027658,
+   "formatting_only": 0.9555971159700991,
+   "length_plus_formatting": 0.9812367645149294
+  }
+ }
+}

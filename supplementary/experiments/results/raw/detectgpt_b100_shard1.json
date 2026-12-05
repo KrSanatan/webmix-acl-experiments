@@ -1,0 +1,32 @@
+{
+  "auroc": 0.6799999999999999,
+  "bench": "data/ood_v2/ood_large_benchmark.jsonl",
+  "bench_sha256": "450197d923403fcdf913395500a121518e31e52aaf137b63304247c545882939",
+  "device": "accelerator:1",
+  "dtype": "torch.float32",
+  "environment": {
+    "numpy": "1.26.4",
+    "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.8.0"
+  },
+  "limitations": [
+    "The shipped 0.660 and 0.653 fixed no torch seed, so this run confirms an effect and its magnitude rather than regenerating those two values."
+  ],
+  "max_tokens": 256,
+  "method": "DetectGPT probability curvature (Mitchell et al. 2023)",
+  "metric_source": "verbatim copy of audit/scripts/detectgpt_configurable_scorer.py",
+  "n_docs": 125,
+  "n_perturb": 100,
+  "n_skipped": 0,
+  "n_synth": 60,
+  "per_document_file": "detectgpt_b100_shard1.jsonl",
+  "per_document_seeding": "sha256(seed:id)[:4], so a resumed run equals an uninterrupted one",
+  "perturber": "t5-small",
+  "runtime_seconds": 10355.1,
+  "score_orientation": "higher curvature z-score means synthetic",
+  "scorer": "gpt2",
+  "seed": 42,
+  "selection_rule": "seeded_class_balanced_draw",
+  "shard": "1/4"
+}

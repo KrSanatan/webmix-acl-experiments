@@ -1,0 +1,391 @@
+#!/usr/bin/env python3
+"""
+=======================================================================
+Script 4: Evaluate Detectors on Large OOD Benchmark v2
+=======================================================================
+WHY: After running Script 1, you have a ~1500-doc OOD set.
+     This script runs BOTH SynDet-Lite and RoBERTa on it.
+
+PREREQUISITES:
+  - Script 1 must have completed (data/ood_v2/ood_large_benchmark.jsonl exists)
+  - SynDet-Lite model exists (src/detection/syndет_lite_model.joblib)
+  - RoBERTa model exists (experiments/results/roberta_final_model/)
+
+RUNTIME: ~1-2 hours (mostly SynDet-Lite feature extraction)
+=======================================================================
+"""
+
+import os
+import sys
+import json
+import math
+import gzip
+import glob
+import numpy as np
+import pandas as pd
+from tqdm import tqdm
+from collections import Counter
+from sklearn.metrics import (
+    roc_auc_score, f1_score, precision_score,
+    recall_score, accuracy_score, roc_curve
+)
+import joblib
+
+# ── Config ────────────────────────────────────────────────
+OOD_PATH = "data/ood_v2/ood_large_benchmark.jsonl"
+OUTPUT_DIR = "experiments/results/ood_eval_v2"
+os.makedirs(OUTPUT_DIR, exist_ok=True)
+
+# Check prerequisites
+if not os.path.exists(OOD_PATH):
+    print(f"ERROR: {OOD_PATH} not found. Run Script 1 first.")
+    sys.exit(1)
+
+print("=" * 70)
+print("OOD Evaluation v2 — Both Detectors")
+print("=" * 70)
+
+# Load OOD data
+rows = []
+with open(OOD_PATH) as f:
+    for line in f:
+        rows.append(json.loads(line))
+df = pd.DataFrame(rows)
+print(f"OOD docs: {len(df)}")
+print(f"  Human: {(df['is_synthetic']==0).sum()}")
+print(f"  Synth: {(df['is_synthetic']==1).sum()}")
+print(f"  Domains: {dict(df['domain'].value_counts())}")
+
+
+# ══════════════════════════════════════════════════════════
+# PART A: SynDet-Lite OOD Evaluation
+# ══════════════════════════════════════════════════════════
+print("\n" + "=" * 70)
+print("Part A: SynDet-Lite on OOD v2")
+print("=" * 70)
+
+import torch
+import nltk
+import spacy
+from transformers import GPT2LMHeadModel, GPT2TokenizerFast
+from sentence_transformers import SentenceTransformer
+
+nltk.download("punkt", quiet=True)
+nltk.download("punkt_tab", quiet=True)
+
+device = torch.device("mps" if torch.backends.mps.is_available() else "cpu")
+
+# Load feature extraction models
+print("Loading GPT-2 (perplexity)...")
+gpt2_tok = GPT2TokenizerFast.from_pretrained("gpt2")
+gpt2_model = GPT2LMHeadModel.from_pretrained("gpt2").to(device)
+gpt2_model.eval()
+
+print("Loading spaCy...")
+nlp = spacy.load("en_core_web_sm")
+nlp.disable_pipes(["ner"])
+
+print("Loading sentence-transformers...")
+embedder = SentenceTransformer("all-MiniLM-L6-v2")
+
+# Load trained SynDet-Lite model
+model_path = glob.glob("src/detection/*.joblib")[0]
+saved = joblib.load(model_path)
+clf = saved["model"]
+scaler = saved["scaler"]
+feature_cols = saved["features"]
+print(f"Loaded SynDet-Lite model: {model_path}")
+
+
+# ── Feature extraction functions (same as your eval_syndet_lite_ood.py) ──
+
+def _skewness(x):
+    std = np.std(x)
+    return 0.0 if std == 0 else float(np.mean(((x - np.mean(x)) / std) ** 3))
+
+def _kurtosis(x):
+    std = np.std(x)
+    return 0.0 if std == 0 else float(np.mean(((x - np.mean(x)) / std) ** 4) - 3)
+
+def get_tree_depth(token):
+    children = list(token.children)
+    return 0 if not children else 1 + max(get_tree_depth(c) for c in children)
+
+def signal1_perplexity(text):
+    try:
+        enc = gpt2_tok(text, return_tensors="pt", truncation=True, max_length=512).to(device)
+        with torch.no_grad():
+            out = gpt2_model(**enc, labels=enc["input_ids"])
+        logits = out.logits[0, :-1]
+        targets = enc["input_ids"][0, 1:]
+        log_probs = torch.nn.functional.log_softmax(logits, dim=-1)
+        token_lp = log_probs.gather(1, targets.unsqueeze(1)).squeeze().cpu().numpy()
+        token_ppl = np.exp(-token_lp)
+        return {
+            "ppl_mean": float(np.mean(token_ppl)),
+            "ppl_variance": float(np.var(token_ppl)),
+            "ppl_skewness": _skewness(token_ppl),
+            "ppl_kurtosis": _kurtosis(token_ppl),
+        }
+    except:
+        return None
+
+def signal2_lexical(text):
+    try:
+        words = text.lower().split()
+        if len(words) < 20:
+            return None
+        wc = Counter(words)
+        n = len(words)
+        u = len(set(words))
+        hapax = sum(1 for c in wc.values() if c == 1)
+        ff = Counter(wc.values())
+        yk = 10000 * (sum(f**2 * c for f, c in ff.items()) - n) / n**2 if n > 0 else 0
+        bgs = [(words[i], words[i+1]) for i in range(len(words)-1)]
+        bgc = Counter(bgs)
+        tb = len(bgs)
+        be = -sum((c/tb) * math.log2(c/tb) for c in bgc.values() if c > 0) if tb > 0 else 0
+        return {"lex_ttr": u/n, "lex_hapax_ratio": hapax/n, "lex_yules_k": yk, "lex_bigram_entropy": be}
+    except:
+        return None
+
+def signal3_burstiness(text):
+    try:
+        words = text.lower().split()
+        if len(words) < 20:
+            return None
+        wc = Counter(words)
+        freqs = np.array([wc[w] for w in words])
+        mean_f = np.mean(freqs)
+        var_f = np.var(freqs)
+        burst = (var_f - mean_f) / (var_f + mean_f) if (var_f + mean_f) > 0 else 0
+        top = [w for w, _ in wc.most_common(20)]
+        ws = 50
+        conc = []
+        for i in range(0, max(1, len(words) - ws), ws // 2):
+            chunk = words[i:i+ws]
+            conc.append(sum(1 for w in chunk if w in top) / len(chunk))
+        tc = np.std(conc) if len(conc) > 1 else 0
+        vocab = set(words)
+        vc = len(vocab) / len(words)
+        return {"burst_mean_burstiness": float(burst), "burst_vocab_concentration": float(vc), "burst_topic_coherence": float(tc)}
+    except:
+        return None
+
+def signal4_syntactic(text):
+    try:
+        doc = nlp(text[:5000])
+        sents = list(doc.sents)
+        if len(sents) < 2:
+            return None
+        depths = [get_tree_depth(s.root) for s in sents]
+        lens = [len(s) for s in sents]
+        dep_dists = [abs(t.head.i - t.i) for t in doc if t.dep_ != "ROOT"]
+        return {
+            "syn_depth_mean": float(np.mean(depths)),
+            "syn_depth_var": float(np.var(depths)),
+            "syn_dep_dist_mean": float(np.mean(dep_dists)) if dep_dists else 0,
+            "syn_sent_len_var": float(np.var(lens)),
+        }
+    except:
+        return None
+
+def signal5_similarity(text):
+    try:
+        cr = len(gzip.compress(text.encode())) / len(text.encode()) if len(text) > 0 else 0
+        words = text.lower().split()
+        tris = [tuple(words[i:i+3]) for i in range(len(words)-2)]
+        tri_rep = len(tris) - len(set(tris))
+        tri_rate = tri_rep / len(tris) if tris else 0
+        paras = [p.strip() for p in text.split("\n\n") if len(p.strip()) > 20]
+        if len(paras) >= 2:
+            embs = embedder.encode(paras[:10])
+            from sklearn.metrics.pairwise import cosine_similarity
+            sim = cosine_similarity(embs)
+            np.fill_diagonal(sim, 0)
+            return {"sim_compression_ratio": cr, "sim_trigram_repetition": tri_rate,
+                    "sim_para_sim_mean": float(sim.mean()), "sim_para_sim_max": float(sim.max())}
+        return {"sim_compression_ratio": cr, "sim_trigram_repetition": tri_rate,
+                "sim_para_sim_mean": 0.0, "sim_para_sim_max": 0.0}
+    except:
+        return None
+
+
+def extract_all_features(text):
+    """Extract all 19 SynDet-Lite features for one document."""
+    s1 = signal1_perplexity(text)
+    s2 = signal2_lexical(text)
+    s3 = signal3_burstiness(text)
+    s4 = signal4_syntactic(text)
+    s5 = signal5_similarity(text)
+
+    if any(s is None for s in [s1, s2, s3, s4, s5]):
+        return None
+
+    features = {}
+    features.update(s1)
+    features.update(s2)
+    features.update(s3)
+    features.update(s4)
+    features.update(s5)
+    return features
+
+
+# Extract features for all OOD docs
+print(f"\nExtracting SynDet-Lite features for {len(df)} OOD docs...")
+syndet_results = []
+syndet_skipped = 0
+
+for _, row in tqdm(df.iterrows(), total=len(df), desc="SynDet-Lite features"):
+    feats = extract_all_features(row["text"])
+    if feats is None:
+        syndet_skipped += 1
+        continue
+
+    feat_vec = np.array([feats.get(f, 0.0) for f in feature_cols]).reshape(1, -1)
+    feat_scaled = scaler.transform(feat_vec)
+    prob = clf.predict_proba(feat_scaled)[0][1]
+
+    syndet_results.append({
+        "id": row["id"],
+        "domain": row["domain"],
+        "is_synthetic": row["is_synthetic"],
+        "prob_synthetic": float(prob),
+    })
+
+print(f"Processed: {len(syndet_results)} | Skipped: {syndet_skipped}")
+
+# Save SynDet predictions
+syndet_df = pd.DataFrame(syndet_results)
+syndet_df.to_csv(os.path.join(OUTPUT_DIR, "syndet_ood_v2_predictions.csv"), index=False)
+
+# Compute SynDet metrics
+y_true = syndet_df["is_synthetic"].values
+y_prob = syndet_df["prob_synthetic"].values
+y_pred = (y_prob >= 0.5).astype(int)
+
+syndet_metrics = {
+    "auroc": float(roc_auc_score(y_true, y_prob)),
+    "f1": float(f1_score(y_true, y_pred)),
+    "precision": float(precision_score(y_true, y_pred, zero_division=0)),
+    "recall": float(recall_score(y_true, y_pred, zero_division=0)),
+    "accuracy": float(accuracy_score(y_true, y_pred)),
+    "n_docs": len(syndet_df),
+}
+
+# Per-domain metrics
+syndet_by_domain = {}
+for domain, g in syndet_df.groupby("domain"):
+    yt = g["is_synthetic"].values
+    yp = g["prob_synthetic"].values
+    if len(set(yt)) < 2:
+        continue
+    syndet_by_domain[domain] = {
+        "auroc": float(roc_auc_score(yt, yp)),
+        "n": len(g),
+    }
+
+print("\n" + "=" * 70)
+print("SynDet-Lite OOD v2 Results")
+print("=" * 70)
+print(f"Overall AUROC: {syndet_metrics['auroc']:.4f}")
+print(f"F1: {syndet_metrics['f1']:.4f} | Precision: {syndet_metrics['precision']:.4f} | Recall: {syndet_metrics['recall']:.4f}")
+print(f"\nBy domain:")
+for d, m in syndet_by_domain.items():
+    print(f"  {d}: AUROC={m['auroc']:.4f} (n={m['n']})")
+
+
+# ══════════════════════════════════════════════════════════
+# PART B: RoBERTa OOD Evaluation
+# ══════════════════════════════════════════════════════════
+print("\n" + "=" * 70)
+print("Part B: RoBERTa on OOD v2")
+print("=" * 70)
+
+ROBERTA_MODEL_DIR = "experiments/results/roberta_final_model"
+if not os.path.exists(ROBERTA_MODEL_DIR):
+    print(f"WARNING: {ROBERTA_MODEL_DIR} not found. Skipping RoBERTa eval.")
+    print("Run train_roberta_final.py first if you want RoBERTa comparison.")
+else:
+    from datasets import Dataset
+    from transformers import AutoTokenizer, AutoModelForSequenceClassification, Trainer, TrainingArguments
+
+    tokenizer = AutoTokenizer.from_pretrained(ROBERTA_MODEL_DIR)
+    roberta_model = AutoModelForSequenceClassification.from_pretrained(ROBERTA_MODEL_DIR)
+
+    dataset = Dataset.from_dict({
+        "text": df["text"].astype(str).tolist(),
+        "label": df["is_synthetic"].astype(int).tolist(),
+    })
+    dataset = dataset.map(lambda x: tokenizer(x["text"], truncation=True, padding="max_length", max_length=128), batched=True)
+    dataset.set_format(type="torch", columns=["input_ids", "attention_mask", "label"])
+
+    args = TrainingArguments(
+        output_dir=OUTPUT_DIR,
+        per_device_eval_batch_size=4,
+        use_cpu=True,
+        report_to="none",
+        remove_unused_columns=False,
+        dataloader_num_workers=0,
+    )
+    trainer = Trainer(model=roberta_model, args=args, processing_class=tokenizer)
+    pred_out = trainer.predict(dataset)
+    logits = pred_out.predictions
+    r_probs = torch.softmax(torch.tensor(logits), dim=-1).numpy()[:, 1]
+
+    rob_df = df.copy()
+    rob_df["prob_synthetic"] = r_probs
+    rob_df.to_csv(os.path.join(OUTPUT_DIR, "roberta_ood_v2_predictions.csv"), index=False)
+
+    yt = rob_df["is_synthetic"].values
+    yp = rob_df["prob_synthetic"].values
+    ypr = (yp >= 0.5).astype(int)
+
+    roberta_metrics = {
+        "auroc": float(roc_auc_score(yt, yp)),
+        "f1": float(f1_score(yt, ypr)),
+        "precision": float(precision_score(yt, ypr, zero_division=0)),
+        "recall": float(recall_score(yt, ypr, zero_division=0)),
+        "accuracy": float(accuracy_score(yt, ypr)),
+        "n_docs": len(rob_df),
+    }
+
+    rob_by_domain = {}
+    for domain, g in rob_df.groupby("domain"):
+        yt2 = g["is_synthetic"].values
+        yp2 = g["prob_synthetic"].values
+        if len(set(yt2)) < 2:
+            continue
+        rob_by_domain[domain] = {
+            "auroc": float(roc_auc_score(yt2, yp2)),
+            "n": len(g),
+        }
+
+    print(f"Overall AUROC: {roberta_metrics['auroc']:.4f}")
+    print(f"F1: {roberta_metrics['f1']:.4f} | Precision: {roberta_metrics['precision']:.4f} | Recall: {roberta_metrics['recall']:.4f}")
+    print(f"\nBy domain:")
+    for d, m in rob_by_domain.items():
+        print(f"  {d}: AUROC={m['auroc']:.4f} (n={m['n']})")
+
+
+# ══════════════════════════════════════════════════════════
+# Save combined summary
+# ══════════════════════════════════════════════════════════
+summary = {
+    "syndet_lite": {
+        "overall": syndet_metrics,
+        "by_domain": syndet_by_domain,
+    },
+}
+if os.path.exists(ROBERTA_MODEL_DIR):
+    summary["roberta"] = {
+        "overall": roberta_metrics,
+        "by_domain": rob_by_domain,
+    }
+
+with open(os.path.join(OUTPUT_DIR, "ood_v2_summary.json"), "w") as f:
+    json.dump(summary, f, indent=2)
+
+print("\n" + "=" * 70)
+print("All OOD v2 results saved to:", OUTPUT_DIR)
+print("=" * 70)

@@ -1,0 +1,93 @@
+{
+  "overall_oof_auroc": 0.9885,
+  "n_docs": 9462,
+  "by_contamination": {
+    "0.0": {
+      "auroc": 0.9897,
+      "n": 7810,
+      "n_synth": 3798
+    },
+    "0.05": {
+      "auroc": 0.9839,
+      "n": 228,
+      "n_synth": 10
+    },
+    "0.1": {
+      "auroc": 0.9719,
+      "n": 297,
+      "n_synth": 21
+    },
+    "0.2": {
+      "auroc": 0.9554,
+      "n": 362,
+      "n_synth": 47
+    },
+    "0.4": {
+      "auroc": 0.9721,
+      "n": 369,
+      "n_synth": 95
+    },
+    "0.6": {
+      "auroc": 0.9772,
+      "n": 396,
+      "n_synth": 196
+    }
+  },
+  "by_model": {
+    "DeepSeek-R1": {
+      "auroc": 0.9762,
+      "n": 243,
+      "n_synth": 243
+    },
+    "Llama-4-Maverick-17B-128E-Instruct": {
+      "auroc": 0.9725,
+      "n": 70,
+      "n_synth": 70
+    },
+    "Meta-Llama-3.3-70B-Instruct": {
+      "auroc": 0.9849,
+      "n": 42,
+      "n_synth": 42
+    },
+    "gemma2:2b": {
+      "auroc": 0.9889,
+      "n": 34,
+      "n_synth": 34
+    },
+    "llama-3.1-8b": {
+      "auroc": 0.9914,
+      "n": 3579,
+      "n_synth": 3579
+    },
+    "llama-3.1-8b-instant": {
+      "auroc": 0.9856,
+      "n": 31,
+      "n_synth": 31
+    },
+    "llama3.2:1b": {
+      "auroc": 0.9973,
+      "n": 27,
+      "n_synth": 27
+    },
+    "llama3.2:3b": {
+      "auroc": 0.9822,
+      "n": 30,
+      "n_synth": 30
+    },
+    "phi3:mini": {
+      "auroc": 0.8863,
+      "n": 38,
+      "n_synth": 38
+    },
+    "qwen2.5:1.5b": {
+      "auroc": 0.9406,
+      "n": 35,
+      "n_synth": 35
+    },
+    "qwen2.5:3b": {
+      "auroc": 0.9718,
+      "n": 38,
+      "n_synth": 38
+    }
+  }
+}

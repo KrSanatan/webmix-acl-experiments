@@ -1,0 +1,3039 @@
+{
+  "analysis": "sensitivity_of_the_protocol_to_its_own_choices",
+  "caliper_settings": [
+    {
+      "fraction": 0.0,
+      "label": "exact word count",
+      "words": 0
+    },
+    {
+      "fraction": 0.01,
+      "label": "max(1 word, 1%)",
+      "words": 1
+    },
+    {
+      "fraction": 0.05,
+      "label": "max(5 words, 5%)",
+      "words": 5
+    },
+    {
+      "fraction": 0.1,
+      "label": "max(10 words, 10%)",
+      "words": 10
+    },
+    {
+      "fraction": 0.2,
+      "label": "max(20 words, 20%)",
+      "words": 20
+    }
+  ],
+  "detectors": {
+    "Binoculars, Falcon-7B pair": {
+      "auroc": 0.8486393805309734,
+      "caliper_sweep": [
+        {
+          "auroc": 0.8497314453125,
+          "caliper": "exact word count",
+          "mean_words_human": 102.8515625,
+          "mean_words_synthetic": 102.8515625,
+          "n": 768
+        },
+        {
+          "auroc": 0.8627712752676446,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 106.5823927765237,
+          "mean_words_synthetic": 106.15575620767494,
+          "n": 886
+        },
+        {
+          "auroc": 0.8473412673173981,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 107.7678916827853,
+          "mean_words_synthetic": 105.22437137330755,
+          "n": 1034
+        },
+        {
+          "auroc": 0.842444120505345,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 107.5374149659864,
+          "mean_words_synthetic": 102.00340136054422,
+          "n": 1176
+        },
+        {
+          "auroc": 0.8379505631757884,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 109.84984984984985,
+          "mean_words_synthetic": 98.09909909909909,
+          "n": 1332
+        }
+      ],
+      "detector": "Binoculars, Falcon-7B / Falcon-7B-Instruct (OOD)",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.8473412673173981,
+          "n": 1034
+        },
+        "descending": {
+          "auroc": 0.8440380414513293,
+          "n": 1096
+        },
+        "random": [
+          {
+            "auroc": 0.8479651470877682,
+            "draw": 0,
+            "n": 1028
+          },
+          {
+            "auroc": 0.8413302575932333,
+            "draw": 1,
+            "n": 1020
+          },
+          {
+            "auroc": 0.8459131103421761,
+            "draw": 2,
+            "n": 1020
+          },
+          {
+            "auroc": 0.851837158203125,
+            "draw": 3,
+            "n": 1024
+          },
+          {
+            "auroc": 0.8456485487650983,
+            "draw": 4,
+            "n": 1032
+          }
+        ],
+        "spread_over_all_orders": 0.010506900609891678
+      },
+      "n": 1478,
+      "short_name": "Binoculars, Falcon-7B pair",
+      "stratified": {
+        "comparable_pairs": 46640,
+        "strata": [
+          {
+            "auroc": 0.8595800524934383,
+            "n": 157,
+            "n_human": 127,
+            "n_synthetic": 30,
+            "stratum": 0,
+            "words": [
+              39.0,
+              55.0
+            ]
+          },
+          {
+            "auroc": 0.9092731829573935,
+            "n": 143,
+            "n_human": 38,
+            "n_synthetic": 105,
+            "stratum": 1,
+            "words": [
+              55.0,
+              68.0
+            ]
+          },
+          {
+            "auroc": 0.7306005398110661,
+            "n": 166,
+            "n_human": 52,
+            "n_synthetic": 114,
+            "stratum": 2,
+            "words": [
+              68.0,
+              80.0
+            ]
+          },
+          {
+            "auroc": 0.7717717717717718,
+            "n": 136,
+            "n_human": 99,
+            "n_synthetic": 37,
+            "stratum": 3,
+            "words": [
+              80.0,
+              83.0
+            ]
+          },
+          {
+            "auroc": 0.766852195423624,
+            "n": 140,
+            "n_human": 77,
+            "n_synthetic": 63,
+            "stratum": 4,
+            "words": [
+              83.0,
+              90.0
+            ]
+          },
+          {
+            "auroc": 0.8306850282485876,
+            "n": 155,
+            "n_human": 59,
+            "n_synthetic": 96,
+            "stratum": 5,
+            "words": [
+              90.0,
+              103.0
+            ]
+          },
+          {
+            "auroc": 0.8944310897435898,
+            "n": 142,
+            "n_human": 64,
+            "n_synthetic": 78,
+            "stratum": 6,
+            "words": [
+              103.0,
+              118.0
+            ]
+          },
+          {
+            "auroc": 0.9317748917748918,
+            "n": 152,
+            "n_human": 75,
+            "n_synthetic": 77,
+            "stratum": 7,
+            "words": [
+              118.0,
+              138.0
+            ]
+          },
+          {
+            "auroc": 0.923587279798673,
+            "n": 140,
+            "n_human": 93,
+            "n_synthetic": 47,
+            "stratum": 8,
+            "words": [
+              138.0,
+              169.0
+            ]
+          },
+          {
+            "auroc": 0.9919354838709677,
+            "n": 147,
+            "n_human": 116,
+            "n_synthetic": 31,
+            "stratum": 9,
+            "words": [
+              169.0,
+              800.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.8562607204116638
+      },
+      "stratified_minus_auroc": 0.007621339880690359
+    },
+    "Binoculars, GPT-2 / GPT-2-medium": {
+      "auroc": 0.7219487463126844,
+      "caliper_sweep": [
+        {
+          "auroc": 0.7235107421875,
+          "caliper": "exact word count",
+          "mean_words_human": 102.8515625,
+          "mean_words_synthetic": 102.8515625,
+          "n": 768
+        },
+        {
+          "auroc": 0.7338432297744192,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 106.5823927765237,
+          "mean_words_synthetic": 106.15575620767494,
+          "n": 886
+        },
+        {
+          "auroc": 0.7312758849036062,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 107.7678916827853,
+          "mean_words_synthetic": 105.22437137330755,
+          "n": 1034
+        },
+        {
+          "auroc": 0.7336902448054051,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 107.5374149659864,
+          "mean_words_synthetic": 102.00340136054422,
+          "n": 1176
+        },
+        {
+          "auroc": 0.7187164642119597,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 109.84984984984985,
+          "mean_words_synthetic": 98.09909909909909,
+          "n": 1332
+        }
+      ],
+      "detector": "Binoculars, GPT-2 / GPT-2-medium (OOD)",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.7312758849036062,
+          "n": 1034
+        },
+        "descending": {
+          "auroc": 0.7180523735947573,
+          "n": 1096
+        },
+        "random": [
+          {
+            "auroc": 0.728777120016957,
+            "draw": 0,
+            "n": 1028
+          },
+          {
+            "auroc": 0.7308221092903291,
+            "draw": 1,
+            "n": 1022
+          },
+          {
+            "auroc": 0.7229873125720876,
+            "draw": 2,
+            "n": 1020
+          },
+          {
+            "auroc": 0.732499492572409,
+            "draw": 3,
+            "n": 1022
+          },
+          {
+            "auroc": 0.7193903611561805,
+            "draw": 4,
+            "n": 1032
+          }
+        ],
+        "spread_over_all_orders": 0.014447118977651718
+      },
+      "n": 1478,
+      "short_name": "Binoculars, GPT-2 / GPT-2-medium",
+      "stratified": {
+        "comparable_pairs": 46640,
+        "strata": [
+          {
+            "auroc": 0.6745406824146981,
+            "n": 157,
+            "n_human": 127,
+            "n_synthetic": 30,
+            "stratum": 0,
+            "words": [
+              39.0,
+              55.0
+            ]
+          },
+          {
+            "auroc": 0.7716791979949875,
+            "n": 143,
+            "n_human": 38,
+            "n_synthetic": 105,
+            "stratum": 1,
+            "words": [
+              55.0,
+              68.0
+            ]
+          },
+          {
+            "auroc": 0.6390013495276653,
+            "n": 166,
+            "n_human": 52,
+            "n_synthetic": 114,
+            "stratum": 2,
+            "words": [
+              68.0,
+              80.0
+            ]
+          },
+          {
+            "auroc": 0.7725907725907726,
+            "n": 136,
+            "n_human": 99,
+            "n_synthetic": 37,
+            "stratum": 3,
+            "words": [
+              80.0,
+              83.0
+            ]
+          },
+          {
+            "auroc": 0.6314162028447743,
+            "n": 140,
+            "n_human": 77,
+            "n_synthetic": 63,
+            "stratum": 4,
+            "words": [
+              83.0,
+              90.0
+            ]
+          },
+          {
+            "auroc": 0.6876765536723164,
+            "n": 155,
+            "n_human": 59,
+            "n_synthetic": 96,
+            "stratum": 5,
+            "words": [
+              90.0,
+              103.0
+            ]
+          },
+          {
+            "auroc": 0.7862580128205128,
+            "n": 142,
+            "n_human": 64,
+            "n_synthetic": 78,
+            "stratum": 6,
+            "words": [
+              103.0,
+              118.0
+            ]
+          },
+          {
+            "auroc": 0.7392207792207792,
+            "n": 152,
+            "n_human": 75,
+            "n_synthetic": 77,
+            "stratum": 7,
+            "words": [
+              118.0,
+              138.0
+            ]
+          },
+          {
+            "auroc": 0.8222374742621825,
+            "n": 140,
+            "n_human": 93,
+            "n_synthetic": 47,
+            "stratum": 8,
+            "words": [
+              138.0,
+              169.0
+            ]
+          },
+          {
+            "auroc": 0.8540044493882091,
+            "n": 147,
+            "n_human": 116,
+            "n_synthetic": 31,
+            "stratum": 9,
+            "words": [
+              169.0,
+              800.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.7307890222984562
+      },
+      "stratified_minus_auroc": 0.008840275985771862
+    },
+    "Binoculars, GPT-2-large / GPT-2-XL": {
+      "auroc": 0.7871552359882007,
+      "caliper_sweep": [
+        {
+          "auroc": 0.7681884765625,
+          "caliper": "exact word count",
+          "mean_words_human": 102.8515625,
+          "mean_words_synthetic": 102.8515625,
+          "n": 768
+        },
+        {
+          "auroc": 0.7788218029136456,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 106.5823927765237,
+          "mean_words_synthetic": 106.15575620767494,
+          "n": 886
+        },
+        {
+          "auroc": 0.7793399653558507,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 107.7678916827853,
+          "mean_words_synthetic": 105.22437137330755,
+          "n": 1034
+        },
+        {
+          "auroc": 0.7802275672173631,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 107.5374149659864,
+          "mean_words_synthetic": 102.00340136054422,
+          "n": 1176
+        },
+        {
+          "auroc": 0.7743171099026955,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 109.84984984984985,
+          "mean_words_synthetic": 98.09909909909909,
+          "n": 1332
+        }
+      ],
+      "detector": "Binoculars, GPT-2-large / GPT-2-XL (OOD)",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.7793399653558507,
+          "n": 1034
+        },
+        "descending": {
+          "auroc": 0.7758338217273164,
+          "n": 1096
+        },
+        "random": [
+          {
+            "auroc": 0.7732559685981252,
+            "draw": 0,
+            "n": 1026
+          },
+          {
+            "auroc": 0.7751826220684352,
+            "draw": 1,
+            "n": 1020
+          },
+          {
+            "auroc": 0.7833900451660156,
+            "draw": 2,
+            "n": 1024
+          },
+          {
+            "auroc": 0.783530186427425,
+            "draw": 3,
+            "n": 1034
+          },
+          {
+            "auroc": 0.777545987559325,
+            "draw": 4,
+            "n": 1026
+          }
+        ],
+        "spread_over_all_orders": 0.010274217829299825
+      },
+      "n": 1478,
+      "short_name": "Binoculars, GPT-2-large / GPT-2-XL",
+      "stratified": {
+        "comparable_pairs": 46640,
+        "strata": [
+          {
+            "auroc": 0.7834645669291339,
+            "n": 157,
+            "n_human": 127,
+            "n_synthetic": 30,
+            "stratum": 0,
+            "words": [
+              39.0,
+              55.0
+            ]
+          },
+          {
+            "auroc": 0.8210526315789474,
+            "n": 143,
+            "n_human": 38,
+            "n_synthetic": 105,
+            "stratum": 1,
+            "words": [
+              55.0,
+              68.0
+            ]
+          },
+          {
+            "auroc": 0.7309379217273954,
+            "n": 166,
+            "n_human": 52,
+            "n_synthetic": 114,
+            "stratum": 2,
+            "words": [
+              68.0,
+              80.0
+            ]
+          },
+          {
+            "auroc": 0.8023478023478023,
+            "n": 136,
+            "n_human": 99,
+            "n_synthetic": 37,
+            "stratum": 3,
+            "words": [
+              80.0,
+              83.0
+            ]
+          },
+          {
+            "auroc": 0.6681096681096681,
+            "n": 140,
+            "n_human": 77,
+            "n_synthetic": 63,
+            "stratum": 4,
+            "words": [
+              83.0,
+              90.0
+            ]
+          },
+          {
+            "auroc": 0.7738347457627118,
+            "n": 155,
+            "n_human": 59,
+            "n_synthetic": 96,
+            "stratum": 5,
+            "words": [
+              90.0,
+              103.0
+            ]
+          },
+          {
+            "auroc": 0.8086939102564102,
+            "n": 142,
+            "n_human": 64,
+            "n_synthetic": 78,
+            "stratum": 6,
+            "words": [
+              103.0,
+              118.0
+            ]
+          },
+          {
+            "auroc": 0.8003463203463204,
+            "n": 152,
+            "n_human": 75,
+            "n_synthetic": 77,
+            "stratum": 7,
+            "words": [
+              118.0,
+              138.0
+            ]
+          },
+          {
+            "auroc": 0.8425989476092427,
+            "n": 140,
+            "n_human": 93,
+            "n_synthetic": 47,
+            "stratum": 8,
+            "words": [
+              138.0,
+              169.0
+            ]
+          },
+          {
+            "auroc": 0.914071190211346,
+            "n": 147,
+            "n_human": 116,
+            "n_synthetic": 31,
+            "stratum": 9,
+            "words": [
+              169.0,
+              800.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.7887221269296741
+      },
+      "stratified_minus_auroc": 0.0015668909414734422
+    },
+    "DetectGPT, 100 perturbations": {
+      "auroc": 0.6483040000000001,
+      "caliper_sweep": [
+        {
+          "auroc": 0.7338324652777778,
+          "caliper": "exact word count",
+          "mean_words_human": 98.61458333333333,
+          "mean_words_synthetic": 98.61458333333333,
+          "n": 192
+        },
+        {
+          "auroc": 0.711552,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 102.728,
+          "mean_words_synthetic": 102.296,
+          "n": 250
+        },
+        {
+          "auroc": 0.7010403069498834,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 109.41509433962264,
+          "mean_words_synthetic": 107.28301886792453,
+          "n": 318
+        },
+        {
+          "auroc": 0.6888834635416666,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 108.06770833333333,
+          "mean_words_synthetic": 103.328125,
+          "n": 384
+        },
+        {
+          "auroc": 0.650145372129759,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 107.56459330143541,
+          "mean_words_synthetic": 95.69856459330144,
+          "n": 418
+        }
+      ],
+      "detector": "DetectGPT, GPT-2 + T5-small, 100 perturbations",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.7010403069498834,
+          "n": 318
+        },
+        "descending": {
+          "auroc": 0.7129031154885265,
+          "n": 342
+        },
+        "random": [
+          {
+            "auroc": 0.6951069973497884,
+            "draw": 0,
+            "n": 318
+          },
+          {
+            "auroc": 0.7096875,
+            "draw": 1,
+            "n": 320
+          },
+          {
+            "auroc": 0.7023714148373659,
+            "draw": 2,
+            "n": 316
+          },
+          {
+            "auroc": 0.685078125,
+            "draw": 3,
+            "n": 320
+          },
+          {
+            "auroc": 0.7051135497637555,
+            "draw": 4,
+            "n": 324
+          }
+        ],
+        "spread_over_all_orders": 0.02782499048852649
+      },
+      "n": 500,
+      "short_name": "DetectGPT, 100 perturbations",
+      "stratified": {
+        "comparable_pairs": 5019,
+        "strata": [
+          {
+            "auroc": 0.4622093023255814,
+            "n": 51,
+            "n_human": 43,
+            "n_synthetic": 8,
+            "stratum": 0,
+            "words": [
+              39.0,
+              54.0
+            ]
+          },
+          {
+            "auroc": 0.7282229965156795,
+            "n": 55,
+            "n_human": 14,
+            "n_synthetic": 41,
+            "stratum": 1,
+            "words": [
+              54.0,
+              65.0
+            ]
+          },
+          {
+            "auroc": 0.2236842105263158,
+            "n": 44,
+            "n_human": 6,
+            "n_synthetic": 38,
+            "stratum": 2,
+            "words": [
+              65.0,
+              78.70000000000002
+            ]
+          },
+          {
+            "auroc": 0.8597222222222223,
+            "n": 58,
+            "n_human": 40,
+            "n_synthetic": 18,
+            "stratum": 3,
+            "words": [
+              78.70000000000002,
+              82.0
+            ]
+          },
+          {
+            "auroc": 0.8093645484949833,
+            "n": 49,
+            "n_human": 26,
+            "n_synthetic": 23,
+            "stratum": 4,
+            "words": [
+              82.0,
+              89.0
+            ]
+          },
+          {
+            "auroc": 0.7696969696969697,
+            "n": 43,
+            "n_human": 10,
+            "n_synthetic": 33,
+            "stratum": 5,
+            "words": [
+              89.0,
+              100.40000000000003
+            ]
+          },
+          {
+            "auroc": 0.626890756302521,
+            "n": 52,
+            "n_human": 17,
+            "n_synthetic": 35,
+            "stratum": 6,
+            "words": [
+              100.40000000000003,
+              116.0
+            ]
+          },
+          {
+            "auroc": 0.7655172413793103,
+            "n": 49,
+            "n_human": 29,
+            "n_synthetic": 20,
+            "stratum": 7,
+            "words": [
+              116.0,
+              137.0
+            ]
+          },
+          {
+            "auroc": 0.8754208754208754,
+            "n": 49,
+            "n_human": 27,
+            "n_synthetic": 22,
+            "stratum": 8,
+            "words": [
+              137.0,
+              171.30000000000007
+            ]
+          },
+          {
+            "auroc": 0.9035087719298246,
+            "n": 50,
+            "n_human": 38,
+            "n_synthetic": 12,
+            "stratum": 9,
+            "words": [
+              171.30000000000007,
+              800.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.7439729029687189
+      },
+      "stratified_minus_auroc": 0.09566890296871877
+    },
+    "DetectGPT, 25 perturbations": {
+      "auroc": 0.642864,
+      "caliper_sweep": [
+        {
+          "auroc": 0.7161458333333335,
+          "caliper": "exact word count",
+          "mean_words_human": 98.61458333333333,
+          "mean_words_synthetic": 98.61458333333333,
+          "n": 192
+        },
+        {
+          "auroc": 0.7037439999999999,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 102.728,
+          "mean_words_synthetic": 102.296,
+          "n": 250
+        },
+        {
+          "auroc": 0.6927732289070845,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 109.41509433962264,
+          "mean_words_synthetic": 107.28301886792453,
+          "n": 318
+        },
+        {
+          "auroc": 0.6764865451388888,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 108.06770833333333,
+          "mean_words_synthetic": 103.328125,
+          "n": 384
+        },
+        {
+          "auroc": 0.6435521164808498,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 107.56459330143541,
+          "mean_words_synthetic": 95.69856459330144,
+          "n": 418
+        }
+      ],
+      "detector": "DetectGPT, GPT-2 + T5-small, 25 perturbations",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.6927732289070845,
+          "n": 318
+        },
+        "descending": {
+          "auroc": 0.7044218733969427,
+          "n": 342
+        },
+        "random": [
+          {
+            "auroc": 0.6906767928483841,
+            "draw": 0,
+            "n": 318
+          },
+          {
+            "auroc": 0.6833180917543058,
+            "draw": 1,
+            "n": 324
+          },
+          {
+            "auroc": 0.6981527629445038,
+            "draw": 2,
+            "n": 318
+          },
+          {
+            "auroc": 0.6843485976621272,
+            "draw": 3,
+            "n": 322
+          },
+          {
+            "auroc": 0.6849184575522025,
+            "draw": 4,
+            "n": 324
+          }
+        ],
+        "spread_over_all_orders": 0.021103781642636932
+      },
+      "n": 500,
+      "short_name": "DetectGPT, 25 perturbations",
+      "stratified": {
+        "comparable_pairs": 5019,
+        "strata": [
+          {
+            "auroc": 0.48255813953488375,
+            "n": 51,
+            "n_human": 43,
+            "n_synthetic": 8,
+            "stratum": 0,
+            "words": [
+              39.0,
+              54.0
+            ]
+          },
+          {
+            "auroc": 0.7038327526132404,
+            "n": 55,
+            "n_human": 14,
+            "n_synthetic": 41,
+            "stratum": 1,
+            "words": [
+              54.0,
+              65.0
+            ]
+          },
+          {
+            "auroc": 0.29385964912280704,
+            "n": 44,
+            "n_human": 6,
+            "n_synthetic": 38,
+            "stratum": 2,
+            "words": [
+              65.0,
+              78.70000000000002
+            ]
+          },
+          {
+            "auroc": 0.8569444444444444,
+            "n": 58,
+            "n_human": 40,
+            "n_synthetic": 18,
+            "stratum": 3,
+            "words": [
+              78.70000000000002,
+              82.0
+            ]
+          },
+          {
+            "auroc": 0.7759197324414716,
+            "n": 49,
+            "n_human": 26,
+            "n_synthetic": 23,
+            "stratum": 4,
+            "words": [
+              82.0,
+              89.0
+            ]
+          },
+          {
+            "auroc": 0.7181818181818181,
+            "n": 43,
+            "n_human": 10,
+            "n_synthetic": 33,
+            "stratum": 5,
+            "words": [
+              89.0,
+              100.40000000000003
+            ]
+          },
+          {
+            "auroc": 0.6504201680672269,
+            "n": 52,
+            "n_human": 17,
+            "n_synthetic": 35,
+            "stratum": 6,
+            "words": [
+              100.40000000000003,
+              116.0
+            ]
+          },
+          {
+            "auroc": 0.7586206896551724,
+            "n": 49,
+            "n_human": 29,
+            "n_synthetic": 20,
+            "stratum": 7,
+            "words": [
+              116.0,
+              137.0
+            ]
+          },
+          {
+            "auroc": 0.797979797979798,
+            "n": 49,
+            "n_human": 27,
+            "n_synthetic": 22,
+            "stratum": 8,
+            "words": [
+              137.0,
+              171.30000000000007
+            ]
+          },
+          {
+            "auroc": 0.8947368421052632,
+            "n": 50,
+            "n_human": 38,
+            "n_synthetic": 12,
+            "stratum": 9,
+            "words": [
+              171.30000000000007,
+              800.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.7300259015740187
+      },
+      "stratified_minus_auroc": 0.08716190157401871
+    },
+    "Fast-DetectGPT, Falcon-7B pair": {
+      "auroc": 0.8427286135693215,
+      "caliper_sweep": [
+        {
+          "auroc": 0.8479410807291666,
+          "caliper": "exact word count",
+          "mean_words_human": 102.8515625,
+          "mean_words_synthetic": 102.8515625,
+          "n": 768
+        },
+        {
+          "auroc": 0.8612782740294219,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 106.5823927765237,
+          "mean_words_synthetic": 106.15575620767494,
+          "n": 886
+        },
+        {
+          "auroc": 0.8454594091040034,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 107.7678916827853,
+          "mean_words_synthetic": 105.22437137330755,
+          "n": 1034
+        },
+        {
+          "auroc": 0.8395142070433617,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 107.5374149659864,
+          "mean_words_synthetic": 102.00340136054422,
+          "n": 1176
+        },
+        {
+          "auroc": 0.8315477639801965,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 109.84984984984985,
+          "mean_words_synthetic": 98.09909909909909,
+          "n": 1332
+        }
+      ],
+      "detector": "Fast-DetectGPT, Falcon-7B pair",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.8454594091040034,
+          "n": 1034
+        },
+        "descending": {
+          "auroc": 0.846478901379935,
+          "n": 1096
+        },
+        "random": [
+          {
+            "auroc": 0.8454471298746558,
+            "draw": 0,
+            "n": 1022
+          },
+          {
+            "auroc": 0.845611572265625,
+            "draw": 1,
+            "n": 1024
+          },
+          {
+            "auroc": 0.8412352950082513,
+            "draw": 2,
+            "n": 1028
+          },
+          {
+            "auroc": 0.8441022683583237,
+            "draw": 3,
+            "n": 1020
+          },
+          {
+            "auroc": 0.8488070367906508,
+            "draw": 4,
+            "n": 1014
+          }
+        ],
+        "spread_over_all_orders": 0.007571741782399499
+      },
+      "n": 1478,
+      "short_name": "Fast-DetectGPT, Falcon-7B pair",
+      "stratified": {
+        "comparable_pairs": 46640,
+        "strata": [
+          {
+            "auroc": 0.8590551181102363,
+            "n": 157,
+            "n_human": 127,
+            "n_synthetic": 30,
+            "stratum": 0,
+            "words": [
+              39.0,
+              55.0
+            ]
+          },
+          {
+            "auroc": 0.912781954887218,
+            "n": 143,
+            "n_human": 38,
+            "n_synthetic": 105,
+            "stratum": 1,
+            "words": [
+              55.0,
+              68.0
+            ]
+          },
+          {
+            "auroc": 0.7378542510121457,
+            "n": 166,
+            "n_human": 52,
+            "n_synthetic": 114,
+            "stratum": 2,
+            "words": [
+              68.0,
+              80.0
+            ]
+          },
+          {
+            "auroc": 0.7835107835107835,
+            "n": 136,
+            "n_human": 99,
+            "n_synthetic": 37,
+            "stratum": 3,
+            "words": [
+              80.0,
+              83.0
+            ]
+          },
+          {
+            "auroc": 0.7870542156256441,
+            "n": 140,
+            "n_human": 77,
+            "n_synthetic": 63,
+            "stratum": 4,
+            "words": [
+              83.0,
+              90.0
+            ]
+          },
+          {
+            "auroc": 0.8416313559322034,
+            "n": 155,
+            "n_human": 59,
+            "n_synthetic": 96,
+            "stratum": 5,
+            "words": [
+              90.0,
+              103.0
+            ]
+          },
+          {
+            "auroc": 0.9022435897435898,
+            "n": 142,
+            "n_human": 64,
+            "n_synthetic": 78,
+            "stratum": 6,
+            "words": [
+              103.0,
+              118.0
+            ]
+          },
+          {
+            "auroc": 0.932987012987013,
+            "n": 152,
+            "n_human": 75,
+            "n_synthetic": 77,
+            "stratum": 7,
+            "words": [
+              118.0,
+              138.0
+            ]
+          },
+          {
+            "auroc": 0.927476549988561,
+            "n": 140,
+            "n_human": 93,
+            "n_synthetic": 47,
+            "stratum": 8,
+            "words": [
+              138.0,
+              169.0
+            ]
+          },
+          {
+            "auroc": 0.9888765294771968,
+            "n": 147,
+            "n_human": 116,
+            "n_synthetic": 31,
+            "stratum": 9,
+            "words": [
+              169.0,
+              800.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.8629073756432247
+      },
+      "stratified_minus_auroc": 0.020178762073903234
+    },
+    "Fast-DetectGPT, GPT-2 white-box": {
+      "auroc": 0.7677783923303836,
+      "caliper_sweep": [
+        {
+          "auroc": 0.7755872938368056,
+          "caliper": "exact word count",
+          "mean_words_human": 102.8515625,
+          "mean_words_synthetic": 102.8515625,
+          "n": 768
+        },
+        {
+          "auroc": 0.7854969961630378,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 106.5823927765237,
+          "mean_words_synthetic": 106.15575620767494,
+          "n": 886
+        },
+        {
+          "auroc": 0.7771625469061577,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 107.7678916827853,
+          "mean_words_synthetic": 105.22437137330755,
+          "n": 1034
+        },
+        {
+          "auroc": 0.7782116247859688,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 107.5374149659864,
+          "mean_words_synthetic": 102.00340136054422,
+          "n": 1176
+        },
+        {
+          "auroc": 0.7631077022968914,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 109.84984984984985,
+          "mean_words_synthetic": 98.09909909909909,
+          "n": 1332
+        }
+      ],
+      "detector": "Fast-DetectGPT, GPT-2 white-box",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.7771625469061577,
+          "n": 1034
+        },
+        "descending": {
+          "auroc": 0.7872922105599659,
+          "n": 1096
+        },
+        "random": [
+          {
+            "auroc": 0.7787513732910156,
+            "draw": 0,
+            "n": 1024
+          },
+          {
+            "auroc": 0.7864608764648438,
+            "draw": 1,
+            "n": 1024
+          },
+          {
+            "auroc": 0.7873856209150326,
+            "draw": 2,
+            "n": 1020
+          },
+          {
+            "auroc": 0.7856629169253131,
+            "draw": 3,
+            "n": 1028
+          },
+          {
+            "auroc": 0.7870588235294117,
+            "draw": 4,
+            "n": 1020
+          }
+        ],
+        "spread_over_all_orders": 0.0102230740088749
+      },
+      "n": 1478,
+      "short_name": "Fast-DetectGPT, GPT-2 white-box",
+      "stratified": {
+        "comparable_pairs": 46640,
+        "strata": [
+          {
+            "auroc": 0.8658792650918635,
+            "n": 157,
+            "n_human": 127,
+            "n_synthetic": 30,
+            "stratum": 0,
+            "words": [
+              39.0,
+              55.0
+            ]
+          },
+          {
+            "auroc": 0.9045112781954887,
+            "n": 143,
+            "n_human": 38,
+            "n_synthetic": 105,
+            "stratum": 1,
+            "words": [
+              55.0,
+              68.0
+            ]
+          },
+          {
+            "auroc": 0.738697705802969,
+            "n": 166,
+            "n_human": 52,
+            "n_synthetic": 114,
+            "stratum": 2,
+            "words": [
+              68.0,
+              80.0
+            ]
+          },
+          {
+            "auroc": 0.8719628719628719,
+            "n": 136,
+            "n_human": 99,
+            "n_synthetic": 37,
+            "stratum": 3,
+            "words": [
+              80.0,
+              83.0
+            ]
+          },
+          {
+            "auroc": 0.7299525870954442,
+            "n": 140,
+            "n_human": 77,
+            "n_synthetic": 63,
+            "stratum": 4,
+            "words": [
+              83.0,
+              90.0
+            ]
+          },
+          {
+            "auroc": 0.7891949152542372,
+            "n": 155,
+            "n_human": 59,
+            "n_synthetic": 96,
+            "stratum": 5,
+            "words": [
+              90.0,
+              103.0
+            ]
+          },
+          {
+            "auroc": 0.8245192307692307,
+            "n": 142,
+            "n_human": 64,
+            "n_synthetic": 78,
+            "stratum": 6,
+            "words": [
+              103.0,
+              118.0
+            ]
+          },
+          {
+            "auroc": 0.8067532467532468,
+            "n": 152,
+            "n_human": 75,
+            "n_synthetic": 77,
+            "stratum": 7,
+            "words": [
+              118.0,
+              138.0
+            ]
+          },
+          {
+            "auroc": 0.8224662548615878,
+            "n": 140,
+            "n_human": 93,
+            "n_synthetic": 47,
+            "stratum": 8,
+            "words": [
+              138.0,
+              169.0
+            ]
+          },
+          {
+            "auroc": 0.8823692992213571,
+            "n": 147,
+            "n_human": 116,
+            "n_synthetic": 31,
+            "stratum": 9,
+            "words": [
+              169.0,
+              800.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.8155017152658662
+      },
+      "stratified_minus_auroc": 0.04772332293548265
+    },
+    "LLM judge, Qwen2.5-32B": {
+      "auroc": 0.81652,
+      "caliper_sweep": [
+        {
+          "auroc": 0.8168402777777777,
+          "caliper": "exact word count",
+          "mean_words_human": 98.61458333333333,
+          "mean_words_synthetic": 98.61458333333333,
+          "n": 192
+        },
+        {
+          "auroc": 0.784928,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 102.728,
+          "mean_words_synthetic": 102.296,
+          "n": 250
+        },
+        {
+          "auroc": 0.793896602191369,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 109.41509433962264,
+          "mean_words_synthetic": 107.28301886792453,
+          "n": 318
+        },
+        {
+          "auroc": 0.781711154513889,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 108.06770833333333,
+          "mean_words_synthetic": 103.328125,
+          "n": 384
+        },
+        {
+          "auroc": 0.7878482635470799,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 107.56459330143541,
+          "mean_words_synthetic": 95.69856459330144,
+          "n": 418
+        }
+      ],
+      "detector": "Qwen2.5-32B judge, one-word verdict",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.793896602191369,
+          "n": 318
+        },
+        "descending": {
+          "auroc": 0.7958859136144456,
+          "n": 342
+        },
+        "random": [
+          {
+            "auroc": 0.8080078125,
+            "draw": 0,
+            "n": 320
+          },
+          {
+            "auroc": 0.7939704166509842,
+            "draw": 1,
+            "n": 326
+          },
+          {
+            "auroc": 0.8046407467349166,
+            "draw": 2,
+            "n": 326
+          },
+          {
+            "auroc": 0.8097030373743839,
+            "draw": 3,
+            "n": 326
+          },
+          {
+            "auroc": 0.8038789818625209,
+            "draw": 4,
+            "n": 324
+          }
+        ],
+        "spread_over_all_orders": 0.015806435183014833
+      },
+      "n": 500,
+      "short_name": "LLM judge, Qwen2.5-32B",
+      "stratified": {
+        "comparable_pairs": 5019,
+        "strata": [
+          {
+            "auroc": 0.9215116279069767,
+            "n": 51,
+            "n_human": 43,
+            "n_synthetic": 8,
+            "stratum": 0,
+            "words": [
+              39.0,
+              54.0
+            ]
+          },
+          {
+            "auroc": 0.7874564459930313,
+            "n": 55,
+            "n_human": 14,
+            "n_synthetic": 41,
+            "stratum": 1,
+            "words": [
+              54.0,
+              65.0
+            ]
+          },
+          {
+            "auroc": 0.956140350877193,
+            "n": 44,
+            "n_human": 6,
+            "n_synthetic": 38,
+            "stratum": 2,
+            "words": [
+              65.0,
+              78.70000000000002
+            ]
+          },
+          {
+            "auroc": 0.5611111111111111,
+            "n": 58,
+            "n_human": 40,
+            "n_synthetic": 18,
+            "stratum": 3,
+            "words": [
+              78.70000000000002,
+              82.0
+            ]
+          },
+          {
+            "auroc": 0.592809364548495,
+            "n": 49,
+            "n_human": 26,
+            "n_synthetic": 23,
+            "stratum": 4,
+            "words": [
+              82.0,
+              89.0
+            ]
+          },
+          {
+            "auroc": 0.8045454545454546,
+            "n": 43,
+            "n_human": 10,
+            "n_synthetic": 33,
+            "stratum": 5,
+            "words": [
+              89.0,
+              100.40000000000003
+            ]
+          },
+          {
+            "auroc": 0.8915966386554622,
+            "n": 52,
+            "n_human": 17,
+            "n_synthetic": 35,
+            "stratum": 6,
+            "words": [
+              100.40000000000003,
+              116.0
+            ]
+          },
+          {
+            "auroc": 0.9232758620689655,
+            "n": 49,
+            "n_human": 29,
+            "n_synthetic": 20,
+            "stratum": 7,
+            "words": [
+              116.0,
+              137.0
+            ]
+          },
+          {
+            "auroc": 0.8998316498316499,
+            "n": 49,
+            "n_human": 27,
+            "n_synthetic": 22,
+            "stratum": 8,
+            "words": [
+              137.0,
+              171.30000000000007
+            ]
+          },
+          {
+            "auroc": 0.9539473684210527,
+            "n": 50,
+            "n_human": 38,
+            "n_synthetic": 12,
+            "stratum": 9,
+            "words": [
+              171.30000000000007,
+              800.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.8062363020522016
+      },
+      "stratified_minus_auroc": -0.010283697947798376
+    },
+    "RoBERTa-base, fine-tuned (OOD)": {
+      "auroc": 0.9474907817109145,
+      "caliper_sweep": [
+        {
+          "auroc": 0.9486524793836805,
+          "caliper": "exact word count",
+          "mean_words_human": 102.8515625,
+          "mean_words_synthetic": 102.8515625,
+          "n": 768
+        },
+        {
+          "auroc": 0.9533933930873532,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 106.5823927765237,
+          "mean_words_synthetic": 106.15575620767494,
+          "n": 886
+        },
+        {
+          "auroc": 0.9569754086400861,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 107.7678916827853,
+          "mean_words_synthetic": 105.22437137330755,
+          "n": 1034
+        },
+        {
+          "auroc": 0.9563896987366375,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 107.5374149659864,
+          "mean_words_synthetic": 102.00340136054422,
+          "n": 1176
+        },
+        {
+          "auroc": 0.9531231682132584,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 109.84984984984985,
+          "mean_words_synthetic": 98.09909909909909,
+          "n": 1332
+        }
+      ],
+      "detector": "RoBERTa-base fine-tuned (OOD)",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.9569754086400861,
+          "n": 1034
+        },
+        "descending": {
+          "auroc": 0.9521018701049603,
+          "n": 1096
+        },
+        "random": [
+          {
+            "auroc": 0.9565412203537823,
+            "draw": 0,
+            "n": 1022
+          },
+          {
+            "auroc": 0.9533456523045489,
+            "draw": 1,
+            "n": 1032
+          },
+          {
+            "auroc": 0.953533256439831,
+            "draw": 2,
+            "n": 1020
+          },
+          {
+            "auroc": 0.9547249106087722,
+            "draw": 3,
+            "n": 1026
+          },
+          {
+            "auroc": 0.9549634755863131,
+            "draw": 4,
+            "n": 1020
+          }
+        ],
+        "spread_over_all_orders": 0.004873538535125843
+      },
+      "n": 1478,
+      "short_name": "RoBERTa-base, fine-tuned (OOD)",
+      "stratified": {
+        "comparable_pairs": 46640,
+        "strata": [
+          {
+            "auroc": 0.8622047244094488,
+            "n": 157,
+            "n_human": 127,
+            "n_synthetic": 30,
+            "stratum": 0,
+            "words": [
+              39.0,
+              55.0
+            ]
+          },
+          {
+            "auroc": 0.7223057644110276,
+            "n": 143,
+            "n_human": 38,
+            "n_synthetic": 105,
+            "stratum": 1,
+            "words": [
+              55.0,
+              68.0
+            ]
+          },
+          {
+            "auroc": 0.9114372469635628,
+            "n": 166,
+            "n_human": 52,
+            "n_synthetic": 114,
+            "stratum": 2,
+            "words": [
+              68.0,
+              80.0
+            ]
+          },
+          {
+            "auroc": 0.9972699972699973,
+            "n": 136,
+            "n_human": 99,
+            "n_synthetic": 37,
+            "stratum": 3,
+            "words": [
+              80.0,
+              83.0
+            ]
+          },
+          {
+            "auroc": 0.9952587095444239,
+            "n": 140,
+            "n_human": 77,
+            "n_synthetic": 63,
+            "stratum": 4,
+            "words": [
+              83.0,
+              90.0
+            ]
+          },
+          {
+            "auroc": 0.955861581920904,
+            "n": 155,
+            "n_human": 59,
+            "n_synthetic": 96,
+            "stratum": 5,
+            "words": [
+              90.0,
+              103.0
+            ]
+          },
+          {
+            "auroc": 0.9749599358974359,
+            "n": 142,
+            "n_human": 64,
+            "n_synthetic": 78,
+            "stratum": 6,
+            "words": [
+              103.0,
+              118.0
+            ]
+          },
+          {
+            "auroc": 0.9833766233766233,
+            "n": 152,
+            "n_human": 75,
+            "n_synthetic": 77,
+            "stratum": 7,
+            "words": [
+              118.0,
+              138.0
+            ]
+          },
+          {
+            "auroc": 0.9915351178220086,
+            "n": 140,
+            "n_human": 93,
+            "n_synthetic": 47,
+            "stratum": 8,
+            "words": [
+              138.0,
+              169.0
+            ]
+          },
+          {
+            "auroc": 0.9724694104560623,
+            "n": 147,
+            "n_human": 116,
+            "n_synthetic": 31,
+            "stratum": 9,
+            "words": [
+              169.0,
+              800.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.940008576329331
+      },
+      "stratified_minus_auroc": -0.0074822053815835066
+    },
+    "SynDet-Lite 15 verified features, ported extractors (OOD)": {
+      "auroc": 0.7759762465505757,
+      "caliper_sweep": [
+        {
+          "auroc": 0.7517096606648199,
+          "caliper": "exact word count",
+          "mean_words_human": 110.54276315789474,
+          "mean_words_synthetic": 110.54276315789474,
+          "n": 608
+        },
+        {
+          "auroc": 0.7409194970913868,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 113.82739726027397,
+          "mean_words_synthetic": 113.44383561643835,
+          "n": 730
+        },
+        {
+          "auroc": 0.7323337521214927,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 115.1056338028169,
+          "mean_words_synthetic": 112.5469483568075,
+          "n": 852
+        },
+        {
+          "auroc": 0.7410921816084434,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 114.38174273858921,
+          "mean_words_synthetic": 108.87136929460581,
+          "n": 964
+        },
+        {
+          "auroc": 0.7445023900884495,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 113.94556451612904,
+          "mean_words_synthetic": 108.17943548387096,
+          "n": 992
+        }
+      ],
+      "detector": "SynDet-Lite 15 verified features, ported extractors (OOD)",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.7323337521214927,
+          "n": 852
+        },
+        "descending": {
+          "auroc": 0.7375150034293553,
+          "n": 864
+        },
+        "random": [
+          {
+            "auroc": 0.7310233705907969,
+            "draw": 0,
+            "n": 830
+          },
+          {
+            "auroc": 0.7334535249498243,
+            "draw": 1,
+            "n": 834
+          },
+          {
+            "auroc": 0.7271519045857988,
+            "draw": 2,
+            "n": 832
+          },
+          {
+            "auroc": 0.724545543421378,
+            "draw": 3,
+            "n": 834
+          },
+          {
+            "auroc": 0.7282342437215265,
+            "draw": 4,
+            "n": 836
+          }
+        ],
+        "spread_over_all_orders": 0.012969460007977274
+      },
+      "n": 1174,
+      "short_name": "SynDet-Lite 15 verified features, ported extractors (OOD)",
+      "stratified": {
+        "comparable_pairs": 30868,
+        "strata": [
+          {
+            "auroc": 0.7705128205128206,
+            "n": 118,
+            "n_human": 78,
+            "n_synthetic": 40,
+            "stratum": 0,
+            "words": [
+              39.0,
+              67.30000000000001
+            ]
+          },
+          {
+            "auroc": 0.6673469387755102,
+            "n": 129,
+            "n_human": 49,
+            "n_synthetic": 80,
+            "stratum": 1,
+            "words": [
+              67.30000000000001,
+              80.0
+            ]
+          },
+          {
+            "auroc": 0.8741974317817014,
+            "n": 117,
+            "n_human": 89,
+            "n_synthetic": 28,
+            "stratum": 2,
+            "words": [
+              80.0,
+              83.0
+            ]
+          },
+          {
+            "auroc": 0.7697802197802198,
+            "n": 107,
+            "n_human": 65,
+            "n_synthetic": 42,
+            "stratum": 3,
+            "words": [
+              83.0,
+              89.0
+            ]
+          },
+          {
+            "auroc": 0.7039007092198581,
+            "n": 119,
+            "n_human": 47,
+            "n_synthetic": 72,
+            "stratum": 4,
+            "words": [
+              89.0,
+              101.0
+            ]
+          },
+          {
+            "auroc": 0.7290275761973876,
+            "n": 118,
+            "n_human": 53,
+            "n_synthetic": 65,
+            "stratum": 5,
+            "words": [
+              101.0,
+              115.0
+            ]
+          },
+          {
+            "auroc": 0.8491803278688524,
+            "n": 116,
+            "n_human": 61,
+            "n_synthetic": 55,
+            "stratum": 6,
+            "words": [
+              115.0,
+              128.0
+            ]
+          },
+          {
+            "auroc": 0.7934322033898306,
+            "n": 115,
+            "n_human": 59,
+            "n_synthetic": 56,
+            "stratum": 7,
+            "words": [
+              128.0,
+              147.4000000000001
+            ]
+          },
+          {
+            "auroc": 0.7957848837209303,
+            "n": 118,
+            "n_human": 86,
+            "n_synthetic": 32,
+            "stratum": 8,
+            "words": [
+              147.4000000000001,
+              185.0
+            ]
+          },
+          {
+            "auroc": 0.8846153846153846,
+            "n": 117,
+            "n_human": 91,
+            "n_synthetic": 26,
+            "stratum": 9,
+            "words": [
+              185.0,
+              800.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.7757872230141246
+      },
+      "stratified_minus_auroc": -0.00018902353645111614
+    },
+    "SynDet-Lite 19 features, ported extractors (OOD)": {
+      "auroc": 0.8548828622358033,
+      "caliper_sweep": [
+        {
+          "auroc": 0.8410768020577107,
+          "caliper": "exact word count",
+          "mean_words_human": 113.7243816254417,
+          "mean_words_synthetic": 113.7243816254417,
+          "n": 566
+        },
+        {
+          "auroc": 0.8278351579363783,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 117.24046920821114,
+          "mean_words_synthetic": 116.86217008797654,
+          "n": 682
+        },
+        {
+          "auroc": 0.827930174563591,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 118.11471321695761,
+          "mean_words_synthetic": 115.52369077306733,
+          "n": 802
+        },
+        {
+          "auroc": 0.8319378960772073,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 117.57427937915743,
+          "mean_words_synthetic": 111.81374722838137,
+          "n": 902
+        },
+        {
+          "auroc": 0.83495905249152,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 117.66017316017316,
+          "mean_words_synthetic": 111.37662337662337,
+          "n": 924
+        }
+      ],
+      "detector": "SynDet-Lite 19 features, ported extractors (OOD)",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.827930174563591,
+          "n": 802
+        },
+        "descending": {
+          "auroc": 0.827049967099107,
+          "n": 814
+        },
+        "random": [
+          {
+            "auroc": 0.8203863794480661,
+            "draw": 0,
+            "n": 788
+          },
+          {
+            "auroc": 0.8228897509268376,
+            "draw": 1,
+            "n": 778
+          },
+          {
+            "auroc": 0.8263180726323901,
+            "draw": 2,
+            "n": 786
+          },
+          {
+            "auroc": 0.8236411911703456,
+            "draw": 3,
+            "n": 784
+          },
+          {
+            "auroc": 0.8277036432738314,
+            "draw": 4,
+            "n": 786
+          }
+        ],
+        "spread_over_all_orders": 0.007543795115524832
+      },
+      "n": 1074,
+      "short_name": "SynDet-Lite 19 features, ported extractors (OOD)",
+      "stratified": {
+        "comparable_pairs": 24045,
+        "strata": [
+          {
+            "auroc": 0.8665158371040724,
+            "n": 111,
+            "n_human": 26,
+            "n_synthetic": 85,
+            "stratum": 0,
+            "words": [
+              40.0,
+              79.0
+            ]
+          },
+          {
+            "auroc": 0.9037999037999038,
+            "n": 120,
+            "n_human": 99,
+            "n_synthetic": 21,
+            "stratum": 1,
+            "words": [
+              79.0,
+              82.0
+            ]
+          },
+          {
+            "auroc": 0.8835282651072125,
+            "n": 103,
+            "n_human": 76,
+            "n_synthetic": 27,
+            "stratum": 2,
+            "words": [
+              82.0,
+              86.0
+            ]
+          },
+          {
+            "auroc": 0.8521876231769807,
+            "n": 102,
+            "n_human": 43,
+            "n_synthetic": 59,
+            "stratum": 3,
+            "words": [
+              86.0,
+              94.0
+            ]
+          },
+          {
+            "auroc": 0.8043990573448547,
+            "n": 105,
+            "n_human": 38,
+            "n_synthetic": 67,
+            "stratum": 4,
+            "words": [
+              94.0,
+              107.0
+            ]
+          },
+          {
+            "auroc": 0.8711901306240929,
+            "n": 105,
+            "n_human": 52,
+            "n_synthetic": 53,
+            "stratum": 5,
+            "words": [
+              107.0,
+              119.0
+            ]
+          },
+          {
+            "auroc": 0.9063224097980801,
+            "n": 110,
+            "n_human": 57,
+            "n_synthetic": 53,
+            "stratum": 6,
+            "words": [
+              119.0,
+              133.0
+            ]
+          },
+          {
+            "auroc": 0.8975346687211094,
+            "n": 103,
+            "n_human": 59,
+            "n_synthetic": 44,
+            "stratum": 7,
+            "words": [
+              133.0,
+              151.4000000000001
+            ]
+          },
+          {
+            "auroc": 0.8005093378607809,
+            "n": 107,
+            "n_human": 76,
+            "n_synthetic": 31,
+            "stratum": 8,
+            "words": [
+              151.4000000000001,
+              192.4000000000001
+            ]
+          },
+          {
+            "auroc": 0.9223044397463002,
+            "n": 108,
+            "n_human": 86,
+            "n_synthetic": 22,
+            "stratum": 9,
+            "words": [
+              192.4000000000001,
+              800.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.8699105843210647
+      },
+      "stratified_minus_auroc": 0.015027722085261375
+    },
+    "SynDet-Lite, 19 features (OOD)": {
+      "auroc": 0.565766607952924,
+      "caliper_sweep": [
+        {
+          "auroc": 0.5086214616873679,
+          "caliper": "exact word count",
+          "mean_words_human": 103.22572178477691,
+          "mean_words_synthetic": 103.22572178477691,
+          "n": 762
+        },
+        {
+          "auroc": 0.5159452479338843,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 106.84772727272727,
+          "mean_words_synthetic": 106.40681818181818,
+          "n": 880
+        },
+        {
+          "auroc": 0.5240947832001489,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 108.10526315789474,
+          "mean_words_synthetic": 105.5243664717349,
+          "n": 1026
+        },
+        {
+          "auroc": 0.5278237895312882,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 107.926243567753,
+          "mean_words_synthetic": 102.30360205831904,
+          "n": 1166
+        },
+        {
+          "auroc": 0.5507429078673408,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 110.66920731707317,
+          "mean_words_synthetic": 98.27591463414635,
+          "n": 1312
+        }
+      ],
+      "detector": "SynDet-Lite 19 features (OOD)",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.5240947832001489,
+          "n": 1026
+        },
+        "descending": {
+          "auroc": 0.5095167356850455,
+          "n": 1086
+        },
+        "random": [
+          {
+            "auroc": 0.5198605841416392,
+            "draw": 0,
+            "n": 1018
+          },
+          {
+            "auroc": 0.5217351240074503,
+            "draw": 1,
+            "n": 1010
+          },
+          {
+            "auroc": 0.5255273227469801,
+            "draw": 2,
+            "n": 1026
+          },
+          {
+            "auroc": 0.522916186082276,
+            "draw": 3,
+            "n": 1020
+          },
+          {
+            "auroc": 0.5225759511504124,
+            "draw": 4,
+            "n": 1018
+          }
+        ],
+        "spread_over_all_orders": 0.01601058706193459
+      },
+      "n": 1428,
+      "short_name": "SynDet-Lite, 19 features (OOD)",
+      "stratified": {
+        "comparable_pairs": 45330,
+        "strata": [
+          {
+            "auroc": 0.2617063492063492,
+            "n": 153,
+            "n_human": 105,
+            "n_synthetic": 48,
+            "stratum": 0,
+            "words": [
+              39.0,
+              58.0
+            ]
+          },
+          {
+            "auroc": 0.35517241379310344,
+            "n": 136,
+            "n_human": 20,
+            "n_synthetic": 116,
+            "stratum": 1,
+            "words": [
+              58.0,
+              71.0
+            ]
+          },
+          {
+            "auroc": 0.5696487897484576,
+            "n": 184,
+            "n_human": 86,
+            "n_synthetic": 98,
+            "stratum": 2,
+            "words": [
+              71.0,
+              81.0
+            ]
+          },
+          {
+            "auroc": 0.4991561181434599,
+            "n": 109,
+            "n_human": 79,
+            "n_synthetic": 30,
+            "stratum": 3,
+            "words": [
+              81.0,
+              84.0
+            ]
+          },
+          {
+            "auroc": 0.5503759398496241,
+            "n": 146,
+            "n_human": 76,
+            "n_synthetic": 70,
+            "stratum": 4,
+            "words": [
+              84.0,
+              92.0
+            ]
+          },
+          {
+            "auroc": 0.514090909090909,
+            "n": 138,
+            "n_human": 50,
+            "n_synthetic": 88,
+            "stratum": 5,
+            "words": [
+              92.0,
+              105.0
+            ]
+          },
+          {
+            "auroc": 0.48133116883116883,
+            "n": 141,
+            "n_human": 64,
+            "n_synthetic": 77,
+            "stratum": 6,
+            "words": [
+              105.0,
+              120.0
+            ]
+          },
+          {
+            "auroc": 0.6490945674044266,
+            "n": 141,
+            "n_human": 71,
+            "n_synthetic": 70,
+            "stratum": 7,
+            "words": [
+              120.0,
+              139.0
+            ]
+          },
+          {
+            "auroc": 0.6060322656067337,
+            "n": 138,
+            "n_human": 91,
+            "n_synthetic": 47,
+            "stratum": 8,
+            "words": [
+              139.0,
+              171.0
+            ]
+          },
+          {
+            "auroc": 0.5895636252670126,
+            "n": 142,
+            "n_human": 113,
+            "n_synthetic": 29,
+            "stratum": 9,
+            "words": [
+              171.0,
+              800.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.5170747849106552
+      },
+      "stratified_minus_auroc": -0.04869182304226882
+    },
+    "SynDet-Lite, 19 features (in-domain)": {
+      "auroc": 0.9868838594895412,
+      "caliper_sweep": [
+        {
+          "auroc": 0.8914064373380602,
+          "caliper": "exact word count",
+          "mean_words_human": 257.1303616484441,
+          "mean_words_synthetic": 257.1303616484441,
+          "n": 2378
+        },
+        {
+          "auroc": 0.8922896645793291,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 255.03858267716535,
+          "mean_words_synthetic": 254.1992125984252,
+          "n": 2540
+        },
+        {
+          "auroc": 0.9095957837696702,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 252.6554332874828,
+          "mean_words_synthetic": 246.1292984869326,
+          "n": 2908
+        },
+        {
+          "auroc": 0.9257610527448098,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 253.02215568862275,
+          "mean_words_synthetic": 237.61437125748503,
+          "n": 3340
+        },
+        {
+          "auroc": 0.9483300756352511,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 257.32852165256344,
+          "mean_words_synthetic": 224.73369835739175,
+          "n": 4018
+        }
+      ],
+      "detector": "SynDet-Lite 19 features (in-domain, out-of-fold)",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.9095957837696702,
+          "n": 2908
+        },
+        "descending": {
+          "auroc": 0.8900797642635776,
+          "n": 2430
+        },
+        "random": [
+          {
+            "auroc": 0.894243119990145,
+            "draw": 0,
+            "n": 2542
+          },
+          {
+            "auroc": 0.8940636638790892,
+            "draw": 1,
+            "n": 2552
+          },
+          {
+            "auroc": 0.894724183006536,
+            "draw": 2,
+            "n": 2550
+          },
+          {
+            "auroc": 0.8942773446722294,
+            "draw": 3,
+            "n": 2554
+          },
+          {
+            "auroc": 0.8930170333267716,
+            "draw": 4,
+            "n": 2546
+          }
+        ],
+        "spread_over_all_orders": 0.019516019506092608
+      },
+      "n": 9462,
+      "short_name": "SynDet-Lite, 19 features (in-domain)",
+      "stratified": {
+        "comparable_pairs": 773031,
+        "strata": [
+          {
+            "auroc": null,
+            "n": 987,
+            "reason": "one class is empty in this stratum",
+            "stratum": 0,
+            "words": [
+              55.0,
+              159.0
+            ]
+          },
+          {
+            "auroc": null,
+            "n": 925,
+            "reason": "one class is empty in this stratum",
+            "stratum": 1,
+            "words": [
+              159.0,
+              179.0
+            ]
+          },
+          {
+            "auroc": null,
+            "n": 932,
+            "reason": "one class is empty in this stratum",
+            "stratum": 2,
+            "words": [
+              179.0,
+              199.0
+            ]
+          },
+          {
+            "auroc": 0.8914538492992825,
+            "n": 990,
+            "n_human": 441,
+            "n_synthetic": 549,
+            "stratum": 3,
+            "words": [
+              199.0,
+              215.0
+            ]
+          },
+          {
+            "auroc": 0.894993894993895,
+            "n": 906,
+            "n_human": 546,
+            "n_synthetic": 360,
+            "stratum": 4,
+            "words": [
+              215.0,
+              240.0
+            ]
+          },
+          {
+            "auroc": 0.8861251457442674,
+            "n": 941,
+            "n_human": 775,
+            "n_synthetic": 166,
+            "stratum": 5,
+            "words": [
+              240.0,
+              292.0
+            ]
+          },
+          {
+            "auroc": 0.9743013069531165,
+            "n": 944,
+            "n_human": 871,
+            "n_synthetic": 73,
+            "stratum": 6,
+            "words": [
+              292.0,
+              364.0
+            ]
+          },
+          {
+            "auroc": 0.9811144538481883,
+            "n": 948,
+            "n_human": 796,
+            "n_synthetic": 152,
+            "stratum": 7,
+            "words": [
+              364.0,
+              450.0
+            ]
+          },
+          {
+            "auroc": 0.9702890665657378,
+            "n": 942,
+            "n_human": 919,
+            "n_synthetic": 23,
+            "stratum": 8,
+            "words": [
+              450.0,
+              607.8999999999996
+            ]
+          },
+          {
+            "auroc": null,
+            "n": 947,
+            "reason": "one class is empty in this stratum",
+            "stratum": 9,
+            "words": [
+              607.8999999999996,
+              999.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.9144704416769832
+      },
+      "stratified_minus_auroc": -0.07241341781255795
+    },
+    "SynDet-Lite, residualized features (in-domain)": {
+      "auroc": 0.8975680812390534,
+      "caliper_sweep": [
+        {
+          "auroc": 0.8437775204584215,
+          "caliper": "exact word count",
+          "mean_words_human": 257.1303616484441,
+          "mean_words_synthetic": 257.1303616484441,
+          "n": 2378
+        },
+        {
+          "auroc": 0.8443071486142972,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 255.03858267716535,
+          "mean_words_synthetic": 254.1992125984252,
+          "n": 2540
+        },
+        {
+          "auroc": 0.8544710886252221,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 252.6554332874828,
+          "mean_words_synthetic": 246.1292984869326,
+          "n": 2908
+        },
+        {
+          "auroc": 0.8562831223779985,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 253.02215568862275,
+          "mean_words_synthetic": 237.61437125748503,
+          "n": 3340
+        },
+        {
+          "auroc": 0.8658646840833967,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 257.32852165256344,
+          "mean_words_synthetic": 224.73369835739175,
+          "n": 4018
+        }
+      ],
+      "detector": "SynDet-Lite on residualized features (in-domain, out-of-fold)",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.8544710886252221,
+          "n": 2908
+        },
+        "descending": {
+          "auroc": 0.8407241443546885,
+          "n": 2430
+        },
+        "random": [
+          {
+            "auroc": 0.8453607607238377,
+            "draw": 0,
+            "n": 2538
+          },
+          {
+            "auroc": 0.8406856084499527,
+            "draw": 1,
+            "n": 2542
+          },
+          {
+            "auroc": 0.8434826660156252,
+            "draw": 2,
+            "n": 2560
+          },
+          {
+            "auroc": 0.8455334192607125,
+            "draw": 3,
+            "n": 2548
+          },
+          {
+            "auroc": 0.8445563781035643,
+            "draw": 4,
+            "n": 2542
+          }
+        ],
+        "spread_over_all_orders": 0.013785480175269482
+      },
+      "n": 9462,
+      "short_name": "SynDet-Lite, residualized features (in-domain)",
+      "stratified": {
+        "comparable_pairs": 773031,
+        "strata": [
+          {
+            "auroc": null,
+            "n": 987,
+            "reason": "one class is empty in this stratum",
+            "stratum": 0,
+            "words": [
+              55.0,
+              159.0
+            ]
+          },
+          {
+            "auroc": null,
+            "n": 925,
+            "reason": "one class is empty in this stratum",
+            "stratum": 1,
+            "words": [
+              159.0,
+              179.0
+            ]
+          },
+          {
+            "auroc": null,
+            "n": 932,
+            "reason": "one class is empty in this stratum",
+            "stratum": 2,
+            "words": [
+              179.0,
+              199.0
+            ]
+          },
+          {
+            "auroc": 0.8415052724186214,
+            "n": 990,
+            "n_human": 441,
+            "n_synthetic": 549,
+            "stratum": 3,
+            "words": [
+              199.0,
+              215.0
+            ]
+          },
+          {
+            "auroc": 0.8406491656491657,
+            "n": 906,
+            "n_human": 546,
+            "n_synthetic": 360,
+            "stratum": 4,
+            "words": [
+              215.0,
+              240.0
+            ]
+          },
+          {
+            "auroc": 0.7729576369996114,
+            "n": 941,
+            "n_human": 775,
+            "n_synthetic": 166,
+            "stratum": 5,
+            "words": [
+              240.0,
+              292.0
+            ]
+          },
+          {
+            "auroc": 0.8924398030920214,
+            "n": 944,
+            "n_human": 871,
+            "n_synthetic": 73,
+            "stratum": 6,
+            "words": [
+              292.0,
+              364.0
+            ]
+          },
+          {
+            "auroc": 0.8742396191483734,
+            "n": 948,
+            "n_human": 796,
+            "n_synthetic": 152,
+            "stratum": 7,
+            "words": [
+              364.0,
+              450.0
+            ]
+          },
+          {
+            "auroc": 0.8894828972891139,
+            "n": 942,
+            "n_human": 919,
+            "n_synthetic": 23,
+            "stratum": 8,
+            "words": [
+              450.0,
+              607.8999999999996
+            ]
+          },
+          {
+            "auroc": null,
+            "n": 947,
+            "reason": "one class is empty in this stratum",
+            "stratum": 9,
+            "words": [
+              607.8999999999996,
+              999.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.8405044558368293
+      },
+      "stratified_minus_auroc": -0.057063625402224094
+    },
+    "Word count alone (positive control)": {
+      "auroc": 0.9418293562010791,
+      "caliper_sweep": [
+        {
+          "auroc": 0.49903517030588074,
+          "caliper": "exact word count",
+          "mean_words_human": 257.1303616484441,
+          "mean_words_synthetic": 257.1303616484441,
+          "n": 2378
+        },
+        {
+          "auroc": 0.5164098828197656,
+          "caliper": "max(1 word, 1%)",
+          "mean_words_human": 255.03858267716535,
+          "mean_words_synthetic": 254.1992125984252,
+          "n": 2540
+        },
+        {
+          "auroc": 0.5985090222107019,
+          "caliper": "max(5 words, 5%)",
+          "mean_words_human": 252.6554332874828,
+          "mean_words_synthetic": 246.1292984869326,
+          "n": 2908
+        },
+        {
+          "auroc": 0.6752045609380043,
+          "caliper": "max(10 words, 10%)",
+          "mean_words_human": 253.02215568862275,
+          "mean_words_synthetic": 237.61437125748503,
+          "n": 3340
+        },
+        {
+          "auroc": 0.758504103361652,
+          "caliper": "max(20 words, 20%)",
+          "mean_words_human": 257.32852165256344,
+          "mean_words_synthetic": 224.73369835739175,
+          "n": 4018
+        }
+      ],
+      "detector": "log word count alone (in-domain, out-of-fold)",
+      "matching_order": {
+        "ascending": {
+          "auroc": 0.5985090222107019,
+          "n": 2908
+        },
+        "descending": {
+          "auroc": 0.4868546461413402,
+          "n": 2430
+        },
+        "random": [
+          {
+            "auroc": 0.5239063576472286,
+            "draw": 0,
+            "n": 2558
+          },
+          {
+            "auroc": 0.5217848070478867,
+            "draw": 1,
+            "n": 2552
+          },
+          {
+            "auroc": 0.5225104845746902,
+            "draw": 2,
+            "n": 2554
+          },
+          {
+            "auroc": 0.5223854792110927,
+            "draw": 3,
+            "n": 2552
+          },
+          {
+            "auroc": 0.5231169618005198,
+            "draw": 4,
+            "n": 2554
+          }
+        ],
+        "spread_over_all_orders": 0.11165437606936168
+      },
+      "n": 9462,
+      "short_name": "Word count alone (positive control)",
+      "stratified": {
+        "comparable_pairs": 773031,
+        "strata": [
+          {
+            "auroc": null,
+            "n": 987,
+            "reason": "one class is empty in this stratum",
+            "stratum": 0,
+            "words": [
+              55.0,
+              159.0
+            ]
+          },
+          {
+            "auroc": null,
+            "n": 925,
+            "reason": "one class is empty in this stratum",
+            "stratum": 1,
+            "words": [
+              159.0,
+              179.0
+            ]
+          },
+          {
+            "auroc": null,
+            "n": 932,
+            "reason": "one class is empty in this stratum",
+            "stratum": 2,
+            "words": [
+              179.0,
+              199.0
+            ]
+          },
+          {
+            "auroc": 0.5035087501910297,
+            "n": 990,
+            "n_human": 441,
+            "n_synthetic": 549,
+            "stratum": 3,
+            "words": [
+              199.0,
+              215.0
+            ]
+          },
+          {
+            "auroc": 0.54627849002849,
+            "n": 906,
+            "n_human": 546,
+            "n_synthetic": 360,
+            "stratum": 4,
+            "words": [
+              215.0,
+              240.0
+            ]
+          },
+          {
+            "auroc": 0.6370928876797513,
+            "n": 941,
+            "n_human": 775,
+            "n_synthetic": 166,
+            "stratum": 5,
+            "words": [
+              240.0,
+              292.0
+            ]
+          },
+          {
+            "auroc": 0.42598650582702924,
+            "n": 944,
+            "n_human": 871,
+            "n_synthetic": 73,
+            "stratum": 6,
+            "words": [
+              292.0,
+              364.0
+            ]
+          },
+          {
+            "auroc": 0.5147365115048929,
+            "n": 948,
+            "n_human": 796,
+            "n_synthetic": 152,
+            "stratum": 7,
+            "words": [
+              364.0,
+              450.0
+            ]
+          },
+          {
+            "auroc": 0.9256517008090079,
+            "n": 942,
+            "n_human": 919,
+            "n_synthetic": 23,
+            "stratum": 8,
+            "words": [
+              450.0,
+              607.8999999999996
+            ]
+          },
+          {
+            "auroc": null,
+            "n": 947,
+            "reason": "one class is empty in this stratum",
+            "stratum": 9,
+            "words": [
+              607.8999999999996,
+              999.0
+            ]
+          }
+        ],
+        "stratified_auroc": 0.5435390042572679
+      },
+      "stratified_minus_auroc": -0.39829035194381124
+    }
+  },
+  "seed": 42,
+  "strata": 10,
+  "subsample_representativeness": {
+    "detectors": {
+      "Binoculars, Falcon-7B pair": {
+        "auroc_all_1478": 0.8486393805309734,
+        "auroc_on_the_500": 0.836096,
+        "difference": -0.01254338053097348,
+        "n_on_subsample": 500
+      },
+      "Binoculars, GPT-2 / GPT-2-medium": {
+        "auroc_all_1478": 0.7219487463126844,
+        "auroc_on_the_500": 0.73064,
+        "difference": 0.008691253687315603,
+        "n_on_subsample": 500
+      },
+      "Binoculars, GPT-2-large / GPT-2-XL": {
+        "auroc_all_1478": 0.7871552359882007,
+        "auroc_on_the_500": 0.7876639999999999,
+        "difference": 0.0005087640117992231,
+        "n_on_subsample": 500
+      },
+      "Fast-DetectGPT, Falcon-7B pair": {
+        "auroc_all_1478": 0.8427286135693215,
+        "auroc_on_the_500": 0.8347199999999999,
+        "difference": -0.008008613569321588,
+        "n_on_subsample": 500
+      },
+      "Fast-DetectGPT, GPT-2 white-box": {
+        "auroc_all_1478": 0.7677783923303836,
+        "auroc_on_the_500": 0.76912,
+        "difference": 0.0013416076696164403,
+        "n_on_subsample": 500
+      },
+      "RoBERTa-base, fine-tuned (OOD)": {
+        "auroc_all_1478": 0.9474907817109145,
+        "auroc_on_the_500": 0.93552,
+        "difference": -0.01197078171091448,
+        "n_on_subsample": 500
+      }
+    },
+    "note": "every detector that scored all 1,478 out-of-domain documents, rescored on the same 500 rows the three expensive runs used, so the subsample can be judged on detectors that saw both",
+    "shared_by": [
+      "DetectGPT, 100 perturbations",
+      "DetectGPT, 25 perturbations",
+      "LLM judge, Qwen2.5-32B"
+    ],
+    "subsample_n": 500
+  }
+}

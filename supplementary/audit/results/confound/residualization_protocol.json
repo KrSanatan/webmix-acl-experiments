@@ -1,0 +1,260 @@
+{
+  "analysis": "CAP steps 2 and 3 under the shipped and leakage-free protocols",
+  "cache_sha256": {
+    "signal1_perplexity.jsonl": "6765d9676b3fd702c6b4d3d143dd442a9dcb36b3bab97091d772f20a714f5d6b",
+    "signal2_lexical.jsonl": "41223f24a8bf4904206bd6998e1faf695c16e9396f897d265e67670b3afba4e9",
+    "signal3_burstiness.jsonl": "f12fa0c4f1d115e540f5f5f0e26e8ecb3ddeda375aa18b1e1075f53ae7c2b1dd",
+    "signal4_syntactic.jsonl": "04b55172169a3d98d8796ae030fc331eb1987dd8a98184037efa40d0aea1b0be",
+    "signal5_similarity.jsonl": "4422b033c4740556a7c1c7e27892bb8cbd58ebff2b38d697cec70d064b63ef7c"
+  },
+  "cells": {
+    "full_19_features": {
+      "folds": [
+        {
+          "auroc": 0.985733792569344,
+          "n_test": 1893
+        },
+        {
+          "auroc": 0.9896785121477889,
+          "n_test": 1893
+        },
+        {
+          "auroc": 0.9885953374455733,
+          "n_test": 1892
+        },
+        {
+          "auroc": 0.9893559632445272,
+          "n_test": 1892
+        },
+        {
+          "auroc": 0.9883828885661914,
+          "n_test": 1892
+        }
+      ],
+      "mean_auroc": 0.9883492987946848,
+      "n": 9462,
+      "n_groups": 4632,
+      "n_synthetic": 4167,
+      "pooled_oof_auroc": 0.9882907497711797,
+      "setup": "no residualization; the reference for the drop",
+      "std_auroc": 0.0013915974675116447
+    },
+    "length_matched_band": {
+      "folds": [
+        {
+          "auroc": 0.9078039927404719,
+          "n_test": 153
+        },
+        {
+          "auroc": 0.9422075668170774,
+          "n_test": 153
+        },
+        {
+          "auroc": 0.8499643620812545,
+          "n_test": 153
+        },
+        {
+          "auroc": 0.8774995146573481,
+          "n_test": 152
+        },
+        {
+          "auroc": 0.8729724804082377,
+          "n_test": 152
+        }
+      ],
+      "mean_auroc": 0.8900895833408778,
+      "n": 763,
+      "n_groups": 729,
+      "n_synthetic": 296,
+      "pooled_oof_auroc": 0.8915880548642863,
+      "setup": "documents of 219 to 240 words, no residualization, GroupKFold within the band",
+      "std_auroc": 0.03191119842750553
+    },
+    "residualized_all_rows_log_word_count": {
+      "folds": [
+        {
+          "auroc": 0.9101817695984855,
+          "n_test": 1893
+        },
+        {
+          "auroc": 0.9107626080438765,
+          "n_test": 1893
+        },
+        {
+          "auroc": 0.9153880170537011,
+          "n_test": 1892
+        },
+        {
+          "auroc": 0.9146641099218924,
+          "n_test": 1892
+        },
+        {
+          "auroc": 0.9025015105192218,
+          "n_test": 1892
+        }
+      ],
+      "mean_auroc": 0.9106996030274355,
+      "n": 9462,
+      "n_groups": 4632,
+      "n_synthetic": 4167,
+      "pooled_oof_auroc": 0.9106321012732579,
+      "setup": "length regression fitted on all rows, against log word count",
+      "std_auroc": 0.004586488479509023
+    },
+    "residualized_all_rows_raw_word_count": {
+      "folds": [
+        {
+          "auroc": 0.9564201330154007,
+          "n_test": 1893
+        },
+        {
+          "auroc": 0.9668752250324387,
+          "n_test": 1893
+        },
+        {
+          "auroc": 0.9616529843976779,
+          "n_test": 1892
+        },
+        {
+          "auroc": 0.9690187358619722,
+          "n_test": 1892
+        },
+        {
+          "auroc": 0.9630197688140413,
+          "n_test": 1892
+        }
+      ],
+      "mean_auroc": 0.9633973694243061,
+      "n": 9462,
+      "n_groups": 4632,
+      "n_synthetic": 4167,
+      "pooled_oof_auroc": 0.9632982109306609,
+      "setup": "length regression fitted on all rows, against raw word count",
+      "std_auroc": 0.004371785207562005
+    },
+    "residualized_training_rows_log_word_count": {
+      "folds": [
+        {
+          "auroc": 0.9137302056371901,
+          "n_test": 1893
+        },
+        {
+          "auroc": 0.91185861509093,
+          "n_test": 1893
+        },
+        {
+          "auroc": 0.9117981222786645,
+          "n_test": 1892
+        },
+        {
+          "auroc": 0.9084853100506363,
+          "n_test": 1892
+        },
+        {
+          "auroc": 0.9033823160992442,
+          "n_test": 1892
+        }
+      ],
+      "mean_auroc": 0.9098509138313331,
+      "n": 9462,
+      "n_groups": 4632,
+      "n_synthetic": 4167,
+      "pooled_oof_auroc": 0.90971015803155,
+      "setup": "length regression fitted on training rows, against log word count",
+      "std_auroc": 0.0036490826328153705
+    },
+    "residualized_training_rows_raw_word_count": {
+      "folds": [
+        {
+          "auroc": 0.9581173588041749,
+          "n_test": 1893
+        },
+        {
+          "auroc": 0.9669646718885514,
+          "n_test": 1893
+        },
+        {
+          "auroc": 0.9605735214078374,
+          "n_test": 1892
+        },
+        {
+          "auroc": 0.9683274174611161,
+          "n_test": 1892
+        },
+        {
+          "auroc": 0.962220582283905,
+          "n_test": 1892
+        }
+      ],
+      "mean_auroc": 0.963240710369117,
+      "n": 9462,
+      "n_groups": 4632,
+      "n_synthetic": 4167,
+      "pooled_oof_auroc": 0.9631683176394048,
+      "setup": "length regression fitted on training rows, against raw word count",
+      "std_auroc": 0.003850864005945327
+    }
+  },
+  "comparison_with_shipped": {
+    "attributable_to": {
+      "fitting_protocol": 0.00015665905518913448,
+      "functional_form_raw_minus_log": 0.05338979653778386,
+      "grouping_rule": 0.012052799797931835
+    },
+    "order_probe_mean_aurocs": [
+      0.9643251490559356,
+      0.9635988027255362,
+      0.9635624175572135
+    ],
+    "package_component_grouped_log_length": 0.8977981140334013,
+    "package_source": "results/verified_indomain/evaluate-cached/evaluation.json",
+    "reading": "The shipped 0.9643 reproduces here at 0.9634, inside the spread over row orders, so the shipped value is not an error. Fitting the length regression on the training rows only moves it by 0.0002: the leak is real and should not have been there, but it is not what makes the package report a lower number. Regressing against log word count instead of raw word count moves it by 0.0534, and grouping by connected component instead of by seed id by a further 0.0121. So the size of the non-length signal depends on an assumed functional form that the original script does not state, and CAP Step 2 should be read as a range rather than as one number.",
+    "recomputed_leakage_free": 0.963240710369117,
+    "recomputed_shipped_protocol": 0.9633973694243061,
+    "shipped_length_matched_mean_auroc": 0.8942541907785866,
+    "shipped_length_matched_n": 763,
+    "shipped_residualized_mean_auroc": 0.9642954448306919,
+    "shipped_word_count_only_mean_auroc": 0.9420553260802734
+  },
+  "documents": 9462,
+  "environment": {
+    "platform": "Linux-5.15.0-116-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12"
+  },
+  "features": [
+    "ppl_mean",
+    "ppl_variance",
+    "ppl_skewness",
+    "ppl_kurtosis",
+    "lex_ttr",
+    "lex_hapax_ratio",
+    "lex_yules_k",
+    "lex_bigram_entropy",
+    "burst_mean_burstiness",
+    "burst_vocab_concentration",
+    "burst_topic_coherence",
+    "syn_depth_mean",
+    "syn_depth_var",
+    "syn_dep_dist_mean",
+    "syn_sent_len_var",
+    "sim_compression_ratio",
+    "sim_trigram_repetition",
+    "sim_para_sim_mean",
+    "sim_para_sim_max"
+  ],
+  "runtime_seconds": 17.8,
+  "seed_groups": 4632,
+  "synthetic": 4167,
+  "word_count_source": "data/benchmark/webmix_collapse_v5_train.jsonl",
+  "xgb_params": {
+    "colsample_bytree": 0.8,
+    "eval_metric": "logloss",
+    "learning_rate": 0.1,
+    "max_depth": 6,
+    "n_estimators": 200,
+    "n_jobs": -1,
+    "random_state": 42,
+    "subsample": 0.8
+  },
+  "zero_substitutions": 0
+}

@@ -1,0 +1,40 @@
+{
+  "files": [
+    {
+      "canonical_sha256": "9619194781d4d11346ae8e0c06531f9ef9e30df0bb334de800d53d73bc3064b1",
+      "canonical_source": "data/ood_v2/ood_eval_llama8b.jsonl",
+      "checks": [
+        "every row matched exactly one canonical synthetic text",
+        "recovered id starts with the row's own original_id",
+        "domain and label agree with the canonical row",
+        "recovered ids are unique within the file"
+      ],
+      "recovery_rule": "exact-text-match-to-canonical-ood-eval-file-v1",
+      "released_file": "data/ood_v2/ood_multigen_llama8b.jsonl",
+      "released_sha256": "7ef432307a51e0ec9bf3b4b7a31546b0db62df706a41d335c76dde627f2661c4",
+      "repaired_sha256": "6b21d65ad60ae29f9df9692e42d31a917d464edfe33ccd04f5586b46ea51bb24",
+      "repaired_view": "derived/ood_v2_ids/ood_multigen_llama8b.jsonl",
+      "rows": 799
+    },
+    {
+      "canonical_sha256": "e2d66cefbec037606e99cd23b68a60b784d3842abaeda6badf951f3bc063f55f",
+      "canonical_source": "data/ood_v2/ood_eval_qwen3b.jsonl",
+      "checks": [
+        "every row matched exactly one canonical synthetic text",
+        "recovered id starts with the row's own original_id",
+        "domain and label agree with the canonical row",
+        "recovered ids are unique within the file"
+      ],
+      "recovery_rule": "exact-text-match-to-canonical-ood-eval-file-v1",
+      "released_file": "data/ood_v2/ood_multigen_qwen3b.jsonl",
+      "released_sha256": "71a407712653fb57d046b51c99bb5c43762e65d24e3902515dce088e499b346e",
+      "repaired_sha256": "ad97b17f99590c9092cdd865cc31328352f4b973915b884fe0830e1cd4b9285d",
+      "repaired_view": "derived/ood_v2_ids/ood_multigen_qwen3b.jsonl",
+      "rows": 800
+    }
+  ],
+  "limitation": "IDs are recovered by exact text match, not from generation logs. Rows whose text was edited after generation would not match and would abort the repair rather than be guessed.",
+  "note": "These two files duplicate the synthetic halves of the canonical ood_eval files, which already carry IDs, the human halves and prompt_type. Prefer the canonical files for new work.",
+  "purpose": "Restore joinable document IDs to the two multi-generator OOD files without touching them.",
+  "released_files_modified": false
+}

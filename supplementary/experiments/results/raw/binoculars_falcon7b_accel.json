@@ -1,0 +1,22 @@
+{
+  "auroc_negated_score": 0.8486393805309734,
+  "bench": "data/ood_v2/ood_large_benchmark.jsonl",
+  "bench_sha256": "450197d923403fcdf913395500a121518e31e52aaf137b63304247c545882939",
+  "device": "accelerator:0",
+  "environment": {
+    "numpy": "1.26.4",
+    "platform": "Linux-6.8.0-134-generic-x86_64-with-glibc2.39",
+    "python": "3.12.3",
+    "torch": "2.8.0"
+  },
+  "max_len_tokens": 512,
+  "method": "Binoculars (Hans et al. 2024), ppl over cross-ppl",
+  "metric_source": "verbatim copy of audit/scripts/binoculars_scale_ladder.py",
+  "n_scored": 1478,
+  "n_synthetic": 678,
+  "observer": "tiiuae/falcon-7b",
+  "per_document_file": "binoculars_falcon7b_accel.jsonl",
+  "performer": "tiiuae/falcon-7b-instruct",
+  "seconds": 148.8,
+  "shared_tokenizer": true
+}

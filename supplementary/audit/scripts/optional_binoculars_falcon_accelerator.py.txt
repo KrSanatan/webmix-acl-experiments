@@ -1,0 +1,111 @@
+#!/usr/bin/env python3
+import os
+import json
+import argparse
+import math
+import numpy as np
+import torch
+import torch.nn.functional as F
+from sklearn.metrics import roc_auc_score
+
+
+
+def pick_device():
+    """CUDA when it is available, else CPU."""
+    return "cuda" if torch.cuda.is_available() else "cpu"
+
+
+def load_docs(path, subset, seed=42):
+    docs = [json.loads(line) for line in open(path)]
+    docs = [d for d in docs if len(str(d.get("text", "")).split()) >= 20]
+    if subset and subset < len(docs):
+        rng = np.random.RandomState(seed)
+        idx = rng.permutation(len(docs))
+        docs = [docs[i] for i in idx[:subset]]
+    return docs
+
+
+@torch.no_grad()
+def binoculars_score(text, tokenizer, observer, performer, device, max_len):
+    enc = tokenizer(text, return_tensors="pt", truncation=True, max_length=max_len).to(device)
+    ids = enc["input_ids"]
+    if ids.shape[1] < 2:
+        return None
+
+    logits_o = observer(**enc).logits[:, :-1, :].float()
+    logits_p = performer(**enc).logits[:, :-1, :].float()
+    targets = ids[:, 1:]
+
+    log_p_performer = F.log_softmax(logits_p, dim=-1)
+    p_observer = F.softmax(logits_o, dim=-1)
+
+    ppl = -log_p_performer.gather(-1, targets.unsqueeze(-1)).squeeze(-1).mean().item()
+    x_ppl = -(p_observer * log_p_performer).sum(-1).mean().item()
+    if x_ppl <= 1e-8:
+        return None
+    return ppl / x_ppl
+
+
+def build_model(model_name, device):
+    from transformers import AutoTokenizer, AutoModelForCausalLM
+
+    tokenizer = AutoTokenizer.from_pretrained(model_name)
+    dtype = torch.float32 if device == "cpu" else torch.float16
+    model = AutoModelForCausalLM.from_pretrained(model_name, torch_dtype=dtype, trust_remote_code=True)
+    model = model.to(device).eval()
+    return tokenizer, model
+
+
+def parse_args():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--bench", default="data/ood_v2/ood_large_benchmark.jsonl")
+    parser.add_argument("--observer", default="tiiuae/falcon-7b")
+    parser.add_argument("--performer", default="tiiuae/falcon-7b-instruct")
+    parser.add_argument("--subset", type=int, default=0)
+    parser.add_argument("--max_len", type=int, default=512)
+    parser.add_argument("--out", default="runs/binoculars_falcon_500_accel.json")
+    return parser.parse_args()
+
+
+def main():
+    args = parse_args()
+    os.makedirs(os.path.dirname(args.out), exist_ok=True)
+    device = pick_device()
+
+    docs = load_docs(args.bench, args.subset)
+
+    tokenizer_observer, observer = build_model(args.observer, device)
+    tokenizer_performer, performer = build_model(args.performer, device)
+    if tokenizer_observer.get_vocab() != tokenizer_performer.get_vocab():
+        raise ValueError("observer and performer must share a tokenizer vocabulary")
+
+    scores, labels = [], []
+    for doc in docs:
+        try:
+            score = binoculars_score(doc["text"], tokenizer_observer, observer, performer, device, args.max_len)
+        except Exception:
+            continue
+        if score is None or not math.isfinite(score):
+            continue
+        scores.append(score)
+        labels.append(int(doc["is_synthetic"]))
+
+    scores = np.array(scores)
+    labels = np.array(labels)
+    auroc = roc_auc_score(labels, -scores)
+
+    result = {
+        "method": "Binoculars (true metric, Hans et al. 2024)",
+        "observer": args.observer,
+        "performer": args.performer,
+        "bench": args.bench,
+        "n_docs": int(len(labels)),
+        "n_synth": int(labels.sum()),
+        "auroc": float(auroc),
+    }
+    json.dump(result, open(args.out, "w"), indent=2)
+    print(json.dumps(result, indent=2))
+
+
+if __name__ == "__main__":
+    main()

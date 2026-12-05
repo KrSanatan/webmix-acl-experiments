@@ -1,0 +1,196 @@
+{
+  "analysis": "per_domain_ood_auroc_with_percentile_bootstrap_ci",
+  "cap_step4_length_ratio_vs_auroc": {
+    "by_detector": {
+      "roberta": {
+        "auroc_range": 0.10506811775759473,
+        "domains": [
+          "ag_news",
+          "amazon_reviews",
+          "dbpedia",
+          "imdb"
+        ],
+        "n_domains": 4,
+        "pearson_r": 0.6645417654104423
+      },
+      "syndet_lite": {
+        "auroc_range": 0.40016541941645967,
+        "domains": [
+          "ag_news",
+          "amazon_reviews",
+          "dbpedia",
+          "imdb"
+        ],
+        "n_domains": 4,
+        "pearson_r": 0.9698077172194548
+      }
+    },
+    "hs_ratio_by_domain": {
+      "ag_news": 0.75,
+      "amazon_reviews": 1.22,
+      "dbpedia": 1.07,
+      "imdb": 1.84
+    },
+    "length_ratio_generator_subset": "SambaNova (original)",
+    "length_ratio_source": "historical/results/multigen_ood_results.json",
+    "reading": "Four observations. The correlation is descriptive; it carries no inferential weight, and the AUROC spread matters as much as the sign."
+  },
+  "coverage": {
+    "roberta": {
+      "by_domain": {
+        "ag_news": 303,
+        "amazon_reviews": 393,
+        "dbpedia": 386,
+        "imdb": 396
+      },
+      "n_scored": 1478
+    },
+    "syndet_lite": {
+      "by_domain": {
+        "ag_news": 259,
+        "amazon_reviews": 390,
+        "dbpedia": 383,
+        "imdb": 396
+      },
+      "n_scored": 1428
+    }
+  },
+  "documents_scored_by_both_detectors": 1428,
+  "environment": {
+    "numpy": "1.24.1",
+    "platform": "Linux-5.15.0-116-generic-x86_64-with-glibc2.35",
+    "python": "3.8.6"
+  },
+  "limitations": [
+    "Percentile bootstrap over documents only; no variation across seeds or generators.",
+    "Seeded resampling, so this run is reproducible; the original table used an unknown seed and agrees to about 0.005.",
+    "Single-class resamples are discarded rather than scored; the count is reported."
+  ],
+  "reading": "SynDet-Lite is scored on the documents where all five feature families extracted, RoBERTa on every document. The n columns differ for that reason, and a difference between the two detectors on this table mixes a difference of method with a difference of row set.",
+  "resamples": 2000,
+  "results": {
+    "roberta": {
+      "by_domain": {
+        "ag_news": {
+          "auroc": 0.8863834951456311,
+          "ci95": [
+            0.8449410931453841,
+            0.9250945758963851
+          ],
+          "n": 303,
+          "n_synthetic": 103,
+          "resamples_discarded_single_class": 0,
+          "resamples_used": 2000
+        },
+        "amazon_reviews": {
+          "auroc": 0.9808290155440414,
+          "ci95": [
+            0.9686091440130885,
+            0.9908382341202837
+          ],
+          "n": 393,
+          "n_synthetic": 193,
+          "resamples_discarded_single_class": 0,
+          "resamples_used": 2000
+        },
+        "dbpedia": {
+          "auroc": 0.9914516129032258,
+          "ci95": [
+            0.9825924869708041,
+            0.9970241354708661
+          ],
+          "n": 386,
+          "n_synthetic": 186,
+          "resamples_discarded_single_class": 0,
+          "resamples_used": 2000
+        },
+        "imdb": {
+          "auroc": 0.9852295918367348,
+          "ci95": [
+            0.972819005569616,
+            0.9946927188266683
+          ],
+          "n": 396,
+          "n_synthetic": 196,
+          "resamples_discarded_single_class": 0,
+          "resamples_used": 2000
+        }
+      },
+      "overall": {
+        "auroc": 0.9474907817109145,
+        "ci95": [
+          0.9369217353377985,
+          0.9576654172026213
+        ],
+        "n": 1478,
+        "n_synthetic": 678,
+        "resamples_discarded_single_class": 0,
+        "resamples_used": 2000
+      },
+      "source_csv": "historical/results/ood_eval_v2/roberta_ood_v2_predictions.csv",
+      "source_sha256": "02a667c030abbcb02acacfa1a5edba540685b5bd265ab20f1f3e0ddd57d02e7a"
+    },
+    "syndet_lite": {
+      "by_domain": {
+        "ag_news": {
+          "auroc": 0.34534478466517304,
+          "ci95": [
+            0.27996176707809617,
+            0.4141926125308158
+          ],
+          "n": 259,
+          "n_synthetic": 103,
+          "resamples_discarded_single_class": 0,
+          "resamples_used": 2000
+        },
+        "amazon_reviews": {
+          "auroc": 0.5884132705411876,
+          "ci95": [
+            0.5296561117908911,
+            0.6478808637575565
+          ],
+          "n": 390,
+          "n_synthetic": 191,
+          "resamples_discarded_single_class": 0,
+          "resamples_used": 2000
+        },
+        "dbpedia": {
+          "auroc": 0.5343852459016394,
+          "ci95": [
+            0.4760060445936191,
+            0.5949797463895737
+          ],
+          "n": 383,
+          "n_synthetic": 183,
+          "resamples_discarded_single_class": 0,
+          "resamples_used": 2000
+        },
+        "imdb": {
+          "auroc": 0.7455102040816327,
+          "ci95": [
+            0.6956399999432612,
+            0.7888820679080089
+          ],
+          "n": 396,
+          "n_synthetic": 196,
+          "resamples_discarded_single_class": 0,
+          "resamples_used": 2000
+        }
+      },
+      "overall": {
+        "auroc": 0.565766607952924,
+        "ci95": [
+          0.537501421380702,
+          0.5953750664705024
+        ],
+        "n": 1428,
+        "n_synthetic": 673,
+        "resamples_discarded_single_class": 0,
+        "resamples_used": 2000
+      },
+      "source_csv": "historical/results/ood_eval_v2/syndet_ood_v2_predictions.csv",
+      "source_sha256": "cadbc9bc8681fce63d513039816a89ac80ddc15efb4dedaf78f893e7af76a02b"
+    }
+  },
+  "seed": 42
+}

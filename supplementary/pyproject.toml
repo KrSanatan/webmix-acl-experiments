@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "webmix"
+version = "0.2.0"
+description = "Deterministic, auditable CPU evaluation of WebMix"
+requires-python = ">=3.10"
+dependencies = ["numpy==1.26.4", "scipy==1.14.1", "scikit-learn==1.5.2", "xgboost-cpu==2.1.4"]
+
+[project.optional-dependencies]
+test = ["pytest==8.3.5"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+
+[project.scripts]
+webmix = "webmix.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["webmix*"]

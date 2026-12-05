@@ -1,0 +1,8 @@
+{
+  "n_human": 400,
+  "n_synth": 387,
+  "syndet_auroc": 0.2042764857881137,
+  "human_avg_words": 189.8175,
+  "synth_avg_words": 523.1059431524548,
+  "length_ratio": 0.3628662653994725
+}

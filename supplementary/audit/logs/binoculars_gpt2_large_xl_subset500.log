@@ -1,0 +1,16 @@
+Device: cpu  observer=gpt2-large performer=gpt2-xl
+Scoring 500 docs (synth=227) from data/ood_v2/ood_large_benchmark.jsonl
+  100/500 ...
+  200/500 ...
+  300/500 ...
+  400/500 ...
+  500/500 ...
+<local-host-path> FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+
+================================================================
+CANONICAL (ppl/x_ppl)     AUROC: 0.8268  [-score]
+LOG-RATIO variant         AUROC: 0.8287  [-score]
+CRUDE ppl-ratio (paper)   AUROC: 0.5888  [+score]
+================================================================
+Saved -> runs/binoculars_canonical_gpt2xl_500.json

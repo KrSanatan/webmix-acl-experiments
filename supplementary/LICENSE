@@ -1,0 +1,18 @@
+SPDX-License-Identifier: CC-BY-4.0
+
+Copyright (c) 2026 the WebMix-Collapse authors.
+
+The code in this repository, the benchmark's generated documents and all provenance metadata are
+released under the Creative Commons Attribution 4.0 International licence. You may share and adapt
+them for any purpose, including commercially, provided you give appropriate credit, link to the
+licence and indicate whether you made changes.
+
+  Human-readable summary: https://creativecommons.org/licenses/by/4.0/
+  Full legal text:        https://creativecommons.org/licenses/by/4.0/legalcode
+
+One carve-out. The human half of the benchmark is not ours to relicense. Those documents are drawn
+from C4 (Raffel et al., 2020), which is distributed under the Open Data Commons Attribution Licence
+(ODC-BY), and they remain under those terms wherever they appear, including inside the corpus files
+hosted separately. If you redistribute the corpus, carry both notices.
+
+See DATA_LICENSE.md for which files fall under which of the two.

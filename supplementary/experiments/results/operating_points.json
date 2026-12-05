@@ -1,0 +1,737 @@
+{
+  "analysis": "operating_points_for_every_detector_with_retained_per_document_scores",
+  "caveat": "the threshold for each target rate is chosen on the same rows it is scored on, so every true-positive rate here is an upper bound on what the same detector would do at a threshold chosen on other data",
+  "detectors": {
+    "Binoculars, Falcon-7B pair": {
+      "auroc": 0.8486393805309734,
+      "detector": "Binoculars, Falcon-7B / Falcon-7B-Instruct (OOD)",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.01,
+          "threshold": -0.8457070104551749,
+          "tpr": 0.29793510324483774
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.05,
+          "threshold": -0.883563234726388,
+          "tpr": 0.4911504424778761
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.1,
+          "threshold": -0.9010807547191745,
+          "tpr": 0.584070796460177
+        }
+      },
+      "matched_subset": {
+        "n": 1034,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.009671179883945842,
+          "threshold": -0.8457070104551749,
+          "tpr": 0.2978723404255319
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.048355899419729204,
+          "threshold": -0.8811249183544633,
+          "tpr": 0.4700193423597679
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09864603481624758,
+          "threshold": -0.896678125170067,
+          "tpr": 0.5822050290135397
+        }
+      },
+      "n": 1478,
+      "setting": "ood_domain_shift",
+      "short_name": "Binoculars, Falcon-7B pair"
+    },
+    "Binoculars, GPT-2 / GPT-2-medium": {
+      "auroc": 0.7219487463126844,
+      "detector": "Binoculars, GPT-2 / GPT-2-medium (OOD)",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.01,
+          "threshold": -0.6440801135872711,
+          "tpr": 0.03392330383480826
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.04875,
+          "threshold": -0.6974806334264737,
+          "tpr": 0.15339233038348082
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.1,
+          "threshold": -0.7234669873206304,
+          "tpr": 0.3023598820058997
+        }
+      },
+      "matched_subset": {
+        "n": 1034,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.009671179883945842,
+          "threshold": -0.6469961881075275,
+          "tpr": 0.0367504835589942
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.048355899419729204,
+          "threshold": -0.7044169182370672,
+          "tpr": 0.18181818181818182
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09864603481624758,
+          "threshold": -0.7290380202872532,
+          "tpr": 0.3404255319148936
+        }
+      },
+      "n": 1478,
+      "setting": "ood_domain_shift",
+      "short_name": "Binoculars, GPT-2 / GPT-2-medium"
+    },
+    "Binoculars, GPT-2-large / GPT-2-XL": {
+      "auroc": 0.7871552359882007,
+      "detector": "Binoculars, GPT-2-large / GPT-2-XL (OOD)",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.01,
+          "threshold": -0.7657003582212373,
+          "tpr": 0.08702064896755163
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.05,
+          "threshold": -0.81885609132043,
+          "tpr": 0.30383480825958703
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.1,
+          "threshold": -0.843351334528878,
+          "tpr": 0.46017699115044247
+        }
+      },
+      "matched_subset": {
+        "n": 1034,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.009671179883945842,
+          "threshold": -0.7624968331149543,
+          "tpr": 0.07543520309477757
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.048355899419729204,
+          "threshold": -0.8104625540924275,
+          "tpr": 0.24177949709864605
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09864603481624758,
+          "threshold": -0.8457232999166142,
+          "tpr": 0.47775628626692457
+        }
+      },
+      "n": 1478,
+      "setting": "ood_domain_shift",
+      "short_name": "Binoculars, GPT-2-large / GPT-2-XL"
+    },
+    "DetectGPT, 100 perturbations": {
+      "auroc": 0.6483040000000001,
+      "detector": "DetectGPT, GPT-2 + T5-small, 100 perturbations",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.008,
+          "threshold": 3.738154321809054,
+          "tpr": 0.032
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.048,
+          "threshold": 3.1021091832946817,
+          "tpr": 0.104
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.1,
+          "threshold": 2.4630071092611896,
+          "tpr": 0.236
+        }
+      },
+      "matched_subset": {
+        "n": 318,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.006289308176100629,
+          "threshold": 3.738154321809054,
+          "tpr": 0.0440251572327044
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.0440251572327044,
+          "threshold": 2.7516287307614116,
+          "tpr": 0.20125786163522014
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.0880503144654088,
+          "threshold": 2.422334793028193,
+          "tpr": 0.3081761006289308
+        }
+      },
+      "n": 500,
+      "setting": "ood_domain_shift_500",
+      "short_name": "DetectGPT, 100 perturbations"
+    },
+    "DetectGPT, 25 perturbations": {
+      "auroc": 0.642864,
+      "detector": "DetectGPT, GPT-2 + T5-small, 25 perturbations",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.004,
+          "threshold": 3.947208716840929,
+          "tpr": 0.036
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.048,
+          "threshold": 3.1325271492596287,
+          "tpr": 0.108
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.1,
+          "threshold": 2.7671367079216633,
+          "tpr": 0.16
+        }
+      },
+      "matched_subset": {
+        "n": 318,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.006289308176100629,
+          "threshold": 3.947208716840929,
+          "tpr": 0.050314465408805034
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.0440251572327044,
+          "threshold": 3.0040056255465712,
+          "tpr": 0.1761006289308176
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09433962264150944,
+          "threshold": 2.6066119480829024,
+          "tpr": 0.2830188679245283
+        }
+      },
+      "n": 500,
+      "setting": "ood_domain_shift_500",
+      "short_name": "DetectGPT, 25 perturbations"
+    },
+    "Fast-DetectGPT, Falcon-7B pair": {
+      "auroc": 0.8427286135693215,
+      "detector": "Fast-DetectGPT, Falcon-7B pair",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.01,
+          "threshold": 2.1628377437591553,
+          "tpr": 0.3274336283185841
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.05,
+          "threshold": 1.6767886877059937,
+          "tpr": 0.4616519174041298
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09875,
+          "threshold": 1.4286220073699951,
+          "tpr": 0.5501474926253688
+        }
+      },
+      "matched_subset": {
+        "n": 1034,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.009671179883945842,
+          "threshold": 2.1628377437591553,
+          "tpr": 0.3481624758220503
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.048355899419729204,
+          "threshold": 1.7205493450164795,
+          "tpr": 0.4661508704061896
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09864603481624758,
+          "threshold": 1.4568448066711426,
+          "tpr": 0.562862669245648
+        }
+      },
+      "n": 1478,
+      "setting": "ood_domain_shift",
+      "short_name": "Fast-DetectGPT, Falcon-7B pair"
+    },
+    "Fast-DetectGPT, GPT-2 white-box": {
+      "auroc": 0.7677783923303836,
+      "detector": "Fast-DetectGPT, GPT-2 white-box",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.01,
+          "threshold": 3.35347056388855,
+          "tpr": 0.07374631268436578
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.05,
+          "threshold": 2.516005039215088,
+          "tpr": 0.24631268436578171
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.1,
+          "threshold": 2.1055707931518555,
+          "tpr": 0.387905604719764
+        }
+      },
+      "matched_subset": {
+        "n": 1034,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.009671179883945842,
+          "threshold": 3.046048879623413,
+          "tpr": 0.12959381044487428
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.048355899419729204,
+          "threshold": 2.3697383403778076,
+          "tpr": 0.33268858800773693
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09671179883945841,
+          "threshold": 2.0911550521850586,
+          "tpr": 0.42359767891682787
+        }
+      },
+      "n": 1478,
+      "setting": "ood_domain_shift",
+      "short_name": "Fast-DetectGPT, GPT-2 white-box"
+    },
+    "LLM judge, Qwen2.5-32B": {
+      "auroc": 0.81652,
+      "detector": "Qwen2.5-32B judge, one-word verdict",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.008,
+          "threshold": 0.9998313472412841,
+          "tpr": 0.016
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.048,
+          "threshold": 0.9284087930212966,
+          "tpr": 0.284
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.1,
+          "threshold": 0.15610489714458278,
+          "tpr": 0.456
+        }
+      },
+      "matched_subset": {
+        "n": 318,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.006289308176100629,
+          "threshold": 0.9998313472412841,
+          "tpr": 0.025157232704402517
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.0440251572327044,
+          "threshold": 0.9566342020787104,
+          "tpr": 0.2578616352201258
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09433962264150944,
+          "threshold": 0.19682619562227116,
+          "tpr": 0.4276729559748428
+        }
+      },
+      "n": 500,
+      "setting": "ood_domain_shift_500",
+      "short_name": "LLM judge, Qwen2.5-32B"
+    },
+    "RoBERTa-base, fine-tuned (OOD)": {
+      "auroc": 0.9474907817109145,
+      "detector": "RoBERTa-base fine-tuned (OOD)",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.01,
+          "threshold": 0.99990225,
+          "tpr": 0.3466076696165192
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.05,
+          "threshold": 0.93673843,
+          "tpr": 0.8141592920353983
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.1,
+          "threshold": 0.1053004,
+          "tpr": 0.855457227138643
+        }
+      },
+      "matched_subset": {
+        "n": 1034,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.009671179883945842,
+          "threshold": 0.99994004,
+          "tpr": 0.2978723404255319
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.04448742746615087,
+          "threshold": 0.93673843,
+          "tpr": 0.851063829787234
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09864603481624758,
+          "threshold": 0.026733711,
+          "tpr": 0.8936170212765957
+        }
+      },
+      "n": 1478,
+      "setting": "ood_domain_shift",
+      "short_name": "RoBERTa-base, fine-tuned (OOD)"
+    },
+    "SynDet-Lite 15 verified features, ported extractors (OOD)": {
+      "auroc": 0.7759762465505757,
+      "detector": "SynDet-Lite 15 verified features, ported extractors (OOD)",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.008849557522123894,
+          "threshold": 0.9999675750732422,
+          "tpr": 0.06048387096774194
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.048672566371681415,
+          "threshold": 0.9999336004257202,
+          "tpr": 0.2701612903225806
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09882005899705015,
+          "threshold": 0.9999001026153564,
+          "tpr": 0.42338709677419356
+        }
+      },
+      "matched_subset": {
+        "n": 852,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.009389671361502348,
+          "threshold": 0.9999680519104004,
+          "tpr": 0.06338028169014084
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.04929577464788732,
+          "threshold": 0.9999430179595947,
+          "tpr": 0.22300469483568075
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09859154929577464,
+          "threshold": 0.9999200105667114,
+          "tpr": 0.3474178403755869
+        }
+      },
+      "n": 1174,
+      "setting": "ood_domain_shift",
+      "short_name": "SynDet-Lite 15 verified features, ported extractors (OOD)"
+    },
+    "SynDet-Lite 19 features, ported extractors (OOD)": {
+      "auroc": 0.8548828622358033,
+      "detector": "SynDet-Lite 19 features, ported extractors (OOD)",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.00980392156862745,
+          "threshold": 0.9999418258666992,
+          "tpr": 0.3116883116883117
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.049019607843137254,
+          "threshold": 0.9998664855957031,
+          "tpr": 0.5584415584415584
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09967320261437909,
+          "threshold": 0.9998069405555725,
+          "tpr": 0.6601731601731602
+        }
+      },
+      "matched_subset": {
+        "n": 802,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.00997506234413965,
+          "threshold": 0.9999479055404663,
+          "tpr": 0.2892768079800499
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.04987531172069826,
+          "threshold": 0.9998947381973267,
+          "tpr": 0.49875311720698257
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09975062344139651,
+          "threshold": 0.9998399019241333,
+          "tpr": 0.6184538653366584
+        }
+      },
+      "n": 1074,
+      "setting": "ood_domain_shift",
+      "short_name": "SynDet-Lite 19 features, ported extractors (OOD)"
+    },
+    "SynDet-Lite, 19 features (OOD)": {
+      "auroc": 0.565766607952924,
+      "detector": "SynDet-Lite 19 features (OOD)",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.007947019867549669,
+          "threshold": 0.9982292056083679,
+          "tpr": 0.0029717682020802376
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.04900662251655629,
+          "threshold": 0.9968649744987488,
+          "tpr": 0.03714710252600297
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09933774834437085,
+          "threshold": 0.9962877035140991,
+          "tpr": 0.0787518573551263
+        }
+      },
+      "matched_subset": {
+        "n": 1026,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.005847953216374269,
+          "threshold": 0.997916042804718,
+          "tpr": 0.005847953216374269
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.04873294346978557,
+          "threshold": 0.9967634677886963,
+          "tpr": 0.04483430799220273
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09551656920077972,
+          "threshold": 0.9962174296379089,
+          "tpr": 0.09746588693957114
+        }
+      },
+      "n": 1428,
+      "setting": "ood_domain_shift",
+      "short_name": "SynDet-Lite, 19 features (OOD)"
+    },
+    "SynDet-Lite, 19 features (in-domain)": {
+      "auroc": 0.9868838594895412,
+      "detector": "SynDet-Lite 19 features (in-domain, out-of-fold)",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.009820585457979225,
+          "threshold": 0.9115423560142517,
+          "tpr": 0.820254379649628
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.04985835694050991,
+          "threshold": 0.47480979561805725,
+          "tpr": 0.9289656827453804
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09952785646836639,
+          "threshold": 0.177991583943367,
+          "tpr": 0.9652027837772978
+        }
+      },
+      "matched_subset": {
+        "n": 2908,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.009628610729023384,
+          "threshold": 0.9770874977111816,
+          "tpr": 0.40027510316368636
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.04883081155433287,
+          "threshold": 0.8644528388977051,
+          "tpr": 0.624484181568088
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09903713892709766,
+          "threshold": 0.6805719137191772,
+          "tpr": 0.7400275103163686
+        }
+      },
+      "n": 9462,
+      "setting": "in_domain_out_of_fold",
+      "short_name": "SynDet-Lite, 19 features (in-domain)"
+    },
+    "SynDet-Lite, residualized features (in-domain)": {
+      "auroc": 0.8975680812390534,
+      "detector": "SynDet-Lite on residualized features (in-domain, out-of-fold)",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.009820585457979225,
+          "threshold": 0.9172656536102295,
+          "tpr": 0.3486921046316295
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.04985835694050991,
+          "threshold": 0.7544803023338318,
+          "tpr": 0.5809935205183585
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09990557129367328,
+          "threshold": 0.5934793949127197,
+          "tpr": 0.7077033837293016
+        }
+      },
+      "matched_subset": {
+        "n": 2908,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.008940852819807428,
+          "threshold": 0.9190712571144104,
+          "tpr": 0.2627235213204952
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.04883081155433287,
+          "threshold": 0.7939947247505188,
+          "tpr": 0.46698762035763414
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09972489683631362,
+          "threshold": 0.6607862114906311,
+          "tpr": 0.6045392022008254
+        }
+      },
+      "n": 9462,
+      "setting": "in_domain_out_of_fold",
+      "short_name": "SynDet-Lite, residualized features (in-domain)"
+    },
+    "Word count alone (positive control)": {
+      "auroc": 0.9418293562010791,
+      "detector": "log word count alone (in-domain, out-of-fold)",
+      "full_set": {
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.009631728045325779,
+          "threshold": 0.7398299726444193,
+          "tpr": 0.6961843052555795
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.04948064211520302,
+          "threshold": 0.6886944134161834,
+          "tpr": 0.7590592752579793
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09933899905571293,
+          "threshold": 0.6213828144774892,
+          "tpr": 0.8286537077033838
+        }
+      },
+      "matched_subset": {
+        "n": 2908,
+        "tpr_at_fpr_0.01": {
+          "fpr": 0.002751031636863824,
+          "threshold": 0.7464470532992884,
+          "tpr": 0.18707015130674004
+        },
+        "tpr_at_fpr_0.05": {
+          "fpr": 0.04951856946354883,
+          "threshold": 0.7333533491055575,
+          "tpr": 0.24209078404401652
+        },
+        "tpr_at_fpr_0.1": {
+          "fpr": 0.09972489683631362,
+          "threshold": 0.7157729033799065,
+          "tpr": 0.2895460797799175
+        }
+      },
+      "n": 9462,
+      "setting": "in_domain_out_of_fold",
+      "short_name": "Word count alone (positive control)"
+    }
+  },
+  "target_false_positive_rates": [
+    0.01,
+    0.05,
+    0.1
+  ],
+  "threshold_transfer": {
+    "SynDet-Lite, 19 features (in-domain) to SynDet-Lite 19 features, ported extractors (OOD)": {
+      "description": "the 19-feature ensemble's own probability, in domain and out of domain, with one feature implementation on both sides",
+      "from": "SynDet-Lite, 19 features (in-domain)",
+      "threshold_set_at_fpr_0.01": {
+        "carried_out_of_domain": {
+          "fpr": 0.8496732026143791,
+          "n_human": 612,
+          "n_synthetic": 462,
+          "threshold": 0.9115423560142517,
+          "tpr": 0.9696969696969697
+        },
+        "in_domain": {
+          "fpr": 0.009820585457979225,
+          "threshold": 0.9115423560142517,
+          "tpr": 0.820254379649628
+        }
+      },
+      "threshold_set_at_fpr_0.05": {
+        "carried_out_of_domain": {
+          "fpr": 0.8676470588235294,
+          "n_human": 612,
+          "n_synthetic": 462,
+          "threshold": 0.47480979561805725,
+          "tpr": 0.9891774891774892
+        },
+        "in_domain": {
+          "fpr": 0.04985835694050991,
+          "threshold": 0.47480979561805725,
+          "tpr": 0.9289656827453804
+        }
+      },
+      "threshold_set_at_fpr_0.1": {
+        "carried_out_of_domain": {
+          "fpr": 0.8774509803921569,
+          "n_human": 612,
+          "n_synthetic": 462,
+          "threshold": 0.177991583943367,
+          "tpr": 0.9913419913419913
+        },
+        "in_domain": {
+          "fpr": 0.09952785646836639,
+          "threshold": 0.177991583943367,
+          "tpr": 0.9652027837772978
+        }
+      },
+      "to": "SynDet-Lite 19 features, ported extractors (OOD)"
+    },
+    "SynDet-Lite, 19 features (in-domain) to SynDet-Lite, 19 features (OOD)": {
+      "description": "the same carry-over onto the shipped out-of-domain predictions, which a second feature implementation produced; kept for comparison, not to be read as a transfer measurement",
+      "from": "SynDet-Lite, 19 features (in-domain)",
+      "threshold_set_at_fpr_0.01": {
+        "carried_out_of_domain": {
+          "fpr": 0.856953642384106,
+          "n_human": 755,
+          "n_synthetic": 673,
+          "threshold": 0.9115423560142517,
+          "tpr": 0.9583952451708767
+        },
+        "in_domain": {
+          "fpr": 0.009820585457979225,
+          "threshold": 0.9115423560142517,
+          "tpr": 0.820254379649628
+        }
+      },
+      "threshold_set_at_fpr_0.05": {
+        "carried_out_of_domain": {
+          "fpr": 0.8887417218543047,
+          "n_human": 755,
+          "n_synthetic": 673,
+          "threshold": 0.47480979561805725,
+          "tpr": 0.9717682020802377
+        },
+        "in_domain": {
+          "fpr": 0.04985835694050991,
+          "threshold": 0.47480979561805725,
+          "tpr": 0.9289656827453804
+        }
+      },
+      "threshold_set_at_fpr_0.1": {
+        "carried_out_of_domain": {
+          "fpr": 0.9205298013245033,
+          "n_human": 755,
+          "n_synthetic": 673,
+          "threshold": 0.177991583943367,
+          "tpr": 0.9806835066864784
+        },
+        "in_domain": {
+          "fpr": 0.09952785646836639,
+          "threshold": 0.177991583943367,
+          "tpr": 0.9652027837772978
+        }
+      },
+      "to": "SynDet-Lite, 19 features (OOD)"
+    }
+  }
+}

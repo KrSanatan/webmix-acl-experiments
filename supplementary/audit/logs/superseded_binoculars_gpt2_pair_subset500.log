@@ -1,0 +1,17 @@
+<local-host-path> FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+Device: cpu
+Observer:  gpt2
+Performer: gpt2-medium
+Scoring 500 docs from data/ood_v2/ood_large_benchmark.jsonl  (synth=227)
+  100/500 ...
+  200/500 ...
+  300/500 ...
+  400/500 ...
+  500/500 ...
+
+============================================================
+Binoculars (Falcon-7B) AUROC on OOD set: 0.8342
+Paper's GPT-2-scale number on same set : 0.378
+============================================================
+Saved -> experiments/results/binoculars_ladder/binoculars_truemetric_smallpair_500.json

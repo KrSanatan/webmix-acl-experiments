@@ -1,0 +1,29 @@
+{
+  "experiment": "train_small_test_frontier",
+  "train_n": 5497,
+  "test_n": 7930,
+  "overall_auroc": 0.952554015351857,
+  "overall_f1": 0.7642200405173757,
+  "per_model_auroc": {
+    "llama-3.1-8b": 0.9777490031347917,
+    "Llama-4-Maverick-17B-128E-Instruct": 0.9811313276887048,
+    "DeepSeek-R1": 0.5621347282549468,
+    "Meta-Llama-3.3-70B-Instruct": 0.9918272983846754,
+    "llama-3.1-8b-instant": 0.9863971036895416
+  },
+  "train_models": [
+    "gemma2:2b",
+    "phi3:mini",
+    "llama3.2:1b",
+    "qwen2.5:3b",
+    "llama3.2:3b",
+    "qwen2.5:1.5b"
+  ],
+  "test_frontier_models": [
+    "llama-3.1-8b",
+    "Llama-4-Maverick-17B-128E-Instruct",
+    "DeepSeek-R1",
+    "Meta-Llama-3.3-70B-Instruct",
+    "llama-3.1-8b-instant"
+  ]
+}

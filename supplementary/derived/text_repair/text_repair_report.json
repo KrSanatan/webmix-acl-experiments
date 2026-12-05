@@ -1,0 +1,291 @@
+{
+  "characters_removed": [
+    {
+      "code_point": "U+0003",
+      "location": "data/benchmark/webmix_collapse_v5_master.jsonl:580"
+    },
+    {
+      "code_point": "U+0003",
+      "location": "data/benchmark/webmix_collapse_v5_master.jsonl:580"
+    },
+    {
+      "code_point": "U+0003",
+      "location": "data/benchmark/webmix_collapse_v5_master.jsonl:2851"
+    },
+    {
+      "code_point": "U+0003",
+      "location": "data/benchmark/webmix_collapse_v5_master.jsonl:2851"
+    },
+    {
+      "code_point": "U+0003",
+      "location": "data/benchmark/webmix_collapse_v5_train.jsonl:580"
+    },
+    {
+      "code_point": "U+0003",
+      "location": "data/benchmark/webmix_collapse_v5_train.jsonl:580"
+    },
+    {
+      "code_point": "U+0003",
+      "location": "data/benchmark/webmix_collapse_v5_train.jsonl:2851"
+    },
+    {
+      "code_point": "U+0003",
+      "location": "data/benchmark/webmix_collapse_v5_train.jsonl:2851"
+    },
+    {
+      "code_point": "U+0003",
+      "location": "data/controlled_splits/webmix_collapse_5pct.jsonl:114"
+    },
+    {
+      "code_point": "U+0003",
+      "location": "data/controlled_splits/webmix_collapse_5pct.jsonl:114"
+    },
+    {
+      "code_point": "U+0003",
+      "location": "data/seed/seed_corpus.jsonl:227"
+    },
+    {
+      "code_point": "U+0003",
+      "location": "data/seed/seed_corpus.jsonl:1061"
+    },
+    {
+      "code_point": "U+0003",
+      "location": "data/seed/seed_corpus.jsonl:1061"
+    }
+  ],
+  "characters_substituted": 459,
+  "checks": [
+    "only the text field differs from the released row",
+    "every repaired text passes webmix.io.validate_text",
+    "the partition of document IDs by normalized text is unchanged, so the components and the fold assignment are unchanged; the fold manifest's signature and per-row text hashes are computed from the repaired text",
+    "each released file's SHA-256 is re-read after writing and must match"
+  ],
+  "files": [
+    {
+      "released_file": "data/benchmark/webmix_collapse_v5_master.jsonl",
+      "released_sha256": "847575d134e7e36cc953adc8adb3df69d5e5c39becca477dd7638dc61522379d",
+      "repaired_copy": "derived/text_repair/benchmark/webmix_collapse_v5_master.jsonl",
+      "repaired_sha256": "14b1f0ff7ef3d0761319f637a024e76c784df8d54f80dce5b273c85e71e245b6",
+      "rows": 10668,
+      "rows_repaired": 24
+    },
+    {
+      "released_file": "data/benchmark/webmix_collapse_v5_train.jsonl",
+      "released_sha256": "76db2992e782636b06f6bdd20ac100d7ddbc923bccae4457318984eadbfcb681",
+      "repaired_copy": "derived/text_repair/benchmark/webmix_collapse_v5_train.jsonl",
+      "repaired_sha256": "e0ec09b7326e2621d6c81de38603b4a9084dac9e91715510b726ebb97234b74d",
+      "rows": 9512,
+      "rows_repaired": 24
+    },
+    {
+      "released_file": "data/controlled_splits/webmix_collapse_20pct.jsonl",
+      "released_sha256": "f50f1c83b29d5f402eece72091d81fdd869035d039b2f4c852a5591f7bc42fd8",
+      "repaired_copy": "derived/text_repair/controlled_splits/webmix_collapse_20pct.jsonl",
+      "repaired_sha256": "39b138e6161596bb714200f5ab453c72a677418241a142c1213014c9feccc271",
+      "rows": 500,
+      "rows_repaired": 1
+    },
+    {
+      "released_file": "data/controlled_splits/webmix_collapse_40pct.jsonl",
+      "released_sha256": "cc87046e9f927c3aa248ae0936c87724369a8335688566fa55f900414eb69405",
+      "repaired_copy": "derived/text_repair/controlled_splits/webmix_collapse_40pct.jsonl",
+      "repaired_sha256": "4fb3f12d77690788ebc78d878a04d9eecb686ebce7b5b0f60555804e73ab9626",
+      "rows": 500,
+      "rows_repaired": 1
+    },
+    {
+      "released_file": "data/controlled_splits/webmix_collapse_5pct.jsonl",
+      "released_sha256": "b4ef1639cddf0d836429f59bdb7cf9333f604cc7938014a605b24d98e366c35c",
+      "repaired_copy": "derived/text_repair/controlled_splits/webmix_collapse_5pct.jsonl",
+      "repaired_sha256": "736e7775e0d6d1ffd980a0707991cce4e97747c11b411f6ab7c34be08b49ec68",
+      "rows": 500,
+      "rows_repaired": 4
+    },
+    {
+      "released_file": "data/controlled_splits/webmix_collapse_60pct.jsonl",
+      "released_sha256": "26ba330dc40103f5330fb0368e29be4d4e458774088dfeaec31eb1df78e03ce8",
+      "repaired_copy": "derived/text_repair/controlled_splits/webmix_collapse_60pct.jsonl",
+      "repaired_sha256": "374aaa3e6505adbb704145d0a3d3f7c67288c2086e7c32170d72214686b30413",
+      "rows": 500,
+      "rows_repaired": 2
+    },
+    {
+      "released_file": "data/controlled_splits/webmix_collapse_clean.jsonl",
+      "released_sha256": "fde75715bbb4a5fb2c6774a48ce8b641cdb62f9107d965695d24b5cfd414ed77",
+      "repaired_copy": "derived/text_repair/controlled_splits/webmix_collapse_clean.jsonl",
+      "repaired_sha256": "40dbbfe4e5d0ca2d5ec8856488af8995bc2a7094522ea5988760b35f4747ded1",
+      "rows": 500,
+      "rows_repaired": 2
+    },
+    {
+      "released_file": "data/ood_v2/ood_eval_gpt4o.jsonl",
+      "released_sha256": "d5477dc1f88afec0854d3f3c2922c2cc61bb12666af262905c78bb41c8444040",
+      "repaired_copy": "derived/text_repair/ood_v2/ood_eval_gpt4o.jsonl",
+      "repaired_sha256": "19db69c2db9c2294f5145863c93024f07421287cd2bb45a29db1a7384a659fa6",
+      "rows": 1600,
+      "rows_repaired": 9
+    },
+    {
+      "released_file": "data/ood_v2/ood_eval_gpt4o_mini.jsonl",
+      "released_sha256": "c43ec048e12c1520d135d234c8b4a60b0592ce582cca6295ade1e60a1b6617f7",
+      "repaired_copy": "derived/text_repair/ood_v2/ood_eval_gpt4o_mini.jsonl",
+      "repaired_sha256": "22c8782cc4f108c0619a065d7cdd5e23ffa9cc2a4167a4565ccc230bb15456f5",
+      "rows": 1600,
+      "rows_repaired": 9
+    },
+    {
+      "released_file": "data/ood_v2/ood_eval_llama8b.jsonl",
+      "released_sha256": "9619194781d4d11346ae8e0c06531f9ef9e30df0bb334de800d53d73bc3064b1",
+      "repaired_copy": "derived/text_repair/ood_v2/ood_eval_llama8b.jsonl",
+      "repaired_sha256": "4883b2cc5def50abccfec2c27ddd18e64aab033ad3ca11c9cb17ea924bfbe989",
+      "rows": 1599,
+      "rows_repaired": 9
+    },
+    {
+      "released_file": "data/ood_v2/ood_eval_qwen3b.jsonl",
+      "released_sha256": "e2d66cefbec037606e99cd23b68a60b784d3842abaeda6badf951f3bc063f55f",
+      "repaired_copy": "derived/text_repair/ood_v2/ood_eval_qwen3b.jsonl",
+      "repaired_sha256": "8f9bf0da6a18ff3ced2bb7c17d0f37bda090425247d42f0d82902b37ef39b1c4",
+      "rows": 1600,
+      "rows_repaired": 9
+    },
+    {
+      "released_file": "data/ood_v2/ood_large_benchmark.jsonl",
+      "released_sha256": "450197d923403fcdf913395500a121518e31e52aaf137b63304247c545882939",
+      "repaired_copy": "derived/text_repair/ood_v2/ood_large_benchmark.jsonl",
+      "repaired_sha256": "4771084bcbc2dcc837286eec160b58c92ba5bf7068599209d2c204578c9c1565",
+      "rows": 1478,
+      "rows_repaired": 9
+    },
+    {
+      "released_file": "data/original_generation/original_gen_human.jsonl",
+      "released_sha256": "6b3b99f568e00b75c5895c3d74e44d6d0dfa3cd2db499efbee35a2f5164d95e4",
+      "repaired_copy": "derived/text_repair/original_generation/original_gen_human.jsonl",
+      "repaired_sha256": "469d65dc3eb5df7a46c7e5faf7118996d367ec9ac2d074bcc1a57218cf390996",
+      "rows": 400,
+      "rows_repaired": 3
+    },
+    {
+      "released_file": "data/seed/seed_corpus.jsonl",
+      "released_sha256": "9ae4b193b4d34d04590616ef3982cce4cc29bff0ed4db9fb6878ca76eb1c936d",
+      "repaired_copy": "derived/text_repair/seed/seed_corpus.jsonl",
+      "repaired_sha256": "10d96d60066c8e0177ec511433af77608196b5c7c95223a0b521088184e99af1",
+      "rows": 2000,
+      "rows_repaired": 8
+    }
+  ],
+  "limitation": "The substitutions reverse a byte-level mis-decode; they are not read from a generation log. Text that was edited after the mis-decode would be repaired to the wrong character, which is why every substitution is listed here rather than summarized.",
+  "purpose": "Make the released text pass the strict reader in webmix/io.py without modifying a released file.",
+  "released_files_modified": false,
+  "repair_rule": "latin1-utf8-run-decode-then-cp1252-c1-remap-v1",
+  "substitutions": [
+    {
+      "from": "\\x95",
+      "how": "cp1252 byte",
+      "occurrences": 194,
+      "to": "•",
+      "to_code_points": [
+        "U+2022"
+      ]
+    },
+    {
+      "from": "\\x96",
+      "how": "cp1252 byte",
+      "occurrences": 91,
+      "to": "–",
+      "to_code_points": [
+        "U+2013"
+      ]
+    },
+    {
+      "from": "\\x85",
+      "how": "cp1252 byte",
+      "occurrences": 36,
+      "to": "…",
+      "to_code_points": [
+        "U+2026"
+      ]
+    },
+    {
+      "from": "\\x92",
+      "how": "cp1252 byte",
+      "occurrences": 34,
+      "to": "’",
+      "to_code_points": [
+        "U+2019"
+      ]
+    },
+    {
+      "from": "\\x97",
+      "how": "cp1252 byte",
+      "occurrences": 24,
+      "to": "—",
+      "to_code_points": [
+        "U+2014"
+      ]
+    },
+    {
+      "from": "\\xe2\\x80\\x99",
+      "how": "utf-8 run decode",
+      "occurrences": 22,
+      "to": "’",
+      "to_code_points": [
+        "U+2019"
+      ]
+    },
+    {
+      "from": "\\x93",
+      "how": "cp1252 byte",
+      "occurrences": 20,
+      "to": "“",
+      "to_code_points": [
+        "U+201C"
+      ]
+    },
+    {
+      "from": "\\xe2\\x80\\x93",
+      "how": "utf-8 run decode",
+      "occurrences": 18,
+      "to": "–",
+      "to_code_points": [
+        "U+2013"
+      ]
+    },
+    {
+      "from": "\\x94",
+      "how": "cp1252 byte",
+      "occurrences": 10,
+      "to": "”",
+      "to_code_points": [
+        "U+201D"
+      ]
+    },
+    {
+      "from": "\\xe2\\u20ac\\x9d",
+      "how": "utf-8 run decode",
+      "occurrences": 6,
+      "to": "”",
+      "to_code_points": [
+        "U+201D"
+      ]
+    },
+    {
+      "from": "\\x91",
+      "how": "cp1252 byte",
+      "occurrences": 2,
+      "to": "‘",
+      "to_code_points": [
+        "U+2018"
+      ]
+    },
+    {
+      "from": "\\xe2\\x80\\x94",
+      "how": "utf-8 run decode",
+      "occurrences": 2,
+      "to": "—",
+      "to_code_points": [
+        "U+2014"
+      ]
+    }
+  ]
+}

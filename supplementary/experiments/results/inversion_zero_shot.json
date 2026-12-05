@@ -1,0 +1,204 @@
+{
+  "split": "data/original_generation, human documents shorter than synthetic",
+  "resamples": 2000,
+  "seed": 42,
+  "interval": "bootstrap_cap_table.stratified_draws, rows resampled within class, percentile endpoints",
+  "detectors": {
+    "Fast-DetectGPT, GPT-2 (CPU float32)": {
+      "n": 787,
+      "n_human": 400,
+      "n_synthetic": 387,
+      "mean_words_human": 189.8175,
+      "mean_words_synthetic": 523.1059431524548,
+      "auroc": 0.9686692506459947,
+      "auroc_ci95": [
+        0.9549412144702843,
+        0.9809895025839793
+      ],
+      "word_count_ci95": [
+        0.05091359819121447,
+        0.08874709302325583
+      ],
+      "step1_word_count_only_auroc": 0.06844961240310078,
+      "step3_matched": {
+        "n": 182,
+        "auroc": 0.9626856659823693,
+        "word_count_only_auroc": 0.5274725274725275
+      },
+      "spearman_score_vs_word_count": 0.6564523190713266,
+      "four_shared_categories": {
+        "n": 718,
+        "n_human": 400,
+        "n_synthetic": 318,
+        "mean_words_human": 189.8175,
+        "mean_words_synthetic": 514.2798742138365,
+        "auroc": 0.9903616352201259,
+        "auroc_ci95": [
+          0.9844887971698114,
+          0.9951022012578615
+        ],
+        "word_count_ci95": [
+          0.05472297562893081,
+          0.0934557783018868
+        ],
+        "step1_word_count_only_auroc": 0.07308569182389937,
+        "step3_matched": {
+          "n": 178,
+          "auroc": 0.9897740184320162,
+          "word_count_only_auroc": 0.5280267642974372
+        },
+        "spearman_score_vs_word_count": 0.6989906767992109
+      }
+    },
+    "Binoculars, GPT-2 / GPT-2-medium (CPU float32)": {
+      "n": 787,
+      "n_human": 400,
+      "n_synthetic": 387,
+      "mean_words_human": 189.8175,
+      "mean_words_synthetic": 523.1059431524548,
+      "auroc": 0.9769250645994833,
+      "auroc_ci95": [
+        0.9680812338501292,
+        0.9850206718346253
+      ],
+      "word_count_ci95": [
+        0.05091359819121447,
+        0.08874709302325583
+      ],
+      "step1_word_count_only_auroc": 0.06844961240310078,
+      "step3_matched": {
+        "n": 182,
+        "auroc": 0.9880449221108561,
+        "word_count_only_auroc": 0.5274725274725275
+      },
+      "spearman_score_vs_word_count": 0.5836922498641748,
+      "four_shared_categories": {
+        "n": 718,
+        "n_human": 400,
+        "n_synthetic": 318,
+        "mean_words_human": 189.8175,
+        "mean_words_synthetic": 514.2798742138365,
+        "auroc": 0.983498427672956,
+        "auroc_ci95": [
+          0.9761157625786164,
+          0.9900788128930817
+        ],
+        "word_count_ci95": [
+          0.05472297562893081,
+          0.0934557783018868
+        ],
+        "step1_word_count_only_auroc": 0.07308569182389937,
+        "step3_matched": {
+          "n": 178,
+          "auroc": 0.9953288726170938,
+          "word_count_only_auroc": 0.5280267642974372
+        },
+        "spearman_score_vs_word_count": 0.5902022205564192
+      }
+    }
+  },
+  "feature_ensemble_from_recompute_original_gen": {
+    "SynDet-Lite, 19 features": {
+      "all_rows": {
+        "n": 680,
+        "auroc": 0.28895703359063835,
+        "bootstrap": {
+          "ci_high": 0.3330965158083959,
+          "ci_low": 0.24642240315815447,
+          "resamples_used": 2000,
+          "resampling_unit": "rows, stratified by class"
+        },
+        "step1_word_count_only_auroc_shorter_is_synthetic": 0.0906559514997709,
+        "step3_matched": {
+          "auroc": 0.8528395061728395,
+          "n": 180
+        },
+        "spearman_score_to_word_count": -0.8105424443511566
+      },
+      "four_shared_categories": {
+        "n": 611,
+        "auroc": 0.29269941415051826,
+        "bootstrap": {
+          "ci_high": 0.3376904547307882,
+          "ci_low": 0.2497939869954291,
+          "resamples_used": 2000,
+          "resampling_unit": "rows, stratified by class"
+        },
+        "step1_word_count_only_auroc_shorter_is_synthetic": 0.09644520268675295,
+        "step3_matched": {
+          "auroc": 0.8474948347107438,
+          "n": 176
+        }
+      }
+    },
+    "SynDet-Lite, 15 verified features": {
+      "all_rows": {
+        "n": 722,
+        "auroc": 0.23108654083395017,
+        "bootstrap": {
+          "ci_high": 0.26971841845546507,
+          "ci_low": 0.19608314828522083,
+          "resamples_used": 2000,
+          "resampling_unit": "rows, stratified by class"
+        },
+        "step1_word_count_only_auroc_shorter_is_synthetic": 0.07932395756229953,
+        "step3_matched": {
+          "auroc": 0.8108641975308643,
+          "n": 180
+        },
+        "spearman_score_to_word_count": -0.8528534845098585
+      },
+      "four_shared_categories": {
+        "n": 653,
+        "auroc": 0.23951291873216163,
+        "bootstrap": {
+          "ci_high": 0.2819358382154123,
+          "ci_low": 0.2038826611086075,
+          "resamples_used": 2000,
+          "resampling_unit": "rows, stratified by class"
+        },
+        "step1_word_count_only_auroc_shorter_is_synthetic": 0.08438955235090881,
+        "step3_matched": {
+          "auroc": 0.8135330578512396,
+          "n": 176
+        }
+      }
+    }
+  },
+  "paired_with_ensemble": {
+    "Fast-DetectGPT, GPT-2 (CPU float32)": {
+      "n": 680,
+      "auroc_a": 0.962373550456452,
+      "auroc_b": 0.28895703359063835,
+      "difference_a_minus_b": 0.6734165168658137,
+      "difference_ci95": [
+        0.6274816273659722,
+        0.7192826742095803
+      ]
+    },
+    "Binoculars, GPT-2 / GPT-2-medium (CPU float32)": {
+      "n": 680,
+      "auroc_a": 0.9798297557364914,
+      "auroc_b": 0.28895703359063835,
+      "difference_a_minus_b": 0.690872722145853,
+      "difference_ci95": [
+        0.6482999806140074,
+        0.734445164075993
+      ]
+    }
+  },
+  "repeat_of_recorded_run": {
+    "files": [
+      "raw/fast_detectgpt_gpt2_cpu.jsonl",
+      "raw/fast_detectgpt_gpt2_cpu_repeat.jsonl"
+    ],
+    "n_recorded": 1478,
+    "n_repeat": 1478,
+    "n_shared": 1478,
+    "labels_agree": true,
+    "auroc_recorded": 0.7677783923303836,
+    "auroc_repeat": 0.7677783923303836,
+    "max_abs_score_difference": 1.621246337890625e-05,
+    "documents_with_identical_score": 108
+  }
+}

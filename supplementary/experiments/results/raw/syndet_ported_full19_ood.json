@@ -1,0 +1,25 @@
+{
+  "auroc": 0.8548828622358033,
+  "bench": "data/ood_v2/ood_large_benchmark.jsonl",
+  "estimator": {
+    "colsample_bytree": 0.8,
+    "device": "cpu",
+    "eval_metric": "logloss",
+    "learning_rate": 0.1,
+    "max_depth": 6,
+    "n_estimators": 200,
+    "n_jobs": 2,
+    "objective": "binary:logistic",
+    "random_state": 42,
+    "seed": 42,
+    "subsample": 0.8,
+    "tree_method": "hist"
+  },
+  "feature_set": "full19",
+  "method": "SynDet-Lite feature ensemble, features extracted by syndet_features.py, the port of the extractors that wrote the released in-domain caches",
+  "n_features": 19,
+  "n_scored": 1074,
+  "n_synthetic": 462,
+  "per_document_file": "syndet_ported_full19_ood.jsonl",
+  "trained_on": "all 9,462 in-domain rows of the published fold manifest, raw feature values"
+}

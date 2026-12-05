@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""
+=======================================================================
+CRITICAL EXPERIMENT: Scale-Invariance — Train Small, Test Frontier
+=======================================================================
+The informative experiment—train on small models only,
+test on frontier models—had not been performed.
+
+Currently, SynDet-Lite is trained on data from ALL 10 models including
+frontier ones. Showing it detects DeepSeek-R1 when DeepSeek-R1 outputs
+are in the training set is unsurprising.
+
+This script trains SynDet-Lite ONLY on small models (1B-4B), then
+evaluates on frontier models (8B, 17B, 70B, 671B) that were NEVER
+seen during training.
+
+Takes ~1 minute.
+=======================================================================
+"""
+
+import os
+import json
+import numpy as np
+import pandas as pd
+from sklearn.metrics import roc_auc_score, f1_score
+from sklearn.preprocessing import StandardScaler
+from xgboost import XGBClassifier
+
+RESULTS_DIR = "experiments/results"
+OUTPUT_PATH = os.path.join(RESULTS_DIR, "scale_invariance_test.json")
+
+print("=" * 70)
+print("Scale-Invariance Test: Train Small → Test Frontier")
+print("=" * 70)
+
+# ── Load all signals ──────────────────────────────────────
+signal_files = {
+    "s1": os.path.join(RESULTS_DIR, "signal1_perplexity.jsonl"),
+    "s2": os.path.join(RESULTS_DIR, "signal2_lexical.jsonl"),
+    "s3": os.path.join(RESULTS_DIR, "signal3_burstiness.jsonl"),
+    "s4": os.path.join(RESULTS_DIR, "signal4_syntactic.jsonl"),
+    "s5": os.path.join(RESULTS_DIR, "signal5_similarity.jsonl"),
+}
+
+S1_FEATURES = ["ppl_mean", "ppl_variance", "ppl_skewness", "ppl_kurtosis"]
+S2_FEATURES = ["lex_ttr", "lex_hapax_ratio", "lex_yules_k", "lex_bigram_entropy"]
+S3_FEATURES = ["burst_mean_burstiness", "burst_vocab_concentration", "burst_topic_coherence"]
+S4_FEATURES = ["syn_depth_mean", "syn_depth_var", "syn_dep_dist_mean", "syn_sent_len_var"]
+S5_FEATURES = ["sim_compression_ratio", "sim_trigram_repetition", "sim_para_sim_mean", "sim_para_sim_max"]
+ALL_FEATURES = S1_FEATURES + S2_FEATURES + S3_FEATURES + S4_FEATURES + S5_FEATURES
+
+signal_data = {}
+for sig_name, path in signal_files.items():
+    sig_docs = {}
+    with open(path) as f:
+        for line in f:
+            doc = json.loads(line)
+            sig_docs[doc["id"]] = doc
+    signal_data[sig_name] = sig_docs
+
+common_ids = set(signal_data["s1"].keys())
+for sig_name in ["s2", "s3", "s4", "s5"]:
+    common_ids &= set(signal_data[sig_name].keys())
+
+rows = []
+for doc_id in common_ids:
+    row = {"id": doc_id}
+    row["is_synthetic"] = int(signal_data["s1"][doc_id]["is_synthetic"])
+    row["model"] = signal_data["s1"][doc_id].get("model", "human")
+    for sig_name, features in [
+        ("s1", S1_FEATURES), ("s2", S2_FEATURES),
+        ("s3", S3_FEATURES), ("s4", S4_FEATURES), ("s5", S5_FEATURES)
+    ]:
+        for feat in features:
+            val = signal_data[sig_name][doc_id].get(feat, 0.0)
+            row[feat] = float(val) if val is not None and not np.isnan(float(val)) else 0.0
+    rows.append(row)
+
+df = pd.DataFrame(rows)
+
+# ── Define model tiers ────────────────────────────────────
+# Small models (1B-4B) — these were run locally via Ollama
+SMALL_MODELS = ["llama3.2:1b", "qwen2.5:1.5b", "gemma2:2b", "llama3.2:3b",
+                "qwen2.5:3b", "phi3:mini", "phi3:3.8b",
+                # Also catch variations in naming
+                "llama3.2-1b", "qwen2.5-1.5b", "gemma2-2b", "llama3.2-3b",
+                "qwen2.5-3b", "phi3-mini"]
+
+# Frontier models (8B+)
+FRONTIER_MODELS = ["llama3.1:8b", "llama-3.1-8b-instant",
+                   "Meta-Llama-3.3-70B-Instruct", "llama3.3-70b",
+                   "DeepSeek-R1", "deepseek-r1",
+                   "Meta-Llama-4-Maverick-17B-128E-Instruct", "llama4-maverick",
+                   # Catch variations
+                   "llama3.1-8b", "llama4-17b", "llama3.3-70b-instruct"]
+
+def is_small_model(model_name):
+    if model_name == "human":
+        return True  # human docs go in both
+    return any(s in model_name.lower() for s in
+               ["1b", "1.5b", "2b", "3b", "3.8b", "mini"])
+
+def is_frontier_model(model_name):
+    if model_name == "human":
+        return True  # human docs needed in test too
+    return any(s in model_name.lower() for s in
+               ["8b", "17b", "70b", "671b", "deepseek", "maverick"])
+
+# Split data
+df["is_small"] = df["model"].apply(is_small_model)
+df["is_frontier"] = df["model"].apply(is_frontier_model)
+
+# Training set: human docs + small-model synthetic docs
+train_df = df[df["is_small"]].copy()
+# Frontier synthetic only (no human, to test purely on unseen models)
+frontier_synth = df[(df["is_frontier"]) & (df["is_synthetic"] == 1)].copy()
+# For test set: need human docs too
+human_docs = df[df["is_synthetic"] == 0].sample(n=min(len(frontier_synth), (df["is_synthetic"]==0).sum()),
+                                                  random_state=42)
+test_df = pd.concat([human_docs, frontier_synth])
+
+print(f"\nTraining set (small models only):")
+print(f"  Human:    {(train_df['is_synthetic']==0).sum()}")
+print(f"  Synthetic: {(train_df['is_synthetic']==1).sum()}")
+print(f"  Models: {train_df[train_df['is_synthetic']==1]['model'].unique()}")
+
+print(f"\nTest set (frontier models only):")
+print(f"  Human:    {(test_df['is_synthetic']==0).sum()}")
+print(f"  Synthetic: {(test_df['is_synthetic']==1).sum()}")
+print(f"  Models: {test_df[test_df['is_synthetic']==1]['model'].unique()}")
+
+# ── Train and evaluate ────────────────────────────────────
+X_train = train_df[ALL_FEATURES].values
+y_train = train_df["is_synthetic"].values
+X_test = test_df[ALL_FEATURES].values
+y_test = test_df["is_synthetic"].values
+
+scaler = StandardScaler()
+X_train_scaled = scaler.fit_transform(X_train)
+X_test_scaled = scaler.transform(X_test)
+
+clf = XGBClassifier(
+    n_estimators=200, max_depth=6, learning_rate=0.1,
+    subsample=0.8, colsample_bytree=0.8,
+    use_label_encoder=False, eval_metric="logloss",
+    random_state=42, n_jobs=-1
+)
+clf.fit(X_train_scaled, y_train)
+
+probs = clf.predict_proba(X_test_scaled)[:, 1]
+preds = (probs >= 0.5).astype(int)
+
+overall_auroc = roc_auc_score(y_test, probs)
+overall_f1 = f1_score(y_test, preds)
+
+print(f"\n{'=' * 70}")
+print(f"RESULTS: Train on Small (1B-4B) → Test on Frontier (8B-671B)")
+print(f"{'=' * 70}")
+print(f"  Overall AUROC: {overall_auroc:.4f}")
+print(f"  Overall F1:    {overall_f1:.4f}")
+print(f"  Compare with full-data SynDet-Lite: 0.981")
+
+# Per-model breakdown for frontier models
+per_model = {}
+for model_name in test_df[test_df["is_synthetic"] == 1]["model"].unique():
+    model_mask = (test_df["model"] == model_name) | (test_df["is_synthetic"] == 0)
+    model_test = test_df[model_mask]
+    X_m = scaler.transform(model_test[ALL_FEATURES].values)
+    y_m = model_test["is_synthetic"].values
+    p_m = clf.predict_proba(X_m)[:, 1]
+    if len(set(y_m)) == 2:
+        auroc_m = roc_auc_score(y_m, p_m)
+        per_model[model_name] = float(auroc_m)
+        print(f"  {model_name}: AUROC = {auroc_m:.4f}")
+
+# ── Save results ──────────────────────────────────────────
+results = {
+    "experiment": "train_small_test_frontier",
+    "train_n": int(len(train_df)),
+    "test_n": int(len(test_df)),
+    "overall_auroc": float(overall_auroc),
+    "overall_f1": float(overall_f1),
+    "per_model_auroc": per_model,
+    "train_models": list(train_df[train_df["is_synthetic"]==1]["model"].unique()),
+    "test_frontier_models": list(test_df[test_df["is_synthetic"]==1]["model"].unique()),
+}
+
+with open(OUTPUT_PATH, "w") as f:
+    json.dump(results, f, indent=2)
+
+print(f"\nSaved to: {OUTPUT_PATH}")
+
+if overall_auroc > 0.95:
+    print("\n✅ STRONG: Scale-invariance claim is SUPPORTED.")
+    print("   SynDet-Lite trained on small models generalizes to frontier models.")
+elif overall_auroc > 0.90:
+    print("\n✅ MODERATE: Reasonable generalization to frontier models.")
+else:
+    print("\n⚠️  WEAK: Significant drop when testing on unseen frontier models.")
+    print("   Scale-invariance claim needs to be softened.")

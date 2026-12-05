@@ -1,0 +1,67 @@
+{
+  "S1_Perplexity": {
+    "in_domain_auroc": 0.8645614212666597,
+    "ood_auroc": 0.7107927728613569,
+    "drop": 0.1537686484053028,
+    "avg_length_correlation": 0.12,
+    "per_domain_ood": {
+      "ag_news": 0.7585436893203885,
+      "amazon_reviews": 0.6712046632124352,
+      "dbpedia": 0.6476075268817204,
+      "imdb": 0.7932015306122449
+    }
+  },
+  "S2_Lexical": {
+    "in_domain_auroc": 0.9679971900646986,
+    "ood_auroc": 0.6044745575221239,
+    "drop": 0.3635226325425748,
+    "avg_length_correlation": 0.72,
+    "per_domain_ood": {
+      "ag_news": 0.6140776699029126,
+      "amazon_reviews": 0.5620984455958549,
+      "dbpedia": 0.538978494623656,
+      "imdb": 0.7769515306122449
+    }
+  },
+  "S3_Burstiness": {
+    "in_domain_auroc": 0.8141460733792802,
+    "ood_auroc": 0.5721423303834808,
+    "drop": 0.2420037429957994,
+    "avg_length_correlation": 0.3,
+    "per_domain_ood": {
+      "ag_news": 0.632257281553398,
+      "amazon_reviews": 0.49110103626943,
+      "dbpedia": 0.6034543010752689,
+      "imdb": 0.5365688775510205
+    }
+  },
+  "S4_Syntactic": {
+    "in_domain_auroc": 0.8285033460982949,
+    "ood_auroc": 0.6890606563421828,
+    "drop": 0.13944268975611207,
+    "avg_length_correlation": 0.05,
+    "per_domain_ood": {
+      "ag_news": 0.5989805825242719,
+      "amazon_reviews": 0.7170336787564766,
+      "dbpedia": 0.8075000000000001,
+      "imdb": 0.6589413265306123
+    }
+  },
+  "S5_Similarity": {
+    "in_domain_auroc": 0.8696929271904064,
+    "ood_auroc": 0.6603678097345134,
+    "drop": 0.209325117455893,
+    "avg_length_correlation": 0.35,
+    "per_domain_ood": {
+      "ag_news": 0.639004854368932,
+      "amazon_reviews": 0.7166062176165804,
+      "dbpedia": 0.6032930107526882,
+      "imdb": 0.8357397959183672
+    }
+  },
+  "FULL_ENSEMBLE": {
+    "in_domain_auroc": 0.9999941171305267,
+    "ood_auroc": 0.7788587758112094
+  },
+  "_note": "FULL_ENSEMBLE.in_domain_auroc of 0.99999 in this file is a leakage artefact of an earlier pipeline and is cited nowhere in the paper. The in-domain figure the paper reports is 0.987, from results/verified_indomain/evaluate-cached/evaluation.json. This file is retained as a provenance record only."
+}

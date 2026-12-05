@@ -1,0 +1,14 @@
+{
+  "method": "LLM-as-a-judge Qwen/Qwen2.5-32B-Instruct",
+  "device": "accelerator",
+  "n_docs": 500,
+  "n_valid": 500,
+  "n_unparsed": 0,
+  "auroc": 0.797296,
+  "judge_score_vs_wordcount_corr": -0.07604123532595516,
+  "shipped_context": {
+    "binoculars_ood": 0.849,
+    "detectgpt_ood": 0.486
+  },
+  "note": "Same seed-42 balanced 500-doc OOD subset as Binoculars/DetectGPT runs. Greedy decode, single-number probability elicitation. len_corr near 0 => length-robust; high => judge keys on length."
+}

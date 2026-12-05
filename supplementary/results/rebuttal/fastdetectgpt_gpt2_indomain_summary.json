@@ -1,0 +1,29 @@
+{
+  "auroc": 0.6371218801079482,
+  "bench": "indomain_bench.jsonl",
+  "bench_sha256": "4d44fd9043fa1f2953faae34c68ceb1d61ef06580747c5fe3d195cb1abcd5fce",
+  "device": "cpu",
+  "dtype": "torch.float32",
+  "environment": {
+    "numpy": "1.26.4",
+    "platform": "macOS-27.0.1-arm64-arm-64bit",
+    "python": "3.11.15",
+    "torch": "2.5.1"
+  },
+  "max_len_tokens": 512,
+  "method": "Fast-DetectGPT conditional probability curvature, analytic form",
+  "metric_source": "transcribed from get_sampling_discrepancy_analytic in scripts/fast_detect_gpt.py of github.com/baoguangsheng/fast-detect-gpt",
+  "n_docs": 9462,
+  "n_skipped": 0,
+  "n_synth": 4167,
+  "per_document_file": "fdg_gpt2_indomain.jsonl",
+  "reference": "Bao et al., Fast-DetectGPT, ICLR 2024, arXiv:2310.05130",
+  "runtime_seconds": 10696.5,
+  "sampling": "none: the analytic form needs no samples, so the score is deterministic",
+  "sampling_model": "gpt2",
+  "score_orientation": "higher_is_synthetic",
+  "score_vs_word_count_pearson": -0.06053454057518377,
+  "scoring_model": "gpt2",
+  "shard": null,
+  "white_box_same_model": true
+}

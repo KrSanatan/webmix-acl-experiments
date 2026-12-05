@@ -1,0 +1,58 @@
+{
+  "original": {
+    "in_domain_auroc": 0.9893870874375217,
+    "in_domain_std": 0.0016849399337894202,
+    "ood_auroc": 0.7938716814159291,
+    "ood_f1": 0.6457528957528957,
+    "ood_precision": 0.4799139167862267,
+    "ood_recall": 0.9867256637168141,
+    "per_domain_ood": {
+      "ag_news": 0.8268203883495145,
+      "amazon_reviews": 0.7438860103626943,
+      "dbpedia": 0.8196505376344088,
+      "imdb": 0.8447704081632652
+    }
+  },
+  "length_normalized": {
+    "in_domain_auroc": 0.9883241151517279,
+    "in_domain_std": 0.0018502948830684729,
+    "ood_auroc": 0.6288274336283186,
+    "ood_f1": 0.6444121915820029,
+    "ood_precision": 0.4794816414686825,
+    "ood_recall": 0.9823008849557522,
+    "per_domain_ood": {
+      "ag_news": 0.6066747572815534,
+      "amazon_reviews": 0.7087823834196891,
+      "dbpedia": 0.48754032258064517,
+      "imdb": 0.8325892857142858
+    }
+  },
+  "length_independent_S1_S4": {
+    "in_domain_auroc": 0.8942895567702361,
+    "in_domain_std": 0.0046570745740206,
+    "ood_auroc": 0.7195667404129794,
+    "ood_f1": 0.6132723112128147,
+    "ood_precision": 0.6350710900473934,
+    "ood_recall": 0.5929203539823009,
+    "per_domain_ood": {
+      "ag_news": 0.69,
+      "amazon_reviews": 0.7431088082901555,
+      "dbpedia": 0.7456451612903227,
+      "imdb": 0.7673724489795918
+    }
+  },
+  "length_residualized": {
+    "in_domain_auroc": 0.9640635196872456,
+    "in_domain_std": 0.002792557067590701,
+    "ood_auroc": 0.6393823746312685,
+    "ood_f1": 0.6483357452966715,
+    "ood_precision": 0.4817204301075269,
+    "ood_recall": 0.9911504424778761,
+    "per_domain_ood": {
+      "ag_news": 0.5889320388349515,
+      "amazon_reviews": 0.5381347150259067,
+      "dbpedia": 0.7291129032258065,
+      "imdb": 0.6767857142857143
+    }
+  }
+}

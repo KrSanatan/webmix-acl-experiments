@@ -1,0 +1,168 @@
+{
+ "min_overlap_for_a_match": 0.25,
+ "source_identity_by_model": {
+  "llama-3.1-8b": {
+   "rewrites": 3619,
+   "true_source_found": 3539,
+   "id_points_to_a_different_document": 3528
+  },
+  "DeepSeek-R1": {
+   "rewrites": 245,
+   "true_source_found": 86,
+   "id_points_to_a_different_document": 75
+  },
+  "Llama-4-Maverick-17B-128E-Instruct": {
+   "rewrites": 70,
+   "true_source_found": 60,
+   "id_points_to_a_different_document": 23
+  },
+  "Meta-Llama-3.3-70B-Instruct": {
+   "rewrites": 42,
+   "true_source_found": 31,
+   "id_points_to_a_different_document": 15
+  },
+  "phi3:mini": {
+   "rewrites": 38,
+   "true_source_found": 34,
+   "id_points_to_a_different_document": 15
+  },
+  "qwen2.5:3b": {
+   "rewrites": 38,
+   "true_source_found": 38,
+   "id_points_to_a_different_document": 15
+  },
+  "gemma2:2b": {
+   "rewrites": 35,
+   "true_source_found": 33,
+   "id_points_to_a_different_document": 16
+  },
+  "qwen2.5:1.5b": {
+   "rewrites": 35,
+   "true_source_found": 34,
+   "id_points_to_a_different_document": 14
+  },
+  "llama-3.1-8b-instant": {
+   "rewrites": 31,
+   "true_source_found": 25,
+   "id_points_to_a_different_document": 12
+  },
+  "llama3.2:1b": {
+   "rewrites": 31,
+   "true_source_found": 28,
+   "id_points_to_a_different_document": 15
+  },
+  "llama3.2:3b": {
+   "rewrites": 30,
+   "true_source_found": 29,
+   "id_points_to_a_different_document": 11
+  }
+ },
+ "input_truncation_by_model": {
+  "gemma2:2b": {
+   "n_pairs": 33,
+   "n_with_tail": 17,
+   "head_only_words_reused": 0.46958243285043244,
+   "tail_only_words_reused": 0.04869579566024763,
+   "rewrites_reusing_over_20pct_of_tail_words": 0,
+   "median_length_ratio_vs_full_source": 2.50314465408805,
+   "median_length_ratio_vs_first_1500_chars": 1.5276073619631902
+  },
+  "DeepSeek-R1": {
+   "n_pairs": 86,
+   "n_with_tail": 35,
+   "head_only_words_reused": 0.5555406111715833,
+   "tail_only_words_reused": 0.0655592685291122,
+   "rewrites_reusing_over_20pct_of_tail_words": 0,
+   "median_length_ratio_vs_full_source": 1.1876588717067287,
+   "median_length_ratio_vs_first_1500_chars": 0.6496825396825396
+  },
+  "llama-3.1-8b-instant": {
+   "n_pairs": 25,
+   "n_with_tail": 9,
+   "head_only_words_reused": 0.5106169796344724,
+   "tail_only_words_reused": 0.04679766662955458,
+   "rewrites_reusing_over_20pct_of_tail_words": 0,
+   "median_length_ratio_vs_full_source": 1.9080459770114941,
+   "median_length_ratio_vs_first_1500_chars": 1.167420814479638
+  },
+  "Llama-4-Maverick-17B-128E-Instruct": {
+   "n_pairs": 60,
+   "n_with_tail": 26,
+   "head_only_words_reused": 0.4441301314216273,
+   "tail_only_words_reused": 0.05069273674416276,
+   "rewrites_reusing_over_20pct_of_tail_words": 0,
+   "median_length_ratio_vs_full_source": 1.8509533295389868,
+   "median_length_ratio_vs_first_1500_chars": 1.2925601342532165
+  },
+  "llama3.2:1b": {
+   "n_pairs": 28,
+   "n_with_tail": 10,
+   "head_only_words_reused": 0.3998111218288519,
+   "tail_only_words_reused": 0.0367184086866541,
+   "rewrites_reusing_over_20pct_of_tail_words": 0,
+   "median_length_ratio_vs_full_source": 3.099308473389356,
+   "median_length_ratio_vs_first_1500_chars": 1.908082497212932
+  },
+  "phi3:mini": {
+   "n_pairs": 34,
+   "n_with_tail": 13,
+   "head_only_words_reused": 0.4886237062365654,
+   "tail_only_words_reused": 0.04558481077100655,
+   "rewrites_reusing_over_20pct_of_tail_words": 0,
+   "median_length_ratio_vs_full_source": 1.9910315490960653,
+   "median_length_ratio_vs_first_1500_chars": 1.2508462002132887
+  },
+  "qwen2.5:3b": {
+   "n_pairs": 38,
+   "n_with_tail": 19,
+   "head_only_words_reused": 0.5474538972896941,
+   "tail_only_words_reused": 0.030827733258062318,
+   "rewrites_reusing_over_20pct_of_tail_words": 0,
+   "median_length_ratio_vs_full_source": 2.2729977116704805,
+   "median_length_ratio_vs_first_1500_chars": 1.32390959555908
+  },
+  "Meta-Llama-3.3-70B-Instruct": {
+   "n_pairs": 31,
+   "n_with_tail": 14,
+   "head_only_words_reused": 0.47095346831919677,
+   "tail_only_words_reused": 0.05231263545591847,
+   "rewrites_reusing_over_20pct_of_tail_words": 0,
+   "median_length_ratio_vs_full_source": 1.846774193548387,
+   "median_length_ratio_vs_first_1500_chars": 1.2604166666666667
+  },
+  "qwen2.5:1.5b": {
+   "n_pairs": 34,
+   "n_with_tail": 12,
+   "head_only_words_reused": 0.6116607434961946,
+   "tail_only_words_reused": 0.03822550844813772,
+   "rewrites_reusing_over_20pct_of_tail_words": 0,
+   "median_length_ratio_vs_full_source": 1.7745039682539683,
+   "median_length_ratio_vs_first_1500_chars": 1.2517606413606768
+  },
+  "llama3.2:3b": {
+   "n_pairs": 29,
+   "n_with_tail": 12,
+   "head_only_words_reused": 0.50165830179603,
+   "tail_only_words_reused": 0.037279605342835774,
+   "rewrites_reusing_over_20pct_of_tail_words": 0,
+   "median_length_ratio_vs_full_source": 2.267175572519084,
+   "median_length_ratio_vs_first_1500_chars": 1.4342857142857144
+  },
+  "llama-3.1-8b": {
+   "n_pairs": 3539,
+   "n_with_tail": 1390,
+   "head_only_words_reused": 0.5505314212553113,
+   "tail_only_words_reused": 0.03080758264770868,
+   "rewrites_reusing_over_20pct_of_tail_words": 1,
+   "median_length_ratio_vs_full_source": 1.9656862745098038,
+   "median_length_ratio_vs_first_1500_chars": 1.3418367346938775
+  }
+ },
+ "fold_consequence": {
+  "rewrites_with_source_in_indomain_set": 3732,
+  "rewrites_in_a_different_fold_from_their_true_source": 1,
+  "retrained_auroc_released_folds": 0.9872339051402799,
+  "retrained_auroc_folds_grouped_by_true_source": 0.9866133768788581,
+  "published_auroc": 0.987
+ }
+}

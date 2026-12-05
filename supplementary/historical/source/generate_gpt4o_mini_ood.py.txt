@@ -1,0 +1,167 @@
+#!/usr/bin/env python3
+"""
+Generate OOD synthetic documents using GPT-4o-mini.
+Rewrites the 800 OOD human documents using OpenAI's GPT-4o-mini API.
+
+Usage:
+    pip install openai
+    python generate_gpt4o_mini_ood.py
+
+Cost estimate: ~$0.50-$1.00 for 800 documents.
+Runtime estimate: ~30-40 minutes.
+"""
+
+import os
+import json
+import time
+from pathlib import Path
+
+try:
+    from openai import OpenAI
+except ImportError:
+    print("Install openai first: pip install openai")
+    exit(1)
+
+# ── Config ────────────────────────────────────────────────
+API_KEY = os.environ.get("OPENAI_API_KEY", "")
+MODEL = "gpt-4o-mini"
+OOD_PATH = "data/ood_v2/ood_large_benchmark.jsonl"
+OUTPUT_PATH = "data/ood_v2/ood_multigen_gpt4o_mini.jsonl"
+CHECKPOINT_EVERY = 25
+
+REWRITE_PROMPT = "Rewrite the following text in your own words, preserving the meaning and approximate length."
+
+# ── Setup ─────────────────────────────────────────────────
+if not API_KEY:
+    print("ERROR: Set your OpenAI API key first:")
+    print('  export OPENAI_API_KEY="sk-proj-..."')
+    exit(1)
+
+client = OpenAI(api_key=API_KEY)
+
+# ── Load human documents ──────────────────────────────────
+print(f"Loading human documents from {OOD_PATH}...")
+human_docs = []
+with open(OOD_PATH) as f:
+    for line in f:
+        row = json.loads(line)
+        # Handle both field names
+        is_synth = row.get("is_synthetic", row.get("label", 0))
+        if is_synth == 0:
+            human_docs.append(row)
+
+print(f"Loaded {len(human_docs)} human documents")
+
+# ── Check for existing checkpoint ─────────────────────────
+existing = []
+if os.path.exists(OUTPUT_PATH):
+    with open(OUTPUT_PATH) as f:
+        for line in f:
+            existing.append(json.loads(line))
+    print(f"Found {len(existing)} existing documents, resuming...")
+
+start_idx = len(existing)
+
+# ── Generate ──────────────────────────────────────────────
+print("=" * 60)
+print(f"Generating with {MODEL}: {len(human_docs)} documents")
+print(f"Output: {OUTPUT_PATH}")
+print(f"Starting from document {start_idx}")
+print("=" * 60)
+
+results = existing.copy()
+errors = 0
+
+for i in range(start_idx, len(human_docs)):
+    doc = human_docs[i]
+    text = doc["text"]
+    domain = doc.get("domain", "unknown")
+    word_count = len(text.split())
+
+    try:
+        response = client.chat.completions.create(
+            model=MODEL,
+            messages=[
+                {"role": "system", "content": REWRITE_PROMPT},
+                {"role": "user", "content": text}
+            ],
+            temperature=0.7,
+            max_tokens=800
+        )
+        rewritten = response.choices[0].message.content
+
+        out_doc = {
+            "id": f"{domain}_{i:05d}_{MODEL}",
+            "text": rewritten,
+            "is_synthetic": 1,
+            "domain": domain,
+            "source_model": MODEL,
+            "prompt_type": "rewrite",
+            "original_word_count": word_count,
+            "rewritten_word_count": len(rewritten.split())
+        }
+        results.append(out_doc)
+
+        rw_words = len(rewritten.split())
+        print(f"[{i+1}/{len(human_docs)}] domain={domain}, "
+              f"len={word_count} words... OK ({rw_words} words)")
+
+        # Small delay to stay within rate limits
+        time.sleep(0.3)
+
+    except Exception as e:
+        error_msg = str(e)
+        if "rate_limit" in error_msg.lower() or "429" in error_msg:
+            print(f"  Rate limited, waiting 30s...")
+            time.sleep(30)
+            # Retry once
+            try:
+                response = client.chat.completions.create(
+                    model=MODEL,
+                    messages=[
+                        {"role": "system", "content": REWRITE_PROMPT},
+                        {"role": "user", "content": text}
+                    ],
+                    temperature=0.7,
+                    max_tokens=800
+                )
+                rewritten = response.choices[0].message.content
+                out_doc = {
+                    "id": f"{domain}_{i:05d}_{MODEL}",
+                    "text": rewritten,
+                    "is_synthetic": 1,
+                    "domain": domain,
+                    "source_model": MODEL,
+                    "prompt_type": "rewrite",
+                    "original_word_count": word_count,
+                    "rewritten_word_count": len(rewritten.split())
+                }
+                results.append(out_doc)
+                print(f"  Retry OK")
+            except Exception as e2:
+                print(f"  Retry failed: {e2}")
+                errors += 1
+        else:
+            print(f"  ERROR: {e}")
+            errors += 1
+
+    # Checkpoint
+    if (i + 1) % CHECKPOINT_EVERY == 0:
+        with open(OUTPUT_PATH, "w") as f:
+            for r in results:
+                f.write(json.dumps(r) + "\n")
+        print(f"  [Checkpoint saved: {len(results)} docs]")
+
+# ── Final save ────────────────────────────────────────────
+with open(OUTPUT_PATH, "w") as f:
+    for r in results:
+        f.write(json.dumps(r) + "\n")
+
+print()
+print(f"Done: {len(results)}/{len(human_docs)} documents saved to {OUTPUT_PATH}")
+print(f"Errors: {errors}")
+print()
+print("Next steps:")
+print("1. Run: python build_gpt4o_mini_eval.py")
+print("2. Edit eval_ood_v2.py line 35 to point to ood_eval_gpt4o_mini.jsonl")
+print("3. Run: python src/detection/eval_ood_v2.py")

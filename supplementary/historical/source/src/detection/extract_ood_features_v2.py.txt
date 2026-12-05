@@ -1,0 +1,245 @@
+#!/usr/bin/env python3
+"""
+Self-contained OOD feature extractor.
+Extracts all 19 SynDet-Lite features for OOD v2 documents.
+Does NOT import from signal1-5 scripts.
+~5-10 minutes on M2.
+"""
+import os, json, math, re
+import numpy as np
+from tqdm import tqdm
+import warnings
+warnings.filterwarnings('ignore')
+
+OOD_PATH = "data/ood_v2/ood_large_benchmark.jsonl"
+OUT_PATH = "experiments/results/ood_eval_v2/syndet_ood_v2_feature_vectors.jsonl"
+
+# ── Load OOD docs ─────────────────────────────────────────
+docs = []
+with open(OOD_PATH) as f:
+    for line in f:
+        docs.append(json.loads(line))
+print(f"Loaded {len(docs)} OOD documents")
+
+# ── Load models ───────────────────────────────────────────
+print("Loading GPT-2...")
+import torch
+from transformers import GPT2LMHeadModel, GPT2TokenizerFast
+device = "mps" if torch.backends.mps.is_available() else "cpu"
+gpt2_tok = GPT2TokenizerFast.from_pretrained("gpt2")
+gpt2_model = GPT2LMHeadModel.from_pretrained("gpt2").to(device).eval()
+
+print("Loading spaCy...")
+import spacy
+nlp = spacy.load("en_core_web_sm", disable=["ner", "textcat"])
+
+print("Loading sentence-transformers...")
+from sentence_transformers import SentenceTransformer
+st_model = SentenceTransformer("sentence-transformers/all-MiniLM-L6-v2")
+
+import gzip
+from collections import Counter
+
+
+def extract_all_features(text):
+    """Extract all 19 features from a single document."""
+    features = {}
+    words = text.split()
+    if len(words) < 10:
+        return None
+
+    # ═══ S1: Perplexity Profile (4 features) ═══
+    try:
+        tokens = gpt2_tok.encode(text, truncation=True, max_length=512)
+        if len(tokens) < 5:
+            features.update({"ppl_mean": 0, "ppl_variance": 0, "ppl_skewness": 0, "ppl_kurtosis": 0})
+        else:
+            input_ids = torch.tensor([tokens]).to(device)
+            with torch.no_grad():
+                outputs = gpt2_model(input_ids, labels=input_ids)
+                logits = outputs.logits[0, :-1, :]  # shift
+                targets = input_ids[0, 1:]
+                log_probs = torch.nn.functional.log_softmax(logits, dim=-1)
+                token_lls = log_probs.gather(1, targets.unsqueeze(1)).squeeze(1)
+                token_ppls = (-token_lls).cpu().numpy()
+
+            features["ppl_mean"] = float(np.mean(token_ppls))
+            features["ppl_variance"] = float(np.var(token_ppls))
+            skew_val = float(np.mean(((token_ppls - np.mean(token_ppls)) / (np.std(token_ppls) + 1e-8)) ** 3))
+            kurt_val = float(np.mean(((token_ppls - np.mean(token_ppls)) / (np.std(token_ppls) + 1e-8)) ** 4) - 3)
+            features["ppl_skewness"] = skew_val
+            features["ppl_kurtosis"] = kurt_val
+    except Exception:
+        features.update({"ppl_mean": 0, "ppl_variance": 0, "ppl_skewness": 0, "ppl_kurtosis": 0})
+
+    # ═══ S2: Lexical Diversity (4 features) ═══
+    tokens_lower = [w.lower() for w in words]
+    n_tokens = len(tokens_lower)
+    n_types = len(set(tokens_lower))
+    freq = Counter(tokens_lower)
+
+    # TTR
+    features["lex_ttr"] = n_types / n_tokens if n_tokens > 0 else 0
+
+    # Hapax ratio
+    hapax = sum(1 for c in freq.values() if c == 1)
+    features["lex_hapax_ratio"] = hapax / n_types if n_types > 0 else 0
+
+    # Yule's K
+    freq_spectrum = Counter(freq.values())
+    m1 = n_tokens
+    m2 = sum(i * i * vi for i, vi in freq_spectrum.items())
+    features["lex_yules_k"] = 10000 * (m2 - m1) / (m1 * m1) if m1 > 0 else 0
+
+    # Bigram entropy
+    bigrams = [f"{tokens_lower[i]}_{tokens_lower[i+1]}" for i in range(len(tokens_lower)-1)]
+    if bigrams:
+        bg_freq = Counter(bigrams)
+        total_bg = len(bigrams)
+        entropy = -sum((c/total_bg) * math.log2(c/total_bg) for c in bg_freq.values())
+        features["lex_bigram_entropy"] = entropy
+    else:
+        features["lex_bigram_entropy"] = 0
+
+    # ═══ S3: Burstiness (3 features) ═══
+    sentences = [s.strip() for s in re.split(r'[.!?]+', text) if s.strip()]
+    if len(sentences) >= 2:
+        sent_vocabs = [set(s.lower().split()) for s in sentences]
+        burstiness_scores = []
+        for w in set(tokens_lower):
+            present = [1 if w in sv else 0 for sv in sent_vocabs]
+            if sum(present) > 0:
+                mean_p = np.mean(present)
+                std_p = np.std(present)
+                burstiness_scores.append(std_p / (mean_p + 1e-8))
+        features["burst_mean_burstiness"] = float(np.mean(burstiness_scores)) if burstiness_scores else 0
+
+        # Vocab concentration
+        top_20_pct = int(n_types * 0.2) or 1
+        top_freq = sum(sorted(freq.values(), reverse=True)[:top_20_pct])
+        features["burst_vocab_concentration"] = top_freq / n_tokens if n_tokens > 0 else 0
+
+        # Topic coherence (jaccard between consecutive sentences)
+        jaccards = []
+        for i in range(len(sent_vocabs)-1):
+            inter = sent_vocabs[i] & sent_vocabs[i+1]
+            union = sent_vocabs[i] | sent_vocabs[i+1]
+            if union:
+                jaccards.append(len(inter) / len(union))
+        features["burst_topic_coherence"] = float(np.mean(jaccards)) if jaccards else 0
+    else:
+        features.update({"burst_mean_burstiness": 0, "burst_vocab_concentration": 0, "burst_topic_coherence": 0})
+
+    # ═══ S4: Syntactic Depth (4 features) ═══
+    try:
+        doc_spacy = nlp(text[:5000])  # limit for speed
+        sents = list(doc_spacy.sents)
+        if sents:
+            depths = []
+            dep_dists = []
+            sent_lens = []
+            for sent in sents:
+                sent_lens.append(len(sent))
+                for token in sent:
+                    depth = 0
+                    current = token
+                    while current.head != current:
+                        depth += 1
+                        current = current.head
+                        if depth > 50:
+                            break
+                    depths.append(depth)
+                    dep_dists.append(abs(token.i - token.head.i))
+
+            features["syn_depth_mean"] = float(np.mean(depths))
+            features["syn_depth_var"] = float(np.var(depths))
+            features["syn_dep_dist_mean"] = float(np.mean(dep_dists))
+            features["syn_sent_len_var"] = float(np.var(sent_lens))
+        else:
+            features.update({"syn_depth_mean": 0, "syn_depth_var": 0, "syn_dep_dist_mean": 0, "syn_sent_len_var": 0})
+    except Exception:
+        features.update({"syn_depth_mean": 0, "syn_depth_var": 0, "syn_dep_dist_mean": 0, "syn_sent_len_var": 0})
+
+    # ═══ S5: Self-Similarity (4 features) ═══
+    # Compression ratio
+    text_bytes = text.encode('utf-8')
+    compressed = gzip.compress(text_bytes)
+    features["sim_compression_ratio"] = len(compressed) / len(text_bytes) if len(text_bytes) > 0 else 0
+
+    # Trigram repetition
+    trigrams = [f"{tokens_lower[i]}_{tokens_lower[i+1]}_{tokens_lower[i+2]}" for i in range(len(tokens_lower)-2)]
+    if trigrams:
+        tri_freq = Counter(trigrams)
+        repeated = sum(1 for c in tri_freq.values() if c > 1)
+        features["sim_trigram_repetition"] = repeated / len(tri_freq) if len(tri_freq) > 0 else 0
+    else:
+        features["sim_trigram_repetition"] = 0
+
+    # Paragraph similarity
+    paragraphs = [p.strip() for p in text.split('\n') if p.strip() and len(p.strip()) > 20]
+    if len(paragraphs) >= 2:
+        para_embs = st_model.encode(paragraphs[:10])  # limit
+        from sklearn.metrics.pairwise import cosine_similarity
+        sim_matrix = cosine_similarity(para_embs)
+        # Get upper triangle (exclude diagonal)
+        upper = sim_matrix[np.triu_indices_from(sim_matrix, k=1)]
+        features["sim_para_sim_mean"] = float(np.mean(upper)) if len(upper) > 0 else 0
+        features["sim_para_sim_max"] = float(np.max(upper)) if len(upper) > 0 else 0
+    else:
+        # For single-paragraph docs, use sentence-level similarity
+        if len(sentences) >= 2:
+            sent_embs = st_model.encode(sentences[:10])
+            from sklearn.metrics.pairwise import cosine_similarity
+            sim_matrix = cosine_similarity(sent_embs)
+            upper = sim_matrix[np.triu_indices_from(sim_matrix, k=1)]
+            features["sim_para_sim_mean"] = float(np.mean(upper)) if len(upper) > 0 else 0
+            features["sim_para_sim_max"] = float(np.max(upper)) if len(upper) > 0 else 0
+        else:
+            features["sim_para_sim_mean"] = 0
+            features["sim_para_sim_max"] = 0
+
+    return features
+
+
+# ── Extract features for all OOD docs ─────────────────────
+print(f"\nExtracting 19 features for {len(docs)} OOD documents...")
+results = []
+skipped = 0
+
+for i, doc in enumerate(tqdm(docs, desc="OOD features")):
+    text = doc.get("text", "")
+    if not text or len(text.strip()) < 20:
+        skipped += 1
+        continue
+    try:
+        feats = extract_all_features(text)
+        if feats is None:
+            skipped += 1
+            continue
+        feats["is_synthetic"] = int(doc["is_synthetic"])
+        feats["domain"] = doc.get("domain", "unknown")
+        feats["id"] = doc.get("id", f"ood_{i}")
+        results.append(feats)
+    except Exception as e:
+        skipped += 1
+
+os.makedirs(os.path.dirname(OUT_PATH), exist_ok=True)
+with open(OUT_PATH, "w") as f:
+    for r in results:
+        clean = {}
+        for k, v in r.items():
+            if isinstance(v, (np.integer,)):
+                clean[k] = int(v)
+            elif isinstance(v, (np.floating,)):
+                clean[k] = float(v)
+            elif isinstance(v, float) and (np.isnan(v) or np.isinf(v)):
+                clean[k] = 0.0
+            else:
+                clean[k] = v
+        f.write(json.dumps(clean) + "\n")
+
+print(f"\n{'='*60}")
+print(f"Extracted features for {len(results)} documents (skipped {skipped})")
+print(f"Saved to: {OUT_PATH}")
+print(f"{'='*60}")
+print("\nNow run: python src/detection/per_signal_ood_breakdown.py")

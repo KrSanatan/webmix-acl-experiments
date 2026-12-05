@@ -1,0 +1,25 @@
+{
+ "n": 9443,
+ "humans_declined_after_truncation": 19,
+ "verified15_untruncated_oof": 0.9853406799480302,
+ "verified15_truncated": 0.6824205011286739,
+ "verified15_truncated_ci": [
+  0.671800811262244,
+  0.6934392970944807
+ ],
+ "wordcount_untruncated": 0.9419766358039348,
+ "wordcount_truncated": 0.5044995945434297,
+ "wordcount_truncated_ci": [
+  0.4929676787839857,
+  0.5165517930088603
+ ],
+ "human_mean_words_truncated": 194.33623957543594,
+ "synthetic_mean_words": 193.658747300216,
+ "frac_truncated_scores_gt_0.5_human": 0.735216072782411,
+ "frac_orig_scores_gt_0.5_human": 0.047952994692949204,
+ "verified15_trained_and_tested_truncated": 0.87725636990739,
+ "verified15_trained_and_tested_truncated_ci": [
+  0.8704805112797995,
+  0.8839136352646986
+ ]
+}

@@ -1,0 +1,52 @@
+{
+ "gen1_fit_on_text_the_model_saw": {
+  "n": 3851,
+  "c": 3.9936454655175573,
+  "beta": 0.6923149509701483,
+  "fixed_point_words": 90.05275598370001,
+  "r_loglog": 0.3189310031268256
+ },
+ "gen1_fit_on_full_source": {
+  "n": 3851,
+  "c": 98.47560183012696,
+  "beta": 0.10007947242925656,
+  "fixed_point_words": 164.06093979705636,
+  "r_loglog": 0.22600758585630015
+ },
+ "fit_on_depth_2_to_5_parent_child_pairs": {
+  "n": 963,
+  "c": 1.8587924143837167,
+  "beta": 0.8578029390080877,
+  "fixed_point_words": 78.2284400623139,
+  "r_loglog": 0.8790702638565449
+ },
+ "fit_on_ood_lineage_short_sources": {
+  "n": 1600,
+  "c": 1.540476786059332,
+  "beta": 0.8877089983037654,
+  "fixed_point_words": 46.89758200227476,
+  "r_loglog": 0.9697543168011468
+ },
+ "depth_prediction": {
+  "2": {
+   "n": 103,
+   "observed_mean_words": 141.7864077669903,
+   "predicted_mean_words_from_gen1_fit": 141.613306982972
+  },
+  "3": {
+   "n": 101,
+   "observed_mean_words": 133.4950495049505,
+   "predicted_mean_words_from_gen1_fit": 123.32671215910072
+  },
+  "4": {
+   "n": 101,
+   "observed_mean_words": 128.46534653465346,
+   "predicted_mean_words_from_gen1_fit": 111.83036284780813
+  },
+  "5": {
+   "n": 101,
+   "observed_mean_words": 119.66336633663366,
+   "predicted_mean_words_from_gen1_fit": 104.56462897615972
+  }
+ }
+}

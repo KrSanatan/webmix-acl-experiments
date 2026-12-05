@@ -1,0 +1,380 @@
+{
+  "analysis": "detection_at_recursive_generation_depths_2_to_5",
+  "feature_sets": {
+    "full19": {
+      "across_depths": {
+        "depths": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "ensemble_auroc": [
+          0.9974812385070325,
+          0.9989815953106348,
+          0.9993506700194161,
+          0.9998652048237932
+        ],
+        "ensemble_auroc_increasing": true,
+        "ensemble_minus_word_count": [
+          0.001591703526995114,
+          0.0024437436527874334,
+          0.0008006988431598083,
+          0.0003092359924745658
+        ],
+        "mean_word_count": [
+          143.72982456140352,
+          136.33207547169812,
+          131.23595505617976,
+          122.70229007633588
+        ],
+        "mean_word_count_decreasing": true,
+        "word_count_only_auroc": [
+          0.9958895349800374,
+          0.9965378516578474,
+          0.9985499711762563,
+          0.9995559688313186
+        ],
+        "word_count_only_auroc_increasing": true
+      },
+      "depths": {
+        "2": {
+          "auroc": 0.9974812385070325,
+          "declined_ids": [
+            "syn_c4_000011_llama3.2_3b_g2_exp",
+            "syn_c4_000014_llama3.2_3b_g2_exp",
+            "syn_c4_000046_llama3.2_3b_g2_exp",
+            "syn_c4_000008_qwen2.5_3b_g2_exp",
+            "syn_c4_000014_qwen2.5_3b_g2_exp",
+            "syn_c4_000024_gemma2_2b_g2_exp",
+            "syn_c4_000048_gemma2_2b_g2_exp",
+            "syn_c4_000070_gemma2_2b_g2_exp",
+            "syn_c4_000076_gemma2_2b_g2_exp",
+            "syn_c4_000088_gemma2_2b_g2_exp"
+          ],
+          "interval": {
+            "ci_high": 0.9991326886736317,
+            "ci_low": 0.9951915085674058,
+            "components": 4136,
+            "resamples": 2000
+          },
+          "mean_word_count": 143.72982456140352,
+          "n_synthetic_declined": 11,
+          "n_synthetic_scored": 285,
+          "score_to_word_count_spearman_on_the_depth_rows": -0.4998339100292582,
+          "word_count_only_auroc": 0.9958895349800374,
+          "word_count_only_interval": {
+            "ci_high": 0.9981122720074262,
+            "ci_low": 0.9932079729484538,
+            "components": 4136,
+            "resamples": 2000
+          }
+        },
+        "3": {
+          "auroc": 0.9989815953106348,
+          "declined_ids": [
+            "syn_c4_000008_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000011_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000046_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000076_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000091_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000093_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000094_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000097_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000014_qwen2.5_3b_g2_exp_g3_exp",
+            "syn_c4_000034_qwen2.5_3b_g2_exp_g3_exp"
+          ],
+          "interval": {
+            "ci_high": 0.9998230127565148,
+            "ci_low": 0.9978204330518767,
+            "components": 4116,
+            "resamples": 2000
+          },
+          "mean_word_count": 136.33207547169812,
+          "n_synthetic_declined": 22,
+          "n_synthetic_scored": 265,
+          "score_to_word_count_spearman_on_the_depth_rows": -0.46911962386569817,
+          "word_count_only_auroc": 0.9965378516578474,
+          "word_count_only_interval": {
+            "ci_high": 0.9986091881684749,
+            "ci_low": 0.9938223954369444,
+            "components": 4116,
+            "resamples": 2000
+          }
+        },
+        "4": {
+          "auroc": 0.9993506700194161,
+          "declined_ids": [
+            "syn_c4_000008_llama3.2_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000046_llama3.2_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000093_llama3.2_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000095_llama3.2_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000097_llama3.2_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000010_qwen2.5_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000011_qwen2.5_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000050_qwen2.5_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000062_qwen2.5_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000070_qwen2.5_3b_g2_exp_g3_exp_g4_exp"
+          ],
+          "interval": {
+            "ci_high": 0.9999158210852338,
+            "ci_low": 0.998602658083532,
+            "components": 4118,
+            "resamples": 2000
+          },
+          "mean_word_count": 131.23595505617976,
+          "n_synthetic_declined": 20,
+          "n_synthetic_scored": 267,
+          "score_to_word_count_spearman_on_the_depth_rows": -0.4086381728094891,
+          "word_count_only_auroc": 0.9985499711762563,
+          "word_count_only_interval": {
+            "ci_high": 0.9996137841772561,
+            "ci_low": 0.9972072661356238,
+            "components": 4118,
+            "resamples": 2000
+          }
+        },
+        "5": {
+          "auroc": 0.9998652048237932,
+          "declined_ids": [
+            "syn_c4_000004_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000011_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000068_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000070_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000076_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000080_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000083_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000092_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000099_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000011_qwen2.5_3b_g2_exp_g3_exp_g4_exp_g5_exp"
+          ],
+          "interval": {
+            "ci_high": 0.9999838946002612,
+            "ci_low": 0.9996970142414026,
+            "components": 4113,
+            "resamples": 2000
+          },
+          "mean_word_count": 122.70229007633588,
+          "n_synthetic_declined": 24,
+          "n_synthetic_scored": 262,
+          "score_to_word_count_spearman_on_the_depth_rows": -0.31554596510807603,
+          "word_count_only_auroc": 0.9995559688313186,
+          "word_count_only_interval": {
+            "ci_high": 1.0,
+            "ci_low": 0.9987838494501526,
+            "components": 4113,
+            "resamples": 2000
+          }
+        }
+      },
+      "in_domain_out_of_fold_auroc": 0.9868838594895412,
+      "note": "all nineteen; the four spaCy features do not reproduce the caches on this host and the release pins no spaCy version, so this mixes domain shift with a parser difference",
+      "per_fold": [
+        0.9856394188110026,
+        0.984227708919259,
+        0.9859637845400334,
+        0.9879392046960558,
+        0.9917777161511927
+      ],
+      "protocol_control_on_depth_1": {
+        "auroc": 0.9885250402465962,
+        "held_out_components": 342,
+        "held_out_synthetic_rows": 454,
+        "same_rows_out_of_fold_auroc": 0.9878844225913399,
+        "what": "depth-1 synthetic rows scored by a model fit without their components, against the human rows at their out-of-fold scores, which is the depth protocol applied where the out-of-fold answer is known"
+      }
+    },
+    "verified15": {
+      "across_depths": {
+        "depths": [
+          "2",
+          "3",
+          "4",
+          "5"
+        ],
+        "ensemble_auroc": [
+          0.9972045789639349,
+          0.9990984731056354,
+          0.9992990348466683,
+          0.9998378132906602
+        ],
+        "ensemble_auroc_increasing": true,
+        "ensemble_minus_word_count": [
+          0.0013150439838974792,
+          0.002560621447788014,
+          0.0007490636704119424,
+          0.00028184445934165137
+        ],
+        "mean_word_count": [
+          143.72982456140352,
+          136.33207547169812,
+          131.23595505617976,
+          122.70229007633588
+        ],
+        "mean_word_count_decreasing": true,
+        "word_count_only_auroc": [
+          0.9958895349800374,
+          0.9965378516578474,
+          0.9985499711762563,
+          0.9995559688313186
+        ],
+        "word_count_only_auroc_increasing": true
+      },
+      "depths": {
+        "2": {
+          "auroc": 0.9972045789639349,
+          "declined_ids": [
+            "syn_c4_000011_llama3.2_3b_g2_exp",
+            "syn_c4_000014_llama3.2_3b_g2_exp",
+            "syn_c4_000046_llama3.2_3b_g2_exp",
+            "syn_c4_000008_qwen2.5_3b_g2_exp",
+            "syn_c4_000014_qwen2.5_3b_g2_exp",
+            "syn_c4_000024_gemma2_2b_g2_exp",
+            "syn_c4_000048_gemma2_2b_g2_exp",
+            "syn_c4_000070_gemma2_2b_g2_exp",
+            "syn_c4_000076_gemma2_2b_g2_exp",
+            "syn_c4_000088_gemma2_2b_g2_exp"
+          ],
+          "interval": {
+            "ci_high": 0.9991796187600266,
+            "ci_low": 0.9945917469297646,
+            "components": 4136,
+            "resamples": 2000
+          },
+          "mean_word_count": 143.72982456140352,
+          "n_synthetic_declined": 11,
+          "n_synthetic_scored": 285,
+          "score_to_word_count_spearman_on_the_depth_rows": -0.4668342760657588,
+          "word_count_only_auroc": 0.9958895349800374,
+          "word_count_only_interval": {
+            "ci_high": 0.9981268132479078,
+            "ci_low": 0.993273199981641,
+            "components": 4136,
+            "resamples": 2000
+          }
+        },
+        "3": {
+          "auroc": 0.9990984731056354,
+          "declined_ids": [
+            "syn_c4_000008_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000011_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000046_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000076_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000091_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000093_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000094_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000097_llama3.2_3b_g2_exp_g3_exp",
+            "syn_c4_000014_qwen2.5_3b_g2_exp_g3_exp",
+            "syn_c4_000034_qwen2.5_3b_g2_exp_g3_exp"
+          ],
+          "interval": {
+            "ci_high": 0.9997801567948893,
+            "ci_low": 0.9982447128955856,
+            "components": 4116,
+            "resamples": 2000
+          },
+          "mean_word_count": 136.33207547169812,
+          "n_synthetic_declined": 22,
+          "n_synthetic_scored": 265,
+          "score_to_word_count_spearman_on_the_depth_rows": -0.4441769421342047,
+          "word_count_only_auroc": 0.9965378516578474,
+          "word_count_only_interval": {
+            "ci_high": 0.9985704011548501,
+            "ci_low": 0.9940056184569658,
+            "components": 4116,
+            "resamples": 2000
+          }
+        },
+        "4": {
+          "auroc": 0.9992990348466683,
+          "declined_ids": [
+            "syn_c4_000008_llama3.2_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000046_llama3.2_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000093_llama3.2_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000095_llama3.2_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000097_llama3.2_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000010_qwen2.5_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000011_qwen2.5_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000050_qwen2.5_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000062_qwen2.5_3b_g2_exp_g3_exp_g4_exp",
+            "syn_c4_000070_qwen2.5_3b_g2_exp_g3_exp_g4_exp"
+          ],
+          "interval": {
+            "ci_high": 0.9998799592568663,
+            "ci_low": 0.9984489727030295,
+            "components": 4118,
+            "resamples": 2000
+          },
+          "mean_word_count": 131.23595505617976,
+          "n_synthetic_declined": 20,
+          "n_synthetic_scored": 267,
+          "score_to_word_count_spearman_on_the_depth_rows": -0.39357274278628485,
+          "word_count_only_auroc": 0.9985499711762563,
+          "word_count_only_interval": {
+            "ci_high": 0.9995833872255502,
+            "ci_low": 0.9970343831904002,
+            "components": 4118,
+            "resamples": 2000
+          }
+        },
+        "5": {
+          "auroc": 0.9998378132906602,
+          "declined_ids": [
+            "syn_c4_000004_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000011_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000068_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000070_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000076_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000080_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000083_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000092_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000099_llama3.2_3b_g2_exp_g3_exp_g4_exp_g5_exp",
+            "syn_c4_000011_qwen2.5_3b_g2_exp_g3_exp_g4_exp_g5_exp"
+          ],
+          "interval": {
+            "ci_high": 0.9999945892728433,
+            "ci_low": 0.9995236086433926,
+            "components": 4113,
+            "resamples": 2000
+          },
+          "mean_word_count": 122.70229007633588,
+          "n_synthetic_declined": 24,
+          "n_synthetic_scored": 262,
+          "score_to_word_count_spearman_on_the_depth_rows": -0.20811154112631552,
+          "word_count_only_auroc": 0.9995559688313186,
+          "word_count_only_interval": {
+            "ci_high": 1.0,
+            "ci_low": 0.9987620972814423,
+            "components": 4113,
+            "resamples": 2000
+          }
+        }
+      },
+      "in_domain_out_of_fold_auroc": 0.9850652627676472,
+      "note": "signals 1, 2, 3 and 5; the port reproduces the released caches for these, exactly where the computation is deterministic and to float32 where it runs a model",
+      "per_fold": [
+        0.9840884723454598,
+        0.9819582043708279,
+        0.9837239510928919,
+        0.9860256136744181,
+        0.990681817076078
+      ],
+      "protocol_control_on_depth_1": {
+        "auroc": 0.9882030674770065,
+        "held_out_components": 342,
+        "held_out_synthetic_rows": 454,
+        "same_rows_out_of_fold_auroc": 0.9867175832906949,
+        "what": "depth-1 synthetic rows scored by a model fit without their components, against the human rows at their out-of-fold scores, which is the depth protocol applied where the out-of-fold answer is known"
+      }
+    }
+  },
+  "human_mean_word_count": 421.9890462700661,
+  "human_rows": 5295,
+  "known_asymmetry": "the two classes are scored by different fits of the same estimator, and the depth documents are iterated rewrites of seeds whose human originals are in the training set, so seed content is shared by construction",
+  "protocol": "positives are depth-d synthetic documents scored by a model fit on all in-domain rows from the released caches, with depth-d features from syndet_features.py; negatives are the human rows at their published out-of-fold scores",
+  "resamples": 2000,
+  "resampling_unit": "connected_component",
+  "seed": 42,
+  "why": "the in-domain file holds only generations 0 and 1, so the 1,156 documents at depths 2 to 5 were in no detector evaluation in this paper",
+  "word_count_only_in_domain_out_of_fold_auroc": 0.941831576986589
+}

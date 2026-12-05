@@ -1,0 +1,10 @@
+{
+  "auroc": 0.8516402833583452,
+  "bench": "data/ood_v2/ood_large_benchmark.jsonl",
+  "evidence_status": "Single run on accelerator hardware that is no longer available; per-document scores were not retained. Not locally reproducible.",
+  "method": "Binoculars (true metric, Hans et al. 2024)",
+  "n_docs": 500,
+  "n_synth": 227,
+  "observer": "tiiuae/falcon-7b",
+  "performer": "tiiuae/falcon-7b-instruct"
+}

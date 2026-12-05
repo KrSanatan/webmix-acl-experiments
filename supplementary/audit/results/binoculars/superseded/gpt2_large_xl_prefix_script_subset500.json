@@ -1,0 +1,11 @@
+{
+  "method": "Binoculars (true metric, Hans et al. 2024)",
+  "observer": "gpt2-large",
+  "performer": "gpt2-xl",
+  "bench": "data/ood_v2/ood_large_benchmark.jsonl",
+  "n_docs": 500,
+  "n_synth": 227,
+  "auroc": 0.8512530054380275,
+  "gpt2_baseline_from_paper": 0.378,
+  "note": "Run at prescribed Falcon-7B scale. Compare directly to the first-run 0.378 (GPT-2 117M/345M) on the SAME OOD set."
+}

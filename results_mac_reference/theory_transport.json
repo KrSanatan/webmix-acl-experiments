@@ -1,0 +1,139 @@
+{
+ "grid_words": [
+  0,
+  75,
+  100,
+  125,
+  150,
+  175,
+  200,
+  250,
+  300,
+  400,
+  500,
+  700,
+  1000,
+  null
+ ],
+ "targets": {
+  "reversed_split": {
+   "SynDet-Lite (19 feat.)": {
+    "observed_target_auroc": 0.28895703359063835,
+    "source_auroc": 0.9868838594895412,
+    "nonparametric": {
+     "coverage": 0.22537097740650663,
+     "point_on_observed_cells": 0.9481794041474795,
+     "lower_bound": 0.21369211906943653,
+     "upper_bound": 0.9883211416629302
+    },
+    "length_difference_model": {
+     "intercept_a": 3.196841122169062,
+     "slope_b_per_log_length_gap": -3.536055958834691,
+     "predicted_target_auroc": 0.4895732154399733,
+     "source_range_log_gap": [
+      -2.756840365271642,
+      0.8733832308628786
+     ],
+     "target_range_log_gap": [
+      -1.3823804617987543,
+      3.7488117948366098
+     ]
+    }
+   },
+   "word count": {
+    "observed_target_auroc": 0.06844961240310078,
+    "source_auroc": 0.9419943741611152,
+    "nonparametric": {
+     "coverage": 0.16521963824289407,
+     "point_on_observed_cells": 0.349123860048538,
+     "lower_bound": 0.05768211785918223,
+     "upper_bound": 0.8924624796162887
+    },
+    "length_difference_model": {
+     "intercept_a": 0.08814391950342715,
+     "slope_b_per_log_length_gap": -196.99045474598574,
+     "predicted_target_auroc": 0.06847559110766589,
+     "source_range_log_gap": [
+      -2.756840365271642,
+      0.8733832308628786
+     ],
+     "target_range_log_gap": [
+      -2.6501995061685,
+      3.873974937790616
+     ]
+    }
+   },
+   "Fast-DetectGPT (GPT-2)": {
+    "observed_target_auroc": 0.9686692506459947,
+    "source_auroc": 0.6371218801079482,
+    "nonparametric": {
+     "coverage": 0.16521963824289407,
+     "point_on_observed_cells": 0.37131211805081976,
+     "lower_bound": 0.06134805381955922,
+     "upper_bound": 0.8961284155766656
+    },
+    "length_difference_model": {
+     "intercept_a": 0.7914208349455699,
+     "slope_b_per_log_length_gap": 0.31728790371923915,
+     "predicted_target_auroc": 0.7655441064342603,
+     "source_range_log_gap": [
+      -2.756840365271642,
+      0.8733832308628786
+     ],
+     "target_range_log_gap": [
+      -2.6501995061685,
+      3.873974937790616
+     ]
+    }
+   },
+   "Binoculars (GPT-2)": {
+    "observed_target_auroc": 0.9769250645994833,
+    "source_auroc": 0.683793364519507,
+    "nonparametric": {
+     "coverage": 0.16521963824289407,
+     "point_on_observed_cells": 0.3488396041998624,
+     "lower_bound": 0.05763515321069561,
+     "upper_bound": 0.8924155149678019
+    },
+    "length_difference_model": {
+     "intercept_a": 0.7259765977329954,
+     "slope_b_per_log_length_gap": -0.06063822249214196,
+     "predicted_target_auroc": 0.6562174538408126,
+     "source_range_log_gap": [
+      -2.756840365271642,
+      0.8733832308628786
+     ],
+     "target_range_log_gap": [
+      -2.6501995061685,
+      3.873974937790616
+     ]
+    }
+   }
+  },
+  "out_of_domain": {
+   "word count": {
+    "observed_target_auroc": 0.5482061209439527,
+    "source_auroc": 0.9419943741611152,
+    "nonparametric": {
+     "coverage": 0.07317109144542767,
+     "point_on_observed_cells": 0.9906627891139534,
+     "lower_bound": 0.07248787753383952,
+     "upper_bound": 0.9993167860884123
+    },
+    "length_difference_model": {
+     "intercept_a": 0.08814391950342715,
+     "slope_b_per_log_length_gap": -196.99045474598574,
+     "predicted_target_auroc": 0.5485554111251453,
+     "source_range_log_gap": [
+      -2.756840365271642,
+      0.8733832308628786
+     ],
+     "target_range_log_gap": [
+      -2.772588722239781,
+      2.0509134580652977
+     ]
+    }
+   }
+  }
+ }
+}

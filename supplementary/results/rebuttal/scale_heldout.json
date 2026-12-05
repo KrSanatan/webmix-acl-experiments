@@ -1,0 +1,300 @@
+{
+ "note": "Rebuttal re-run of the scale test. 'published_split' reproduces the original (test humans also in training). 'heldout_*' splits humans by C4 seed 50/50; test humans never enter training. Features as in r1_corrected_scale.py.",
+ "published_split_stripped": {
+  "train_n": 5497,
+  "test_n": 7930,
+  "overall": 0.9804095418773029,
+  "per_model": {
+   "DeepSeek-R1": {
+    "n_synth": 243,
+    "auroc": 0.9931146503095502
+   },
+   "Llama-4-Maverick-17B-128E-Instruct": {
+    "n_synth": 70,
+    "auroc": 0.9752477031165556
+   },
+   "Meta-Llama-3.3-70B-Instruct": {
+    "n_synth": 42,
+    "auroc": 0.9918333033087132
+   },
+   "llama-3.1-8b": {
+    "n_synth": 3579,
+    "auroc": 0.9794706898550356
+   },
+   "llama-3.1-8b-instant": {
+    "n_synth": 31,
+    "auroc": 0.9853882764512061
+   }
+  }
+ },
+ "heldout_s0_stripped": {
+  "train_n": 2845,
+  "test_n": 6617,
+  "overall": 0.9773018626404875,
+  "per_model": {
+   "DeepSeek-R1": {
+    "n_synth": 243,
+    "auroc": 0.9933150848183527
+   },
+   "Llama-4-Maverick-17B-128E-Instruct": {
+    "n_synth": 70,
+    "auroc": 0.970071105365223
+   },
+   "Meta-Llama-3.3-70B-Instruct": {
+    "n_synth": 42,
+    "auroc": 0.9862727142138907
+   },
+   "llama-3.1-8b": {
+    "n_synth": 3579,
+    "auroc": 0.9761847116390776
+   },
+   "llama-3.1-8b-instant": {
+    "n_synth": 31,
+    "auroc": 0.9849292074149759
+   }
+  }
+ },
+ "heldout_s0_raw": {
+  "train_n": 2845,
+  "test_n": 6617,
+  "overall": 0.9490656365368924,
+  "per_model": {
+   "DeepSeek-R1": {
+    "n_synth": 243,
+    "auroc": 0.5325881856382946
+   },
+   "Llama-4-Maverick-17B-128E-Instruct": {
+    "n_synth": 70,
+    "auroc": 0.970071105365223
+   },
+   "Meta-Llama-3.3-70B-Instruct": {
+    "n_synth": 42,
+    "auroc": 0.9862727142138907
+   },
+   "llama-3.1-8b": {
+    "n_synth": 3579,
+    "auroc": 0.9761847116390776
+   },
+   "llama-3.1-8b-instant": {
+    "n_synth": 31,
+    "auroc": 0.9849292074149759
+   }
+  }
+ },
+ "heldout_s1_stripped": {
+  "train_n": 2852,
+  "test_n": 6610,
+  "overall": 0.9749950059237611,
+  "per_model": {
+   "DeepSeek-R1": {
+    "n_synth": 243,
+    "auroc": 0.9923903319408466
+   },
+   "Llama-4-Maverick-17B-128E-Instruct": {
+    "n_synth": 70,
+    "auroc": 0.9697704563867134
+   },
+   "Meta-Llama-3.3-70B-Instruct": {
+    "n_synth": 42,
+    "auroc": 0.9872535781798542
+   },
+   "llama-3.1-8b": {
+    "n_synth": 3579,
+    "auroc": 0.9736924751662581
+   },
+   "llama-3.1-8b-instant": {
+    "n_synth": 31,
+    "auroc": 0.9842063540459784
+   }
+  }
+ },
+ "heldout_s1_raw": {
+  "train_n": 2852,
+  "test_n": 6610,
+  "overall": 0.9485917658529142,
+  "per_model": {
+   "DeepSeek-R1": {
+    "n_synth": 243,
+    "auroc": 0.561572032019417
+   },
+   "Llama-4-Maverick-17B-128E-Instruct": {
+    "n_synth": 70,
+    "auroc": 0.9697704563867134
+   },
+   "Meta-Llama-3.3-70B-Instruct": {
+    "n_synth": 42,
+    "auroc": 0.9872535781798542
+   },
+   "llama-3.1-8b": {
+    "n_synth": 3579,
+    "auroc": 0.9736924751662581
+   },
+   "llama-3.1-8b-instant": {
+    "n_synth": 31,
+    "auroc": 0.9842063540459784
+   }
+  }
+ },
+ "heldout_s2_stripped": {
+  "train_n": 2849,
+  "test_n": 6613,
+  "overall": 0.9763174186518745,
+  "per_model": {
+   "DeepSeek-R1": {
+    "n_synth": 243,
+    "auroc": 0.9920663782278418
+   },
+   "Llama-4-Maverick-17B-128E-Instruct": {
+    "n_synth": 70,
+    "auroc": 0.976014242555028
+   },
+   "Meta-Llama-3.3-70B-Instruct": {
+    "n_synth": 42,
+    "auroc": 0.9890123723205295
+   },
+   "llama-3.1-8b": {
+    "n_synth": 3579,
+    "auroc": 0.975012640875061
+   },
+   "llama-3.1-8b-instant": {
+    "n_synth": 31,
+    "auroc": 0.9869895721664554
+   }
+  }
+ },
+ "heldout_s2_raw": {
+  "train_n": 2849,
+  "test_n": 6613,
+  "overall": 0.948314367025674,
+  "per_model": {
+   "DeepSeek-R1": {
+    "n_synth": 243,
+    "auroc": 0.5351441572488904
+   },
+   "Llama-4-Maverick-17B-128E-Instruct": {
+    "n_synth": 70,
+    "auroc": 0.976014242555028
+   },
+   "Meta-Llama-3.3-70B-Instruct": {
+    "n_synth": 42,
+    "auroc": 0.9890123723205295
+   },
+   "llama-3.1-8b": {
+    "n_synth": 3579,
+    "auroc": 0.975012640875061
+   },
+   "llama-3.1-8b-instant": {
+    "n_synth": 31,
+    "auroc": 0.9869895721664554
+   }
+  }
+ },
+ "heldout_s3_stripped": {
+  "train_n": 2841,
+  "test_n": 6621,
+  "overall": 0.9769545078168917,
+  "per_model": {
+   "DeepSeek-R1": {
+    "n_synth": 243,
+    "auroc": 0.9932244409737717
+   },
+   "Llama-4-Maverick-17B-128E-Instruct": {
+    "n_synth": 70,
+    "auroc": 0.972106282271945
+   },
+   "Meta-Llama-3.3-70B-Instruct": {
+    "n_synth": 42,
+    "auroc": 0.9908473178427998
+   },
+   "llama-3.1-8b": {
+    "n_synth": 3579,
+    "auroc": 0.9757023694105844
+   },
+   "llama-3.1-8b-instant": {
+    "n_synth": 31,
+    "auroc": 0.9861057131752817
+   }
+  }
+ },
+ "heldout_s3_raw": {
+  "train_n": 2841,
+  "test_n": 6621,
+  "overall": 0.948565668727875,
+  "per_model": {
+   "DeepSeek-R1": {
+    "n_synth": 243,
+    "auroc": 0.5300073751797313
+   },
+   "Llama-4-Maverick-17B-128E-Instruct": {
+    "n_synth": 70,
+    "auroc": 0.972106282271945
+   },
+   "Meta-Llama-3.3-70B-Instruct": {
+    "n_synth": 42,
+    "auroc": 0.9908473178427998
+   },
+   "llama-3.1-8b": {
+    "n_synth": 3579,
+    "auroc": 0.9757023694105844
+   },
+   "llama-3.1-8b-instant": {
+    "n_synth": 31,
+    "auroc": 0.9861057131752817
+   }
+  }
+ },
+ "heldout_s4_stripped": {
+  "train_n": 2865,
+  "test_n": 6597,
+  "overall": 0.9762145597687977,
+  "per_model": {
+   "DeepSeek-R1": {
+    "n_synth": 243,
+    "auroc": 0.9933580997410785
+   },
+   "Llama-4-Maverick-17B-128E-Instruct": {
+    "n_synth": 70,
+    "auroc": 0.9727909248805905
+   },
+   "Meta-Llama-3.3-70B-Instruct": {
+    "n_synth": 42,
+    "auroc": 0.9865754812563323
+   },
+   "llama-3.1-8b": {
+    "n_synth": 3579,
+    "auroc": 0.9749147764186733
+   },
+   "llama-3.1-8b-instant": {
+    "n_synth": 31,
+    "auroc": 0.9855868222374743
+   }
+  }
+ },
+ "heldout_s4_raw": {
+  "train_n": 2865,
+  "test_n": 6597,
+  "overall": 0.9480802768908804,
+  "per_model": {
+   "DeepSeek-R1": {
+    "n_synth": 243,
+    "auroc": 0.5342945951692997
+   },
+   "Llama-4-Maverick-17B-128E-Instruct": {
+    "n_synth": 70,
+    "auroc": 0.9727909248805905
+   },
+   "Meta-Llama-3.3-70B-Instruct": {
+    "n_synth": 42,
+    "auroc": 0.9865754812563323
+   },
+   "llama-3.1-8b": {
+    "n_synth": 3579,
+    "auroc": 0.9749147764186733
+   },
+   "llama-3.1-8b-instant": {
+    "n_synth": 31,
+    "auroc": 0.9855868222374743
+   }
+  }
+ }
+}

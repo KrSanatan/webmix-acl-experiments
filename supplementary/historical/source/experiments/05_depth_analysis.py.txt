@@ -1,0 +1,281 @@
+#!/usr/bin/env python3
+"""
+05_depth_analysis.py — Generation Depth Analysis (FIXED)
+=========================================================
+Uses index-based merge (not doc_id) since signal files may lack a common ID.
+"""
+
+import json
+import pandas as pd
+import numpy as np
+from pathlib import Path
+from collections import Counter
+from sklearn.model_selection import train_test_split
+from sklearn.metrics import roc_auc_score
+import warnings
+warnings.filterwarnings("ignore")
+
+REPO = Path(".")
+BENCHMARK = REPO / "data/benchmark/webmix_collapse_v5_master.jsonl"
+SIGNAL_DIR = REPO / "experiments/results"
+OUT_DIR = REPO / "experiments/results/depth_analysis"
+FIG_DIR = REPO / "paper/latex/figures"
+OUT_DIR.mkdir(parents=True, exist_ok=True)
+
+
+def load_benchmark():
+    docs = [json.loads(l) for l in open(BENCHMARK)]
+    print(f"Loaded {len(docs)} docs")
+    return pd.DataFrame(docs)
+
+
+def load_signal_features():
+    """Load signal files and merge by extracting only numeric columns, concat by index."""
+    signal_files = [
+        ("s1", "signal1_perplexity.jsonl"),
+        ("s2", "signal2_lexical.jsonl"),
+        ("s3", "signal3_burstiness.jsonl"),
+        ("s4", "signal4_syntactic.jsonl"),
+        ("s5", "signal5_similarity.jsonl"),
+    ]
+    
+    meta_cols = {"doc_id", "id", "text", "label", "is_synthetic", "generation",
+                 "model", "domain", "source", "word_count", "group_id",
+                 "contamination_level", "split", "source_model", "seed_id",
+                 "gen_depth", "prompt_type", "category", "index"}
+    
+    all_feature_dfs = []
+    base_meta = None
+    min_len = float("inf")
+    
+    for key, fname in signal_files:
+        path = SIGNAL_DIR / fname
+        if not path.exists():
+            print(f"  {key}: NOT FOUND at {path}")
+            continue
+        
+        df = pd.read_json(path, lines=True)
+        min_len = min(min_len, len(df))
+        
+        # Separate features from metadata
+        feat_cols = [c for c in df.columns 
+                     if c.lower() not in {m.lower() for m in meta_cols}
+                     and df[c].dtype in [np.float64, np.float32, float, int, np.int64]
+                     and not c.startswith("Unnamed")]
+        
+        # Deduplicate column names (some signals might share a name)
+        existing_names = set()
+        for prev_df in all_feature_dfs:
+            existing_names.update(prev_df.columns)
+        
+        unique_feat_cols = [c for c in feat_cols if c not in existing_names]
+        
+        print(f"  {key}: {len(df)} docs, {len(unique_feat_cols)} new features: "
+              f"{unique_feat_cols[:4]}...")
+        
+        all_feature_dfs.append(df[unique_feat_cols])
+        
+        # Save first signal's metadata
+        if base_meta is None:
+            avail_meta = [c for c in df.columns if c.lower() in {m.lower() for m in meta_cols}]
+            base_meta = df[avail_meta]
+    
+    # Trim all to same length and concat
+    print(f"\n  Aligning to {min_len} rows")
+    frames = [base_meta.head(min_len).reset_index(drop=True)]
+    for fdf in all_feature_dfs:
+        frames.append(fdf.head(min_len).reset_index(drop=True))
+    
+    merged = pd.concat(frames, axis=1)
+    print(f"  Final merged shape: {merged.shape}")
+    return merged
+
+
+def get_feature_cols(df):
+    meta = {"doc_id", "id", "text", "label", "is_synthetic", "generation",
+            "model", "domain", "source", "word_count", "group_id",
+            "contamination_level", "split", "source_model", "seed_id",
+            "gen_depth", "prompt_type", "category", "index"}
+    return [c for c in df.columns 
+            if c.lower() not in {m.lower() for m in meta}
+            and df[c].dtype in [np.float64, np.float32, float, int, np.int64]
+            and not c.startswith("Unnamed")]
+
+
+def main():
+    print("=" * 70)
+    print("EXPERIMENT: Generation Depth Analysis")
+    print("=" * 70)
+    
+    bench_df = load_benchmark()
+    print(f"Benchmark columns: {list(bench_df.columns)[:10]}...")
+    
+    # Find generation column
+    gen_col = None
+    for c in ["generation", "gen_depth", "depth"]:
+        if c in bench_df.columns:
+            gen_col = c
+            break
+    if not gen_col:
+        print(f"ERROR: No generation column. Available: {list(bench_df.columns)}")
+        return
+    
+    depth_counts = bench_df[gen_col].value_counts().sort_index()
+    print(f"\nDepth distribution:")
+    for d, n in depth_counts.items():
+        print(f"  {'human' if d == 0 else f'gen-{d}'}: {n}")
+    
+    # Load features
+    print("\nLoading signal features...")
+    features_df = load_signal_features()
+    feature_cols = get_feature_cols(features_df)
+    print(f"\n{len(feature_cols)} feature columns")
+    
+    if not feature_cols:
+        print("ERROR: No feature columns found!")
+        return
+    
+    # Attach benchmark metadata by index
+    n = min(len(features_df), len(bench_df))
+    features_df = features_df.head(n).copy()
+    
+    for col in [gen_col, "is_synthetic", "word_count"]:
+        if col in bench_df.columns and col not in features_df.columns:
+            features_df[col] = bench_df[col].values[:n]
+    
+    # Ensure is_synthetic exists
+    if "is_synthetic" not in features_df.columns:
+        features_df["is_synthetic"] = (features_df[gen_col] > 0).astype(int)
+    
+    features_df["is_synthetic"] = features_df["is_synthetic"].astype(int)
+    
+    # =====================================================================
+    # A) Per-depth SynDet-Lite
+    # =====================================================================
+    print("\n" + "=" * 70)
+    print("A) Per-Depth SynDet-Lite AUROC")
+    print("=" * 70)
+    
+    from xgboost import XGBClassifier
+    
+    human_df = features_df[features_df["is_synthetic"] == 0]
+    results_by_depth = {}
+    
+    for depth in sorted(features_df[gen_col].unique()):
+        if depth == 0:
+            continue
+        synth_df = features_df[features_df[gen_col] == depth]
+        if len(synth_df) < 10:
+            print(f"  Depth {depth}: skipped ({len(synth_df)} docs)")
+            continue
+        
+        eval_df = pd.concat([human_df, synth_df], ignore_index=True)
+        X = eval_df[feature_cols].fillna(0).values
+        y = eval_df["is_synthetic"].values
+        
+        wc = synth_df["word_count"].mean() if "word_count" in synth_df else 0
+        
+        X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.3,
+                                                     stratify=y, random_state=42)
+        clf = XGBClassifier(n_estimators=200, max_depth=6, learning_rate=0.1,
+                           eval_metric="logloss", random_state=42)
+        clf.fit(X_tr, y_tr)
+        auroc = roc_auc_score(y_te, clf.predict_proba(X_te)[:, 1])
+        
+        results_by_depth[int(depth)] = {
+            "n_synth": len(synth_df), "auroc": round(auroc, 4),
+            "avg_synth_words": round(float(wc), 1) if wc > 0 else "N/A",
+        }
+        print(f"  Depth {depth}: AUROC={auroc:.4f} (n={len(synth_df)}"
+              f"{f', avg_wc={wc:.0f}' if wc > 0 else ''})")
+    
+    # =====================================================================
+    # B) Cross-depth (train depth-1, test depth-N)
+    # =====================================================================
+    print("\n" + "=" * 70)
+    print("B) Cross-Depth (Train on Depth 1, Test on Depth N)")
+    print("=" * 70)
+    
+    d1 = features_df[features_df[gen_col] == 1]
+    cross_depth = {}
+    
+    if len(d1) >= 50:
+        train_df = pd.concat([human_df, d1], ignore_index=True)
+        clf_d1 = XGBClassifier(n_estimators=200, max_depth=6, learning_rate=0.1,
+                               eval_metric="logloss", random_state=42)
+        clf_d1.fit(train_df[feature_cols].fillna(0).values,
+                   train_df["is_synthetic"].values)
+        
+        for depth in sorted(features_df[gen_col].unique()):
+            if depth == 0:
+                continue
+            st = features_df[features_df[gen_col] == depth]
+            if len(st) < 10:
+                continue
+            test_df = pd.concat([
+                human_df.sample(min(len(human_df), len(st)*2), random_state=42),
+                st
+            ], ignore_index=True)
+            auroc = roc_auc_score(
+                test_df["is_synthetic"].values,
+                clf_d1.predict_proba(test_df[feature_cols].fillna(0).values)[:, 1]
+            )
+            cross_depth[int(depth)] = round(auroc, 4)
+            print(f"  Depth1→Depth{depth}: AUROC={auroc:.4f} (n_synth={len(st)})")
+    
+    # =====================================================================
+    # Save + figure + LaTeX
+    # =====================================================================
+    all_results = {
+        "per_depth_syndet": results_by_depth,
+        "cross_depth": cross_depth,
+        "distribution": {str(k): int(v) for k, v in depth_counts.items()},
+    }
+    with open(OUT_DIR / "depth_analysis_results.json", "w") as f:
+        json.dump(all_results, f, indent=2)
+    print(f"\nSaved: {OUT_DIR / 'depth_analysis_results.json'}")
+    
+    # Figure
+    try:
+        import matplotlib; matplotlib.use("Agg")
+        import matplotlib.pyplot as plt
+        
+        fig, ax = plt.subplots(figsize=(8, 5))
+        if results_by_depth:
+            ds = sorted(results_by_depth.keys())
+            ax.plot(ds, [results_by_depth[d]["auroc"] for d in ds],
+                    "o-", color="#e74c3c", lw=2.5, ms=10, label="Per-depth")
+        if cross_depth:
+            ds = sorted(cross_depth.keys())
+            ax.plot(ds, [cross_depth[d] for d in ds],
+                    "s--", color="#3498db", lw=2, ms=9, label="Cross-depth (train=1)")
+        ax.axhline(0.5, color="gray", ls=":", alpha=0.5, label="Random")
+        ax.set_xlabel("Generation Depth", fontsize=13)
+        ax.set_ylabel("AUROC", fontsize=13)
+        ax.set_title("Detection AUROC by Recursive Generation Depth", fontsize=14)
+        ax.legend(fontsize=11)
+        ax.set_ylim(0.4, 1.05); ax.grid(alpha=0.3)
+        plt.tight_layout()
+        for p in [OUT_DIR/"fig_depth_analysis.png", FIG_DIR/"fig_depth_analysis.png"]:
+            plt.savefig(p, dpi=150, bbox_inches="tight")
+        print(f"Figure: {FIG_DIR/'fig_depth_analysis.png'}")
+    except Exception as e:
+        print(f"Figure failed: {e}")
+    
+    # LaTeX
+    print("\n% LATEX TABLE:")
+    print(r"\begin{table}[h]\centering\small")
+    print(r"\caption{Detection AUROC by generation depth.}\label{tab:depth}")
+    print(r"\begin{tabular}{lccc}\toprule")
+    print(r"\textbf{Depth} & \textbf{$n$} & \textbf{Per-depth} & \textbf{Cross-depth} \\\midrule")
+    for d in sorted(results_by_depth.keys()):
+        r = results_by_depth[d]
+        cd = cross_depth.get(d)
+        print(f"{d} & {r['n_synth']} & {r['auroc']:.3f} & "
+              f"{f'{cd:.3f}' if cd else '---'} \\\\")
+    print(r"\bottomrule\end{tabular}\end{table}")
+    print("\n✅ DONE")
+
+
+if __name__ == "__main__":
+    main()

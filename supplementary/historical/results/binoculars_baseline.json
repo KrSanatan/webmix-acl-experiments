@@ -1,0 +1,8 @@
+{
+  "method": "Binoculars (re-implementation)",
+  "n_docs": 9724,
+  "auroc": 0.4858987703840701,
+  "observer": "gpt2 (117M)",
+  "performer": "gpt2-medium (345M)",
+  "note": "Run on WebMix-Collapse v4 benchmark. Uses smaller models than original paper (which used Falcon-7B). AUROC may be lower than literature value."
+}

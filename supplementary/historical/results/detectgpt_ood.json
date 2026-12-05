@@ -1,0 +1,12 @@
+{
+  "method": "DetectGPT (gpt2 + t5-small) \u2014 OOD",
+  "n_docs": 500,
+  "n_perturbations": 25,
+  "auroc_overall": 0.6525599999999999,
+  "per_domain": {
+    "amazon_reviews": 0.6467416783872479,
+    "imdb": 0.605449712007089,
+    "ag_news": 0.7198189134808853,
+    "dbpedia": 0.6945199275362318
+  }
+}

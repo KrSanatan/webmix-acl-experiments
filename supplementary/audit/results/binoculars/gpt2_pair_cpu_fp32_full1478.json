@@ -1,0 +1,16 @@
+{
+  "bench": "data/ood_v2/ood_large_benchmark.jsonl",
+  "subset": 0,
+  "n_kept": 1478,
+  "n_synth": 678,
+  "observer": "gpt2",
+  "performer": "gpt2-medium",
+  "max_len": 512,
+  "auroc_canonical_ppl_over_xppl": 0.7219,
+  "orient_canonical": "-score",
+  "auroc_logratio_variant": 0.7289,
+  "orient_logratio": "-score",
+  "auroc_crude_ppl_ratio": 0.6232,
+  "orient_crude": "+score",
+  "note": "Single deterministic pass, all metrics on identical docs. Canonical = Hans et al. ahans30 reference (ppl/x_ppl)."
+}

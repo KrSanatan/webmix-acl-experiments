@@ -1,0 +1,15 @@
+{
+  "n_r1_docs": 245,
+  "n_with_think_residue": 217,
+  "pct_residue": 88.6,
+  "wordcount_mean": {
+    "human": 422,
+    "r1_raw": 368,
+    "r1_stripped": 135
+  },
+  "wordcount_only_auroc_human_vs_r1": {
+    "r1_raw": 0.513,
+    "r1_stripped": 0.996
+  },
+  "interpretation": "R1 raw is length-matched to human (368 vs 422w) -> word-count detector at chance (0.513). Stripping <think> drops R1 to 135w -> word-count detector near-perfect (0.996). R1 evasion is a LENGTH artifact from retained reasoning traces, NOT frontier scale. Confirms paper thesis; corrects the scale attribution."
+}

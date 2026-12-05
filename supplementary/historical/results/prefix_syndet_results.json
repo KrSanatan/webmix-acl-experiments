@@ -1,0 +1,8 @@
+{
+  "prefix_words": 100,
+  "n_train": 2000,
+  "n_ood": 1478,
+  "in_domain_auroc": 0.7981869535130512,
+  "in_domain_std": 0.015222550336122916,
+  "ood_auroc": 0.8017643805309734
+}

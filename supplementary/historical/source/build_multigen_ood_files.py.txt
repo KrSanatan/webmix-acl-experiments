@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""
+build_multigen_ood_files.py
+===========================
+Creates three separate OOD benchmark files, one per generator,
+each containing the SAME 800 human docs + that generator's synthetic docs.
+
+Then you run eval_ood_v2.py on each one by changing OOD_PATH.
+
+Output:
+  data/ood_v2/ood_eval_sambanova.jsonl   (original, already exists as ood_large_benchmark.jsonl)
+  data/ood_v2/ood_eval_llama8b.jsonl     (human + Llama-3.1-8B synthetic)
+  data/ood_v2/ood_eval_qwen3b.jsonl      (human + Qwen2.5-3B synthetic)
+"""
+
+import json
+import os
+
+OOD_ORIGINAL = "data/ood_v2/ood_large_benchmark.jsonl"
+OOD_LLAMA = "data/ood_v2/ood_multigen_llama8b.jsonl"
+OOD_QWEN = "data/ood_v2/ood_multigen_qwen3b.jsonl"
+
+OUTPUT_DIR = "data/ood_v2"
+
+
+def load_jsonl(path):
+    docs = []
+    with open(path) as f:
+        for line in f:
+            line = line.strip()
+            if line:
+                docs.append(json.loads(line))
+    return docs
+
+
+def save_jsonl(docs, path):
+    with open(path, "w") as f:
+        for d in docs:
+            f.write(json.dumps(d) + "\n")
+    print(f"  Saved {len(docs)} docs to {path}")
+
+
+def main():
+    # Load original OOD
+    original = load_jsonl(OOD_ORIGINAL)
+    human_docs = [d for d in original if d["is_synthetic"] == 0]
+    orig_synthetic = [d for d in original if d["is_synthetic"] == 1]
+    print(f"Original OOD: {len(human_docs)} human, {len(orig_synthetic)} synthetic")
+
+    # Load new generators
+    llama_raw = load_jsonl(OOD_LLAMA)
+    qwen_raw = load_jsonl(OOD_QWEN)
+    print(f"Llama-8B raw: {len(llama_raw)} docs")
+    print(f"Qwen-3B raw: {len(qwen_raw)} docs")
+
+    # Normalize new generator docs to match expected format
+    # eval_ood_v2.py expects: text, is_synthetic, domain, source_model
+    def normalize(doc, generator_name):
+        return {
+            "id": doc.get("id", doc.get("original_id", "unknown")) + f"_{generator_name}",
+            "text": doc["text"],
+            "is_synthetic": 1,
+            "domain": doc["domain"],
+            "source_model": generator_name,
+            "prompt_type": "rewrite"
+        }
+
+    llama_synthetic = [normalize(d, "llama-3.1-8b") for d in llama_raw]
+    qwen_synthetic = [normalize(d, "qwen2.5-3b") for d in qwen_raw]
+
+    # Build combined files
+    print(f"\nBuilding combined OOD files...")
+
+    # Llama file: human + llama synthetic
+    llama_combined = human_docs + llama_synthetic
+    save_jsonl(llama_combined, os.path.join(OUTPUT_DIR, "ood_eval_llama8b.jsonl"))
+
+    # Qwen file: human + qwen synthetic
+    qwen_combined = human_docs + qwen_synthetic
+    save_jsonl(qwen_combined, os.path.join(OUTPUT_DIR, "ood_eval_qwen3b.jsonl"))
+
+    # Summary
+    print(f"\n{'='*60}")
+    print("FILES READY. Now run eval_ood_v2.py three times:")
+    print(f"{'='*60}")
+    print()
+    print("# 1. Original (SambaNova) — already done, but you can re-run:")
+    print(f"#    Edit OOD_PATH in eval_ood_v2.py to: data/ood_v2/ood_large_benchmark.jsonl")
+    print()
+    print("# 2. Llama-3.1-8B:")
+    print(f"#    Edit OOD_PATH in eval_ood_v2.py to: data/ood_v2/ood_eval_llama8b.jsonl")
+    print(f"#    Then run: python src/detection/eval_ood_v2.py")
+    print()
+    print("# 3. Qwen2.5-3B:")
+    print(f"#    Edit OOD_PATH in eval_ood_v2.py to: data/ood_v2/ood_eval_qwen3b.jsonl")
+    print(f"#    Then run: python src/detection/eval_ood_v2.py")
+    print()
+    print("OR use the command-line override (faster):")
+    print()
+    print("  OOD_PATH=data/ood_v2/ood_eval_llama8b.jsonl python src/detection/eval_ood_v2.py")
+    print("  OOD_PATH=data/ood_v2/ood_eval_qwen3b.jsonl python src/detection/eval_ood_v2.py")
+    print()
+    print("NOTE: The env var override only works if eval_ood_v2.py reads OOD_PATH")
+    print("from os.environ. If not, just edit line 35 of eval_ood_v2.py manually.")
+
+
+if __name__ == "__main__":
+    main()

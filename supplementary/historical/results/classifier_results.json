@@ -1,0 +1,66 @@
+{
+  "model": "SynDet-Lite XGBoost",
+  "features": [
+    "ppl_mean",
+    "ppl_variance",
+    "ppl_skewness",
+    "ppl_kurtosis",
+    "lex_ttr",
+    "lex_hapax_ratio",
+    "lex_yules_k",
+    "lex_bigram_entropy",
+    "burst_mean_burstiness",
+    "burst_vocab_concentration",
+    "burst_topic_coherence",
+    "syn_depth_mean",
+    "syn_depth_var",
+    "syn_dep_dist_mean",
+    "syn_sent_len_var",
+    "sim_compression_ratio",
+    "sim_trigram_repetition",
+    "sim_para_sim_mean",
+    "sim_para_sim_max"
+  ],
+  "n_features": 19,
+  "n_documents": 9462,
+  "cv_folds": 5,
+  "metrics": {
+    "roc_auc": {
+      "mean": 0.9885168791079322,
+      "std": 0.0014451923987638198
+    },
+    "f1": {
+      "mean": 0.9373766968168887,
+      "std": 0.007571187318109856
+    },
+    "precision": {
+      "mean": 0.9495113946297847,
+      "std": 0.003105375581267527
+    },
+    "recall": {
+      "mean": 0.9256055957247316,
+      "std": 0.012393609415633135
+    }
+  },
+  "feature_importance": {
+    "lex_bigram_entropy": 0.33617261052131653,
+    "lex_ttr": 0.14906008541584015,
+    "ppl_mean": 0.06868996471166611,
+    "ppl_variance": 0.049741342663764954,
+    "ppl_kurtosis": 0.0471825934946537,
+    "sim_compression_ratio": 0.042728129774332047,
+    "syn_sent_len_var": 0.040775369852781296,
+    "lex_yules_k": 0.0358172245323658,
+    "lex_hapax_ratio": 0.029607661068439484,
+    "sim_trigram_repetition": 0.02578890323638916,
+    "ppl_skewness": 0.02332978881895542,
+    "syn_depth_mean": 0.02326107770204544,
+    "sim_para_sim_mean": 0.022437458857893944,
+    "burst_topic_coherence": 0.020752735435962677,
+    "burst_mean_burstiness": 0.01854800246655941,
+    "syn_depth_var": 0.01831052079796791,
+    "sim_para_sim_max": 0.016929754987359047,
+    "syn_dep_dist_mean": 0.015559768304228783,
+    "burst_vocab_concentration": 0.015307036228477955
+  }
+}

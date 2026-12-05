@@ -1,0 +1,22 @@
+{
+  "auroc_negated_score": 0.9769250645994833,
+  "bench": "derived/original_generation/original_gen_combined.jsonl",
+  "bench_sha256": "f44e2434b8d3ab17998a6a04cc6ab361d06c5bbbe2329cb9ddc8dedd6938efc6",
+  "device": "cpu",
+  "environment": {
+    "numpy": "1.26.4",
+    "platform": "Linux-6.18.44-fc-v37-x86_64-with-glibc2.39",
+    "python": "3.11.15",
+    "torch": "2.8.0+cpu"
+  },
+  "max_len_tokens": 512,
+  "method": "Binoculars (Hans et al. 2024), ppl over cross-ppl",
+  "metric_source": "verbatim copy of audit/scripts/binoculars_scale_ladder.py",
+  "n_scored": 787,
+  "n_synthetic": 387,
+  "observer": "gpt2",
+  "per_document_file": "binoculars_gpt2_pair_cpu_inversion.jsonl",
+  "performer": "gpt2-medium",
+  "seconds": 1669.5,
+  "shared_tokenizer": true
+}

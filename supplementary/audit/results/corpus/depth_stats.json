@@ -1,0 +1,50 @@
+{
+  "analysis": "corpus_statistics_by_generation_depth",
+  "environment": {
+    "platform": "Linux-5.15.0-116-generic-x86_64-with-glibc2.35",
+    "python": "3.10.12"
+  },
+  "limitations": [
+    "Lowercased whitespace tokens keep punctuation attached; this is the published tokenization, not a linguistic vocabulary count.",
+    "Unique-word totals scale with row size and are not comparable across rows.",
+    "Rows the strict reader rejects are counted, because the statistic describes the corpus as published; the audit reports those rows separately."
+  ],
+  "reading": "Mean word count falls monotonically from 193 words at depth 1 to 120 at depth 5, which is the mechanism the paper's length argument rests on. The human seeds sit far above all of them at 439.",
+  "source_sha256": {
+    "master": "847575d134e7e36cc953adc8adb3df69d5e5c39becca477dd7638dc61522379d",
+    "seed": "9ae4b193b4d34d04590616ef3982cce4cc29bff0ed4db9fb6878ca76eb1c936d"
+  },
+  "table": {
+    "human_seeds_generation_0": {
+      "documents": 2000,
+      "mean_words": 439,
+      "unique_words": 83076
+    },
+    "synthetic_generation_1": {
+      "documents": 4214,
+      "mean_words": 193,
+      "unique_words": 73777
+    },
+    "synthetic_generation_2": {
+      "documents": 296,
+      "mean_words": 142,
+      "unique_words": 8983
+    },
+    "synthetic_generation_3": {
+      "documents": 287,
+      "mean_words": 133,
+      "unique_words": 8778
+    },
+    "synthetic_generation_4": {
+      "documents": 287,
+      "mean_words": 128,
+      "unique_words": 8759
+    },
+    "synthetic_generation_5": {
+      "documents": 286,
+      "mean_words": 120,
+      "unique_words": 8257
+    }
+  },
+  "tokenizer": "whitespace split, lowercased; punctuation not stripped"
+}

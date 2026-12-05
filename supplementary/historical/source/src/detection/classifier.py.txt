@@ -1,0 +1,196 @@
+import os
+import json
+import numpy as np
+import pandas as pd
+from sklearn.model_selection import GroupKFold, cross_validate
+from sklearn.metrics import roc_auc_score, f1_score, precision_score, recall_score
+from sklearn.preprocessing import StandardScaler
+from xgboost import XGBClassifier
+import joblib
+
+# ── Config ────────────────────────────────────────────────
+RESULTS_DIR  = "experiments/results"
+OUTPUT_DIR   = "experiments/results"
+MODEL_PATH   = "src/detection/syndет_lite_model.joblib"
+os.makedirs("src/detection", exist_ok=True)
+
+print("=" * 60)
+print("SynDet-Lite — XGBoost Meta-Classifier (Strict GroupKFold)")
+print("=" * 60)
+
+# ── Load all signal files ─────────────────────────────────
+print("\n[1/5] Loading all signal features...")
+
+signal_files = {
+    "s1": os.path.join(RESULTS_DIR, "signal1_perplexity.jsonl"),
+    "s2": os.path.join(RESULTS_DIR, "signal2_lexical.jsonl"),
+    "s3": os.path.join(RESULTS_DIR, "signal3_burstiness.jsonl"),
+    "s4": os.path.join(RESULTS_DIR, "signal4_syntactic.jsonl"),
+    "s5": os.path.join(RESULTS_DIR, "signal5_similarity.jsonl"),
+}
+
+# Load each signal into a dict keyed by document ID
+signal_data = {}
+for sig_name, path in signal_files.items():
+    sig_docs = {}
+    with open(path) as f:
+        for line in f:
+            doc = json.loads(line)
+            sig_docs[doc["id"]] = doc
+    signal_data[sig_name] = sig_docs
+    print(f"  {sig_name}: {len(sig_docs)} documents loaded")
+
+# ── Merge all signals by document ID ─────────────────────
+print("\n[2/5] Merging all signals...")
+
+# Find documents present in ALL 5 signals
+common_ids = set(signal_data["s1"].keys())
+for sig_name in ["s2", "s3", "s4", "s5"]:
+    common_ids &= set(signal_data[sig_name].keys())
+print(f"  Documents in all 5 signals: {len(common_ids)}")
+
+# Feature columns per signal
+S1_FEATURES = ["ppl_mean", "ppl_variance", "ppl_skewness", "ppl_kurtosis"]
+S2_FEATURES = ["lex_ttr", "lex_hapax_ratio", "lex_yules_k", "lex_bigram_entropy"]
+S3_FEATURES = ["burst_mean_burstiness", "burst_vocab_concentration", "burst_topic_coherence"]
+S4_FEATURES = ["syn_depth_mean", "syn_depth_var", "syn_dep_dist_mean", "syn_sent_len_var"]
+S5_FEATURES = ["sim_compression_ratio", "sim_trigram_repetition", "sim_para_sim_mean", "sim_para_sim_max"]
+ALL_FEATURES = S1_FEATURES + S2_FEATURES + S3_FEATURES + S4_FEATURES + S5_FEATURES
+
+rows = []
+for doc_id in common_ids:
+    row = {"id": doc_id}
+
+    # Label from signal 1 (same across all)
+    row["is_synthetic"] = int(signal_data["s1"][doc_id]["is_synthetic"])
+    row["generation"]   = signal_data["s1"][doc_id]["generation"]
+    row["model"]        = signal_data["s1"][doc_id].get("model", "human")
+    row["contamination_level"] = signal_data["s1"][doc_id].get("contamination_level", 0.0)
+
+    # Features from each signal
+    for sig_name, features in [
+        ("s1", S1_FEATURES), ("s2", S2_FEATURES),
+        ("s3", S3_FEATURES), ("s4", S4_FEATURES), ("s5", S5_FEATURES)
+    ]:
+        for feat in features:
+            val = signal_data[sig_name][doc_id].get(feat, 0.0)
+            row[feat] = val if val is not None and not np.isnan(float(val)) else 0.0
+
+    rows.append(row)
+
+df = pd.DataFrame(rows)
+
+# Create Group IDs to prevent data leakage (Pairs the human seed with all its synthetic rewrites)
+def extract_group_id(doc_id):
+    if doc_id.startswith("syn_"):
+        parts = doc_id.split("_")
+        if len(parts) >= 3:
+            return f"{parts[1]}_{parts[2]}" # returns "c4_000051"
+    elif doc_id.startswith("c4_"):
+        parts = doc_id.split("_")
+        if len(parts) >= 2:
+            return f"{parts[0]}_{parts[1]}"
+    return doc_id
+
+df['group_id'] = df['id'].apply(extract_group_id)
+
+print(f"  Feature matrix shape: {df.shape}")
+print(f"  Human docs   : {(df['is_synthetic']==0).sum()}")
+print(f"  Synthetic docs: {(df['is_synthetic']==1).sum()}")
+print(f"  Unique groups : {df['group_id'].nunique()} (Crucial for preventing data leakage)")
+
+# ── Train XGBoost with 5-fold cross validation ────────────
+print("\n[3/5] Training XGBoost with 5-fold Grouped cross-validation...")
+
+X = df[ALL_FEATURES].values
+y = df["is_synthetic"].values
+groups = df["group_id"].values
+
+# Scale features
+scaler = StandardScaler()
+X_scaled = scaler.fit_transform(X)
+
+# XGBoost classifier
+clf = XGBClassifier(
+    n_estimators=200,
+    max_depth=6,
+    learning_rate=0.1,
+    subsample=0.8,
+    colsample_bytree=0.8,
+    use_label_encoder=False,
+    eval_metric="logloss",
+    random_state=42,
+    n_jobs=-1
+)
+
+# 5-fold GROUPED cross validation (Prevents data leakage)
+cv = GroupKFold(n_splits=5)
+
+cv_results = cross_validate(
+    clf, X_scaled, y,
+    groups=groups,
+    cv=cv,
+    scoring=["roc_auc", "f1", "precision", "recall"],
+    return_train_score=False,
+    n_jobs=-1
+)
+
+print(f"\n{'Metric':<15} {'Mean':>8} {'Std':>8}")
+print("-" * 35)
+for metric in ["roc_auc", "f1", "precision", "recall"]:
+    scores = cv_results[f"test_{metric}"]
+    print(f"{metric:<15} {scores.mean():>8.4f} {scores.std():>8.4f}")
+
+# ── Train final model on all data ─────────────────────────
+print("\n[4/5] Training final model on full dataset...")
+clf.fit(X_scaled, y)
+
+# Save model + scaler
+joblib.dump({"model": clf, "scaler": scaler, "features": ALL_FEATURES}, MODEL_PATH)
+print(f"  Model saved to: {MODEL_PATH}")
+
+# ── Feature importance ────────────────────────────────────
+print("\n[5/5] Feature Importance (top 10):")
+importances = clf.feature_importances_
+feat_imp = sorted(zip(ALL_FEATURES, importances), key=lambda x: x[1], reverse=True)
+print(f"\n{'Feature':<30} {'Importance':>12}")
+print("-" * 45)
+for feat, imp in feat_imp[:10]:
+    bar = "█" * int(imp * 200)
+    print(f"{feat:<30} {imp:>10.4f}  {bar}")
+
+# ── Save results ──────────────────────────────────────────
+results = {
+    "model": "SynDet-Lite XGBoost",
+    "features": ALL_FEATURES,
+    "n_features": len(ALL_FEATURES),
+    "n_documents": len(df),
+    "cv_folds": 5,
+    "metrics": {
+        metric: {
+            "mean": float(cv_results[f"test_{metric}"].mean()),
+            "std":  float(cv_results[f"test_{metric}"].std())
+        }
+        for metric in ["roc_auc", "f1", "precision", "recall"]
+    },
+    "feature_importance": {f: float(i) for f, i in feat_imp}
+}
+
+results_path = os.path.join(OUTPUT_DIR, "classifier_results.json")
+with open(results_path, "w") as f:
+    json.dump(results, f, indent=2)
+print(f"\n💾 Results saved to: {results_path}")
+
+auroc = cv_results["test_roc_auc"].mean()
+print(f"\n{'='*60}")
+print(f"SynDet-Lite Final AUROC: {auroc:.4f}")
+if auroc >= 0.90:
+    print("🎉 EXCELLENT — beats all baselines!")
+elif auroc >= 0.85:
+    print("✅ GOOD — competitive with best baselines")
+elif auroc >= 0.80:
+    print("⚠️  ACCEPTABLE — marginally better than baselines")
+else:
+    print("❌ NEEDS WORK — below baseline performance")
+print(f"{'='*60}")
+print("\n✅ Classifier training complete.")

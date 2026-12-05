@@ -1,0 +1,219 @@
+{
+  "checks": {
+    "benchmark_master_respects_the_200_word_floor": false,
+    "ood_large_benchmark_respects_the_200_word_floor": false,
+    "seed_corpus_within_200_to_1000_words": true
+  },
+  "splits": {
+    "benchmark_master": {
+      "file": "benchmark/webmix_collapse_v5_master.jsonl",
+      "human": {
+        "fraction_under_200_words": 0.0,
+        "max": 999,
+        "mean": 421.9071347678369,
+        "median": 365.0,
+        "min": 200,
+        "n": 5298,
+        "p25": 262.0,
+        "p5": 209.0,
+        "p75": 533.75,
+        "p95": 839.0
+      },
+      "overall": {
+        "fraction_under_200_words": 0.37523434570678665,
+        "max": 999,
+        "mean": 300.002624671916,
+        "median": 222.0,
+        "min": 51,
+        "n": 10668,
+        "p25": 173.0,
+        "p5": 118.0,
+        "p75": 378.0,
+        "p95": 729.6499999999996
+      },
+      "synthetic": {
+        "fraction_under_200_words": 0.7454376163873371,
+        "max": 483,
+        "mean": 179.73258845437616,
+        "median": 174.0,
+        "min": 51,
+        "n": 5370,
+        "p25": 147.0,
+        "p5": 101.0,
+        "p75": 200.0,
+        "p95": 279.0
+      }
+    },
+    "ood_large_benchmark": {
+      "file": "ood_v2/ood_large_benchmark.jsonl",
+      "human": {
+        "fraction_under_200_words": 0.8975,
+        "max": 800,
+        "mean": 124.75,
+        "median": 91.5,
+        "min": 40,
+        "n": 800,
+        "p25": 80.0,
+        "p5": 43.0,
+        "p75": 141.0,
+        "p95": 306.2499999999998
+      },
+      "overall": {
+        "fraction_under_200_words": 0.9316644113667117,
+        "max": 800,
+        "mean": 112.79025710419486,
+        "median": 90.0,
+        "min": 40,
+        "n": 1478,
+        "p25": 75.0,
+        "p5": 47.0,
+        "p75": 126.0,
+        "p95": 245.14999999999986
+      },
+      "per_domain": {
+        "ag_news": {
+          "fraction_under_200_words": 1.0,
+          "max": 140,
+          "mean": 63.775577557755774,
+          "median": 56.0,
+          "min": 40,
+          "n": 303,
+          "p25": 47.0,
+          "p5": 41.0,
+          "p75": 73.0,
+          "p95": 115.0
+        },
+        "amazon_reviews": {
+          "fraction_under_200_words": 1.0,
+          "max": 195,
+          "mean": 110.76844783715013,
+          "median": 107.0,
+          "min": 50,
+          "n": 393,
+          "p25": 87.0,
+          "p5": 62.6,
+          "p75": 133.0,
+          "p95": 167.0
+        },
+        "dbpedia": {
+          "fraction_under_200_words": 1.0,
+          "max": 169,
+          "mean": 82.73575129533678,
+          "median": 82.0,
+          "min": 50,
+          "n": 386,
+          "p25": 79.25,
+          "p5": 61.0,
+          "p75": 86.0,
+          "p95": 106.0
+        },
+        "imdb": {
+          "fraction_under_200_words": 0.7449494949494949,
+          "max": 800,
+          "mean": 181.59595959595958,
+          "median": 139.0,
+          "min": 58,
+          "n": 396,
+          "p25": 111.0,
+          "p5": 75.75,
+          "p75": 201.25,
+          "p95": 433.25
+        }
+      },
+      "synthetic": {
+        "fraction_under_200_words": 0.971976401179941,
+        "max": 311,
+        "mean": 98.67846607669617,
+        "median": 89.0,
+        "min": 50,
+        "n": 678,
+        "p25": 72.0,
+        "p5": 56.0,
+        "p75": 116.0,
+        "p95": 167.14999999999998
+      }
+    },
+    "original_generation_human": {
+      "file": "original_generation/original_gen_human.jsonl",
+      "human": {
+        "fraction_under_200_words": 0.6525,
+        "max": 768,
+        "mean": 189.8175,
+        "median": 143.5,
+        "min": 30,
+        "n": 400,
+        "p25": 93.25,
+        "p5": 34.0,
+        "p75": 254.25,
+        "p95": 526.1999999999998
+      },
+      "overall": {
+        "fraction_under_200_words": 0.6525,
+        "max": 768,
+        "mean": 189.8175,
+        "median": 143.5,
+        "min": 30,
+        "n": 400,
+        "p25": 93.25,
+        "p5": 34.0,
+        "p75": 254.25,
+        "p95": 526.1999999999998
+      }
+    },
+    "original_generation_synthetic": {
+      "file": "original_generation/original_gen_synthetic.jsonl",
+      "overall": {
+        "fraction_under_200_words": 0.007751937984496124,
+        "max": 1444,
+        "mean": 523.1059431524548,
+        "median": 505.0,
+        "min": 51,
+        "n": 387,
+        "p25": 438.0,
+        "p5": 316.3,
+        "p75": 600.0,
+        "p95": 790.7
+      },
+      "synthetic": {
+        "fraction_under_200_words": 0.007751937984496124,
+        "max": 1444,
+        "mean": 523.1059431524548,
+        "median": 505.0,
+        "min": 51,
+        "n": 387,
+        "p25": 438.0,
+        "p5": 316.3,
+        "p75": 600.0,
+        "p95": 790.7
+      }
+    },
+    "seed_corpus": {
+      "file": "seed/seed_corpus.jsonl",
+      "human": {
+        "fraction_under_200_words": 0.0,
+        "max": 998,
+        "mean": 438.7145,
+        "median": 384.0,
+        "min": 200,
+        "n": 2000,
+        "p25": 278.0,
+        "p5": 213.0,
+        "p75": 556.25,
+        "p95": 855.05
+      },
+      "overall": {
+        "fraction_under_200_words": 0.0,
+        "max": 998,
+        "mean": 438.7145,
+        "median": 384.0,
+        "min": 200,
+        "n": 2000,
+        "p25": 278.0,
+        "p5": 213.0,
+        "p75": 556.25,
+        "p95": 855.05
+      }
+    }
+  },
+  "word_count_rule": "len(text.split()), the rule every runner in this package uses"
+}

@@ -1,0 +1,170 @@
+import os
+import json
+import numpy as np
+from tqdm import tqdm
+from collections import Counter
+
+# ── Config ────────────────────────────────────────────────
+BENCHMARK_PATH = "data/benchmark/webmix_collapse_v5_train.jsonl"
+OUTPUT_PATH    = "experiments/results/signal3_burstiness.jsonl"
+os.makedirs("experiments/results", exist_ok=True)
+
+print("=" * 60)
+print("SynDet-Lite — Signal 3: Burstiness")
+print("=" * 60)
+
+# ── Feature Extractor ─────────────────────────────────────
+def get_burstiness_features(text):
+    """
+    Measures how 'bursty' topic words are in a document.
+
+    Human text: Topic words CLUSTER together in bursts.
+                You talk about one thing, then another.
+    AI text:    Topic words spread EVENLY throughout.
+                AI distributes vocabulary uniformly.
+
+    This is measured using autocorrelation and variance
+    of word occurrence patterns.
+    """
+    try:
+        words = text.lower().split()
+        if len(words) < 30:
+            return None
+
+        word_counts = Counter(words)
+        # Focus on content words (appearing 2-10 times)
+        # These are topic-specific words — not too rare, not stopwords
+        topic_words = {
+            w for w, c in word_counts.items()
+            if 2 <= c <= 10 and len(w) > 3
+        }
+
+        if len(topic_words) < 3:
+            return None
+
+        # ── Metric 1: Burstiness Score ──────────────────────
+        # For each topic word, measure its inter-arrival times
+        # (gaps between occurrences).
+        # Bursty words: small gaps when they appear, large gaps otherwise
+        # Uniform words: consistent gaps throughout
+        # B = (std - mean) / (std + mean)  ranges from -1 to 1
+        # B > 0 = bursty, B < 0 = uniform
+        burst_scores = []
+        for word in topic_words:
+            positions = [i for i, w in enumerate(words) if w == word]
+            if len(positions) < 2:
+                continue
+            gaps = np.diff(positions).astype(float)
+            mean_gap = np.mean(gaps)
+            std_gap  = np.std(gaps)
+            if mean_gap + std_gap > 0:
+                b = (std_gap - mean_gap) / (std_gap + mean_gap)
+                burst_scores.append(b)
+
+        mean_burstiness = float(np.mean(burst_scores)) if burst_scores else 0.0
+
+        # ── Metric 2: Vocabulary Concentration ──────────────
+        # Split document into 4 windows
+        # Measure how concentrated topic words are in each window
+        # High concentration variance = bursty (human)
+        # Low concentration variance = uniform (AI)
+        window_size = max(len(words) // 4, 10)
+        windows     = [
+            words[i:i + window_size]
+            for i in range(0, len(words), window_size)
+            if len(words[i:i + window_size]) >= 5
+        ]
+
+        window_densities = []
+        for window in windows:
+            density = sum(1 for w in window if w in topic_words) / len(window)
+            window_densities.append(density)
+
+        vocab_concentration = float(np.var(window_densities)) if window_densities else 0.0
+
+        # ── Metric 3: Topic Coherence Score ─────────────────
+        # Measure how often topic words appear near each other
+        # (within a 5-word window)
+        # Human text: topic words co-occur more (topical clustering)
+        # AI text: topic words spread out more evenly
+        cooccurrence_count = 0
+        total_pairs        = 0
+        for i, word in enumerate(words):
+            if word in topic_words:
+                window_start = max(0, i - 5)
+                window_end   = min(len(words), i + 6)
+                neighbors    = words[window_start:i] + words[i+1:window_end]
+                cooccurrences = sum(1 for w in neighbors if w in topic_words)
+                cooccurrence_count += cooccurrences
+                total_pairs        += len(neighbors)
+
+        topic_coherence = (
+            cooccurrence_count / total_pairs
+            if total_pairs > 0 else 0.0
+        )
+
+        return {
+            "burst_mean_burstiness":    mean_burstiness,
+            "burst_vocab_concentration": vocab_concentration,
+            "burst_topic_coherence":    topic_coherence,
+        }
+
+    except Exception as e:
+        return None
+
+# ── Process benchmark ─────────────────────────────────────
+print("\nLoading benchmark...")
+docs = []
+with open(BENCHMARK_PATH) as f:
+    for line in f:
+        docs.append(json.loads(line))
+print(f"Loaded {len(docs)} documents")
+print(f"Extracting burstiness features...\n")
+
+results = []
+skipped = 0
+
+for doc in tqdm(docs, desc="Signal 3"):
+    features = get_burstiness_features(doc["text"])
+    if features is None:
+        skipped += 1
+        continue
+
+    result = {
+        "id":                  doc["id"],
+        "is_synthetic":        doc["is_synthetic"],
+        "generation":          doc["generation"],
+        "model":               doc.get("model", "human"),
+        "contamination_level": doc.get("contamination_level", 0.0),
+        "split":               doc.get("split", "unknown"),
+    }
+    result.update(features)
+    results.append(result)
+
+# ── Save ──────────────────────────────────────────────────
+with open(OUTPUT_PATH, "w") as f:
+    for r in results:
+        f.write(json.dumps(r) + "\n")
+
+print(f"\n✅ Processed : {len(results)} documents")
+print(f"⚠️  Skipped  : {skipped} documents")
+print(f"💾 Saved to  : {OUTPUT_PATH}")
+
+# ── Analysis ──────────────────────────────────────────────
+print("\n" + "=" * 60)
+print("Signal 3 Analysis — Human vs Synthetic")
+print("=" * 60)
+
+human_results = [r for r in results if not r["is_synthetic"]]
+synth_results = [r for r in results if r["is_synthetic"]]
+
+for feature in ["burst_mean_burstiness", "burst_vocab_concentration", "burst_topic_coherence"]:
+    h_vals = [r[feature] for r in human_results]
+    s_vals = [r[feature] for r in synth_results]
+    gap    = abs(np.mean(h_vals) - np.mean(s_vals))
+    print(f"\n{feature}:")
+    print(f"  Human    : mean={np.mean(h_vals):.4f}  std={np.std(h_vals):.4f}")
+    print(f"  Synthetic: mean={np.mean(s_vals):.4f}  std={np.std(s_vals):.4f}")
+    print(f"  Gap      : {gap:.4f}  {'✅ DISCRIMINATIVE' if gap > 0.02 else '⚠️ weak'}")
+
+print("\n✅ Signal 3 complete.")

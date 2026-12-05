@@ -1,0 +1,206 @@
+{
+  "analysis": "port_of_the_training_time_feature_extractors_against_the_released_caches",
+  "documents_in_all_five_caches": 9462,
+  "failures": [
+    "syn_depth_mean",
+    "syn_depth_var",
+    "syn_dep_dist_mean",
+    "syn_sent_len_var"
+  ],
+  "features": {
+    "burst_mean_burstiness": {
+      "deterministic": true,
+      "exact_matches": 140,
+      "max_absolute_deviation": 3.3306690738754696e-16,
+      "max_relative_deviation": 5.04868728528738e-16,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 1.0,
+      "tolerance": 1e-12
+    },
+    "burst_topic_coherence": {
+      "deterministic": true,
+      "exact_matches": 200,
+      "max_absolute_deviation": 0.0,
+      "max_relative_deviation": 0.0,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 1.0,
+      "tolerance": 1e-12
+    },
+    "burst_vocab_concentration": {
+      "deterministic": true,
+      "exact_matches": 200,
+      "max_absolute_deviation": 0.0,
+      "max_relative_deviation": 0.0,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 1.0,
+      "tolerance": 1e-12
+    },
+    "lex_bigram_entropy": {
+      "deterministic": true,
+      "exact_matches": 200,
+      "max_absolute_deviation": 0.0,
+      "max_relative_deviation": 0.0,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 1.0,
+      "tolerance": 1e-12
+    },
+    "lex_hapax_ratio": {
+      "deterministic": true,
+      "exact_matches": 200,
+      "max_absolute_deviation": 0.0,
+      "max_relative_deviation": 0.0,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 0.9999999999999999,
+      "tolerance": 1e-12
+    },
+    "lex_ttr": {
+      "deterministic": true,
+      "exact_matches": 200,
+      "max_absolute_deviation": 0.0,
+      "max_relative_deviation": 0.0,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 1.0,
+      "tolerance": 1e-12
+    },
+    "lex_yules_k": {
+      "deterministic": true,
+      "exact_matches": 200,
+      "max_absolute_deviation": 0.0,
+      "max_relative_deviation": 0.0,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 1.0,
+      "tolerance": 1e-12
+    },
+    "ppl_kurtosis": {
+      "deterministic": false,
+      "exact_matches": 2,
+      "max_absolute_deviation": 0.0001354217529296875,
+      "max_relative_deviation": 0.0027159152634437804,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 1.0,
+      "tolerance": 0.001
+    },
+    "ppl_mean": {
+      "deterministic": false,
+      "exact_matches": 1,
+      "max_absolute_deviation": 2.3365020751953125e-05,
+      "max_relative_deviation": 8.37295458380619e-06,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 1.0,
+      "tolerance": 0.001
+    },
+    "ppl_skewness": {
+      "deterministic": false,
+      "exact_matches": 3,
+      "max_absolute_deviation": 1.5020370483398438e-05,
+      "max_relative_deviation": 2.7354082112537072e-05,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 1.0,
+      "tolerance": 0.001
+    },
+    "ppl_variance": {
+      "deterministic": false,
+      "exact_matches": 6,
+      "max_absolute_deviation": 8.0108642578125e-05,
+      "max_relative_deviation": 8.545117457217191e-06,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 1.0,
+      "tolerance": 0.001
+    },
+    "sim_compression_ratio": {
+      "deterministic": true,
+      "exact_matches": 200,
+      "max_absolute_deviation": 0.0,
+      "max_relative_deviation": 0.0,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 1.0,
+      "tolerance": 1e-12
+    },
+    "sim_para_sim_max": {
+      "deterministic": false,
+      "exact_matches": 37,
+      "max_absolute_deviation": 3.5762786865234375e-07,
+      "max_relative_deviation": 6.537417563164528e-07,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 1.0,
+      "tolerance": 0.001
+    },
+    "sim_para_sim_mean": {
+      "deterministic": false,
+      "exact_matches": 2,
+      "max_absolute_deviation": 1.7881393432617188e-07,
+      "max_relative_deviation": 7.265642224186636e-06,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 1.0,
+      "tolerance": 0.001
+    },
+    "sim_trigram_repetition": {
+      "deterministic": true,
+      "exact_matches": 200,
+      "max_absolute_deviation": 0.0,
+      "max_relative_deviation": 0.0,
+      "n": 200,
+      "passed": true,
+      "spearman_port_vs_cache": 0.9999999999999999,
+      "tolerance": 1e-12
+    },
+    "syn_dep_dist_mean": {
+      "deterministic": false,
+      "exact_matches": 1,
+      "max_absolute_deviation": 1.9815273477812179,
+      "max_relative_deviation": 0.3227058823529412,
+      "n": 200,
+      "passed": false,
+      "spearman_port_vs_cache": 0.88058792513932,
+      "tolerance": 0.001
+    },
+    "syn_depth_mean": {
+      "deterministic": false,
+      "exact_matches": 19,
+      "max_absolute_deviation": 2.999999999999999,
+      "max_relative_deviation": 0.3913043478260868,
+      "n": 200,
+      "passed": false,
+      "spearman_port_vs_cache": 0.9436537843300338,
+      "tolerance": 0.001
+    },
+    "syn_depth_var": {
+      "deterministic": false,
+      "exact_matches": 8,
+      "max_absolute_deviation": 41.9375,
+      "max_relative_deviation": 6.0,
+      "n": 200,
+      "passed": false,
+      "spearman_port_vs_cache": 0.818469657190498,
+      "tolerance": 0.001
+    },
+    "syn_sent_len_var": {
+      "deterministic": false,
+      "exact_matches": 129,
+      "max_absolute_deviation": 1111.8266666666668,
+      "max_relative_deviation": 2.52211772901428,
+      "n": 200,
+      "passed": false,
+      "spearman_port_vs_cache": 0.9625005625140629,
+      "tolerance": 0.001
+    }
+  },
+  "port_declined_to_score": [],
+  "sample": 200,
+  "seed": 42,
+  "verdict": "port disagrees"
+}

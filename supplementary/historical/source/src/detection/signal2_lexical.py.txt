@@ -1,0 +1,146 @@
+import os
+import json
+import math
+import numpy as np
+from tqdm import tqdm
+from collections import Counter
+import nltk
+
+nltk.download("punkt", quiet=True)
+nltk.download("punkt_tab", quiet=True)
+
+# ── Config ────────────────────────────────────────────────
+BENCHMARK_PATH = "data/benchmark/webmix_collapse_v5_train.jsonl"
+OUTPUT_PATH    = "experiments/results/signal2_lexical.jsonl"
+os.makedirs("experiments/results", exist_ok=True)
+
+print("=" * 60)
+print("SynDet-Lite — Signal 2: Lexical Diversity")
+print("=" * 60)
+
+# ── Feature Extractor ─────────────────────────────────────
+def get_lexical_features(text):
+    """
+    Computes 4 vocabulary richness metrics.
+    Human text: HIGH diversity (varied vocabulary)
+    AI text:    LOW diversity (repetitive patterns)
+    """
+    try:
+        words      = text.lower().split()
+        if len(words) < 20:
+            return None
+
+        total_words  = len(words)
+        unique_words = set(words)
+        n_unique     = len(unique_words)
+        word_counts  = Counter(words)
+
+        # Metric 1: Type-Token Ratio (TTR)
+        # Unique words / Total words
+        # Human: higher TTR (more variety)
+        # AI: lower TTR (more repetition)
+        ttr = n_unique / total_words
+
+        # Metric 2: Hapax Legomena Ratio
+        # Words appearing exactly once / Total words
+        # Human: more unique one-off words
+        # AI: fewer truly unique words
+        hapax = sum(1 for c in word_counts.values() if c == 1)
+        hapax_ratio = hapax / total_words
+
+        # Metric 3: Yule's K (vocabulary richness)
+        # Lower K = richer vocabulary
+        # Formula: K = 10^4 * (sum(i^2 * V(i,N)) - N) / N^2
+        # where V(i,N) = number of words appearing exactly i times
+        freq_of_freq = Counter(word_counts.values())
+        yules_k = 0.0
+        if total_words > 0:
+            sum_term = sum(
+                (freq ** 2) * count
+                for freq, count in freq_of_freq.items()
+            )
+            yules_k = 10000 * (sum_term - total_words) / (total_words ** 2)
+
+        # Metric 4: Bigram Entropy
+        # Shannon entropy of bigram distribution
+        # Human: higher entropy (more unpredictable word pairs)
+        # AI: lower entropy (more predictable patterns)
+        bigrams = [
+            (words[i], words[i+1])
+            for i in range(len(words) - 1)
+        ]
+        bigram_counts = Counter(bigrams)
+        total_bigrams = len(bigrams)
+        bigram_entropy = 0.0
+        if total_bigrams > 0:
+            for count in bigram_counts.values():
+                p = count / total_bigrams
+                if p > 0:
+                    bigram_entropy -= p * math.log2(p)
+
+        return {
+            "lex_ttr":           ttr,
+            "lex_hapax_ratio":   hapax_ratio,
+            "lex_yules_k":       yules_k,
+            "lex_bigram_entropy": bigram_entropy
+        }
+
+    except Exception as e:
+        return None
+
+# ── Process benchmark ─────────────────────────────────────
+print("\nLoading benchmark...")
+docs = []
+with open(BENCHMARK_PATH) as f:
+    for line in f:
+        docs.append(json.loads(line))
+print(f"Loaded {len(docs)} documents")
+print(f"Extracting lexical features (CPU only — very fast)...\n")
+
+results = []
+skipped = 0
+
+for doc in tqdm(docs, desc="Signal 2"):
+    features = get_lexical_features(doc["text"])
+    if features is None:
+        skipped += 1
+        continue
+
+    result = {
+        "id":                  doc["id"],
+        "is_synthetic":        doc["is_synthetic"],
+        "generation":          doc["generation"],
+        "model":               doc.get("model", "human"),
+        "contamination_level": doc.get("contamination_level", 0.0),
+        "split":               doc.get("split", "unknown"),
+    }
+    result.update(features)
+    results.append(result)
+
+# ── Save ──────────────────────────────────────────────────
+with open(OUTPUT_PATH, "w") as f:
+    for r in results:
+        f.write(json.dumps(r) + "\n")
+
+print(f"\n✅ Processed : {len(results)} documents")
+print(f"⚠️  Skipped  : {skipped} documents")
+print(f"💾 Saved to  : {OUTPUT_PATH}")
+
+# ── Analysis ──────────────────────────────────────────────
+print("\n" + "=" * 60)
+print("Signal 2 Analysis — Human vs Synthetic")
+print("=" * 60)
+
+human_results = [r for r in results if not r["is_synthetic"]]
+synth_results = [r for r in results if r["is_synthetic"]]
+
+for feature in ["lex_ttr", "lex_hapax_ratio", "lex_yules_k", "lex_bigram_entropy"]:
+    h_vals = [r[feature] for r in human_results]
+    s_vals = [r[feature] for r in synth_results]
+    gap    = abs(np.mean(h_vals) - np.mean(s_vals))
+    print(f"\n{feature}:")
+    print(f"  Human    : mean={np.mean(h_vals):.4f}  std={np.std(h_vals):.4f}")
+    print(f"  Synthetic: mean={np.mean(s_vals):.4f}  std={np.std(s_vals):.4f}")
+    print(f"  Gap      : {gap:.4f}  {'✅ DISCRIMINATIVE' if gap > 0.05 else '⚠️ weak'}")
+
+print("\n✅ Signal 2 complete.")

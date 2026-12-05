@@ -1,0 +1,955 @@
+{
+  "analysis": "cap_step4_and_score_to_length_correlation_for_every_retained_detector",
+  "detectors": {
+    "Binoculars, Falcon-7B pair": {
+      "auroc": 0.8486393805309734,
+      "detector": "Binoculars, Falcon-7B / Falcon-7B-Instruct (OOD)",
+      "n": 1478,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": 0.000458265964388951,
+        "spearman": 0.10783281462292969
+      },
+      "setting": "ood_domain_shift",
+      "short_name": "Binoculars, Falcon-7B pair",
+      "step4": {
+        "auroc_spread": 0.29663265306122444,
+        "n_domains_used": 4,
+        "pearson_ratio_vs_auroc": 0.3937252593334888,
+        "per_domain": {
+          "ag_news": {
+            "auroc": 0.904126213592233,
+            "ci_high": 0.9375776699029127,
+            "ci_low": 0.8652864077669903,
+            "hs_word_ratio": 0.7493704738915005,
+            "mean_words_human": 57.265,
+            "mean_words_synthetic": 76.41747572815534,
+            "n": 303,
+            "n_human": 200,
+            "n_synthetic": 103,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.18968446601941746
+          },
+          "amazon_reviews": {
+            "auroc": 0.8358031088082901,
+            "ci_high": 0.8746424870466322,
+            "ci_low": 0.7960563471502591,
+            "hs_word_ratio": 1.2199776344533444,
+            "mean_words_human": 121.53,
+            "mean_words_synthetic": 99.61658031088083,
+            "n": 393,
+            "n_human": 200,
+            "n_synthetic": 193,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.7013341968911917
+          },
+          "dbpedia": {
+            "auroc": 0.6625,
+            "ci_high": 0.7155651881720431,
+            "ci_low": 0.6095692204301075,
+            "hs_word_ratio": 1.0740809716599191,
+            "mean_words_human": 85.58,
+            "mean_words_synthetic": 79.6774193548387,
+            "n": 386,
+            "n_human": 200,
+            "n_synthetic": 186,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.6343817204301077
+          },
+          "imdb": {
+            "auroc": 0.9591326530612244,
+            "ci_high": 0.9757404336734694,
+            "ci_low": 0.9376269132653061,
+            "hs_word_ratio": 1.8404170168487612,
+            "mean_words_human": 234.625,
+            "mean_words_synthetic": 127.48469387755102,
+            "n": 396,
+            "n_human": 200,
+            "n_synthetic": 196,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.8037755102040816
+          }
+        },
+        "spearman_ratio_vs_auroc": 0.39999999999999997
+      }
+    },
+    "Binoculars, GPT-2 / GPT-2-medium": {
+      "auroc": 0.7219487463126844,
+      "detector": "Binoculars, GPT-2 / GPT-2-medium (OOD)",
+      "n": 1478,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": 0.00717932161699439,
+        "spearman": 0.029291424523378788
+      },
+      "setting": "ood_domain_shift",
+      "short_name": "Binoculars, GPT-2 / GPT-2-medium",
+      "step4": {
+        "auroc_spread": 0.1824013957914773,
+        "n_domains_used": 4,
+        "pearson_ratio_vs_auroc": 0.6887238861317658,
+        "per_domain": {
+          "ag_news": {
+            "auroc": 0.7183495145631068,
+            "ci_high": 0.7755351941747574,
+            "ci_low": 0.6593640776699029,
+            "hs_word_ratio": 0.7493704738915005,
+            "mean_words_human": 57.265,
+            "mean_words_synthetic": 76.41747572815534,
+            "n": 303,
+            "n_human": 200,
+            "n_synthetic": 103,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.18968446601941746
+          },
+          "amazon_reviews": {
+            "auroc": 0.6481088082901554,
+            "ci_high": 0.7038860103626943,
+            "ci_low": 0.5959287564766839,
+            "hs_word_ratio": 1.2199776344533444,
+            "mean_words_human": 121.53,
+            "mean_words_synthetic": 99.61658031088083,
+            "n": 393,
+            "n_human": 200,
+            "n_synthetic": 193,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.7013341968911917
+          },
+          "dbpedia": {
+            "auroc": 0.6867741935483871,
+            "ci_high": 0.7378272849462367,
+            "ci_low": 0.6338676075268818,
+            "hs_word_ratio": 1.0740809716599191,
+            "mean_words_human": 85.58,
+            "mean_words_synthetic": 79.6774193548387,
+            "n": 386,
+            "n_human": 200,
+            "n_synthetic": 186,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.6343817204301077
+          },
+          "imdb": {
+            "auroc": 0.8305102040816327,
+            "ci_high": 0.8690867346938774,
+            "ci_low": 0.7887659438775511,
+            "hs_word_ratio": 1.8404170168487612,
+            "mean_words_human": 234.625,
+            "mean_words_synthetic": 127.48469387755102,
+            "n": 396,
+            "n_human": 200,
+            "n_synthetic": 196,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.8037755102040816
+          }
+        },
+        "spearman_ratio_vs_auroc": 0.19999999999999998
+      }
+    },
+    "Binoculars, GPT-2-large / GPT-2-XL": {
+      "auroc": 0.7871552359882007,
+      "detector": "Binoculars, GPT-2-large / GPT-2-XL (OOD)",
+      "n": 1478,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": 0.030671909437693004,
+        "spearman": 0.09743212406708084
+      },
+      "setting": "ood_domain_shift",
+      "short_name": "Binoculars, GPT-2-large / GPT-2-XL",
+      "step4": {
+        "auroc_spread": 0.1919718198160093,
+        "n_domains_used": 4,
+        "pearson_ratio_vs_auroc": 0.4554764309314162,
+        "per_domain": {
+          "ag_news": {
+            "auroc": 0.8302912621359223,
+            "ci_high": 0.8765558252427184,
+            "ci_low": 0.7779587378640775,
+            "hs_word_ratio": 0.7493704738915005,
+            "mean_words_human": 57.265,
+            "mean_words_synthetic": 76.41747572815534,
+            "n": 303,
+            "n_human": 200,
+            "n_synthetic": 103,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.18968446601941746
+          },
+          "amazon_reviews": {
+            "auroc": 0.7045077720207253,
+            "ci_high": 0.7554449481865284,
+            "ci_low": 0.6534170984455959,
+            "hs_word_ratio": 1.2199776344533444,
+            "mean_words_human": 121.53,
+            "mean_words_synthetic": 99.61658031088083,
+            "n": 393,
+            "n_human": 200,
+            "n_synthetic": 193,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.7013341968911917
+          },
+          "dbpedia": {
+            "auroc": 0.7123118279569892,
+            "ci_high": 0.7619099462365592,
+            "ci_low": 0.6598333333333333,
+            "hs_word_ratio": 1.0740809716599191,
+            "mean_words_human": 85.58,
+            "mean_words_synthetic": 79.6774193548387,
+            "n": 386,
+            "n_human": 200,
+            "n_synthetic": 186,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.6343817204301077
+          },
+          "imdb": {
+            "auroc": 0.8964795918367346,
+            "ci_high": 0.9257959183673469,
+            "ci_low": 0.8637729591836735,
+            "hs_word_ratio": 1.8404170168487612,
+            "mean_words_human": 234.625,
+            "mean_words_synthetic": 127.48469387755102,
+            "n": 396,
+            "n_human": 200,
+            "n_synthetic": 196,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.8037755102040816
+          }
+        },
+        "spearman_ratio_vs_auroc": 0.19999999999999998
+      }
+    },
+    "DetectGPT, 100 perturbations": {
+      "auroc": 0.6483040000000001,
+      "detector": "DetectGPT, GPT-2 + T5-small, 100 perturbations",
+      "n": 500,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": 0.39861141936469774,
+        "spearman": 0.5048397177929863
+      },
+      "setting": "ood_domain_shift_500",
+      "short_name": "DetectGPT, 100 perturbations",
+      "step4": {
+        "auroc_spread": 0.12622028467098878,
+        "n_domains_used": 4,
+        "pearson_ratio_vs_auroc": -0.583491965239693,
+        "per_domain": {
+          "ag_news": {
+            "auroc": 0.7188128772635815,
+            "ci_high": 0.8199446680080481,
+            "ci_low": 0.6106639839034206,
+            "hs_word_ratio": 0.7629469122426868,
+            "mean_words_human": 56.67605633802817,
+            "mean_words_synthetic": 74.28571428571429,
+            "n": 99,
+            "n_human": 71,
+            "n_synthetic": 28,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.18158953722334004
+          },
+          "amazon_reviews": {
+            "auroc": 0.5925925925925927,
+            "ci_high": 0.6940986872948897,
+            "ci_low": 0.48732419127988746,
+            "hs_word_ratio": 1.3051830496464227,
+            "mean_words_human": 126.07407407407408,
+            "mean_words_synthetic": 96.59493670886076,
+            "n": 133,
+            "n_human": 54,
+            "n_synthetic": 79,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.7707454289732771
+          },
+          "dbpedia": {
+            "auroc": 0.688858695652174,
+            "ci_high": 0.7780853713768116,
+            "ci_low": 0.5960144927536232,
+            "hs_word_ratio": 1.094344934063893,
+            "mean_words_human": 85.390625,
+            "mean_words_synthetic": 78.02898550724638,
+            "n": 133,
+            "n_human": 64,
+            "n_synthetic": 69,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.6520606884057971
+          },
+          "imdb": {
+            "auroc": 0.6459902525476295,
+            "ci_high": 0.7381756756756755,
+            "ci_low": 0.5480615861763403,
+            "hs_word_ratio": 1.9058085536598808,
+            "mean_words_human": 242.8360655737705,
+            "mean_words_synthetic": 127.41891891891892,
+            "n": 135,
+            "n_human": 61,
+            "n_synthetic": 74,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.8100354452813469
+          }
+        },
+        "spearman_ratio_vs_auroc": -0.7999999999999999
+      }
+    },
+    "DetectGPT, 25 perturbations": {
+      "auroc": 0.642864,
+      "detector": "DetectGPT, GPT-2 + T5-small, 25 perturbations",
+      "n": 500,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": 0.38376014647454665,
+        "spearman": 0.507350743661316
+      },
+      "setting": "ood_domain_shift_500",
+      "short_name": "DetectGPT, 25 perturbations",
+      "step4": {
+        "auroc_spread": 0.14921196187910402,
+        "n_domains_used": 4,
+        "pearson_ratio_vs_auroc": -0.398801314492139,
+        "per_domain": {
+          "ag_news": {
+            "auroc": 0.7087525150905433,
+            "ci_high": 0.8128772635814889,
+            "ci_low": 0.5990945674044267,
+            "hs_word_ratio": 0.7629469122426868,
+            "mean_words_human": 56.67605633802817,
+            "mean_words_synthetic": 74.28571428571429,
+            "n": 99,
+            "n_human": 71,
+            "n_synthetic": 28,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.18158953722334004
+          },
+          "amazon_reviews": {
+            "auroc": 0.5595405532114393,
+            "ci_high": 0.6587494139709327,
+            "ci_low": 0.45147679324894513,
+            "hs_word_ratio": 1.3051830496464227,
+            "mean_words_human": 126.07407407407408,
+            "mean_words_synthetic": 96.59493670886076,
+            "n": 133,
+            "n_human": 54,
+            "n_synthetic": 79,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.7707454289732771
+          },
+          "dbpedia": {
+            "auroc": 0.6621376811594203,
+            "ci_high": 0.7475260416666666,
+            "ci_low": 0.5654438405797102,
+            "hs_word_ratio": 1.094344934063893,
+            "mean_words_human": 85.390625,
+            "mean_words_synthetic": 78.02898550724638,
+            "n": 133,
+            "n_human": 64,
+            "n_synthetic": 69,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.6520606884057971
+          },
+          "imdb": {
+            "auroc": 0.6488701816570668,
+            "ci_high": 0.7437029242357112,
+            "ci_low": 0.5542589720868409,
+            "hs_word_ratio": 1.9058085536598808,
+            "mean_words_human": 242.8360655737705,
+            "mean_words_synthetic": 127.41891891891892,
+            "n": 135,
+            "n_human": 61,
+            "n_synthetic": 74,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.8100354452813469
+          }
+        },
+        "spearman_ratio_vs_auroc": -0.7999999999999999
+      }
+    },
+    "Fast-DetectGPT, Falcon-7B pair": {
+      "auroc": 0.8427286135693215,
+      "detector": "Fast-DetectGPT, Falcon-7B pair",
+      "n": 1478,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": 0.0671245153694098,
+        "spearman": 0.19295517345561233
+      },
+      "setting": "ood_domain_shift",
+      "short_name": "Fast-DetectGPT, Falcon-7B pair",
+      "step4": {
+        "auroc_spread": 0.272948760149221,
+        "n_domains_used": 4,
+        "pearson_ratio_vs_auroc": 0.32362043839346355,
+        "per_domain": {
+          "ag_news": {
+            "auroc": 0.9101456310679612,
+            "ci_high": 0.943254854368932,
+            "ci_low": 0.8730533980582524,
+            "hs_word_ratio": 0.7493704738915005,
+            "mean_words_human": 57.265,
+            "mean_words_synthetic": 76.41747572815534,
+            "n": 303,
+            "n_human": 200,
+            "n_synthetic": 103,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.18968446601941746
+          },
+          "amazon_reviews": {
+            "auroc": 0.8257772020725389,
+            "ci_high": 0.8646917098445596,
+            "ci_low": 0.7862933937823834,
+            "hs_word_ratio": 1.2199776344533444,
+            "mean_words_human": 121.53,
+            "mean_words_synthetic": 99.61658031088083,
+            "n": 393,
+            "n_human": 200,
+            "n_synthetic": 193,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.7013341968911917
+          },
+          "dbpedia": {
+            "auroc": 0.6672043010752688,
+            "ci_high": 0.7203514784946238,
+            "ci_low": 0.6142997311827957,
+            "hs_word_ratio": 1.0740809716599191,
+            "mean_words_human": 85.58,
+            "mean_words_synthetic": 79.6774193548387,
+            "n": 386,
+            "n_human": 200,
+            "n_synthetic": 186,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.6343817204301077
+          },
+          "imdb": {
+            "auroc": 0.9401530612244898,
+            "ci_high": 0.9612002551020408,
+            "ci_low": 0.9170395408163265,
+            "hs_word_ratio": 1.8404170168487612,
+            "mean_words_human": 234.625,
+            "mean_words_synthetic": 127.48469387755102,
+            "n": 396,
+            "n_human": 200,
+            "n_synthetic": 196,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.8037755102040816
+          }
+        },
+        "spearman_ratio_vs_auroc": 0.39999999999999997
+      }
+    },
+    "Fast-DetectGPT, GPT-2 white-box": {
+      "auroc": 0.7677783923303836,
+      "detector": "Fast-DetectGPT, GPT-2 white-box",
+      "n": 1478,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": 0.2605062222206544,
+        "spearman": 0.3826368514369781
+      },
+      "setting": "ood_domain_shift",
+      "short_name": "Fast-DetectGPT, GPT-2 white-box",
+      "step4": {
+        "auroc_spread": 0.23600784747723724,
+        "n_domains_used": 4,
+        "pearson_ratio_vs_auroc": -0.21172302534424436,
+        "per_domain": {
+          "ag_news": {
+            "auroc": 0.898883495145631,
+            "ci_high": 0.9314599514563106,
+            "ci_low": 0.8622815533980583,
+            "hs_word_ratio": 0.7493704738915005,
+            "mean_words_human": 57.265,
+            "mean_words_synthetic": 76.41747572815534,
+            "n": 303,
+            "n_human": 200,
+            "n_synthetic": 103,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.18968446601941746
+          },
+          "amazon_reviews": {
+            "auroc": 0.6628756476683938,
+            "ci_high": 0.7181094559585491,
+            "ci_low": 0.6077694300518135,
+            "hs_word_ratio": 1.2199776344533444,
+            "mean_words_human": 121.53,
+            "mean_words_synthetic": 99.61658031088083,
+            "n": 393,
+            "n_human": 200,
+            "n_synthetic": 193,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.7013341968911917
+          },
+          "dbpedia": {
+            "auroc": 0.7556182795698926,
+            "ci_high": 0.8028581989247311,
+            "ci_low": 0.7080362903225806,
+            "hs_word_ratio": 1.0740809716599191,
+            "mean_words_human": 85.58,
+            "mean_words_synthetic": 79.6774193548387,
+            "n": 386,
+            "n_human": 200,
+            "n_synthetic": 186,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.6343817204301077
+          },
+          "imdb": {
+            "auroc": 0.8177806122448981,
+            "ci_high": 0.8581760204081632,
+            "ci_low": 0.7760956632653061,
+            "hs_word_ratio": 1.8404170168487612,
+            "mean_words_human": 234.625,
+            "mean_words_synthetic": 127.48469387755102,
+            "n": 396,
+            "n_human": 200,
+            "n_synthetic": 196,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.8037755102040816
+          }
+        },
+        "spearman_ratio_vs_auroc": -0.39999999999999997
+      }
+    },
+    "LLM judge, Qwen2.5-32B": {
+      "auroc": 0.81652,
+      "detector": "Qwen2.5-32B judge, one-word verdict",
+      "n": 500,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": -0.032026797734405414,
+        "spearman": -0.02284233037461057
+      },
+      "setting": "ood_domain_shift_500",
+      "short_name": "LLM judge, Qwen2.5-32B",
+      "step4": {
+        "auroc_spread": 0.3675063048615258,
+        "n_domains_used": 4,
+        "pearson_ratio_vs_auroc": 0.2901894216779679,
+        "per_domain": {
+          "ag_news": {
+            "auroc": 0.9361167002012073,
+            "ci_high": 0.978885814889336,
+            "ci_low": 0.8858023138832999,
+            "hs_word_ratio": 0.7629469122426868,
+            "mean_words_human": 56.67605633802817,
+            "mean_words_synthetic": 74.28571428571429,
+            "n": 99,
+            "n_human": 71,
+            "n_synthetic": 28,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.18158953722334004
+          },
+          "amazon_reviews": {
+            "auroc": 0.8211439287388654,
+            "ci_high": 0.8898294655414908,
+            "ci_low": 0.7448282934833568,
+            "hs_word_ratio": 1.3051830496464227,
+            "mean_words_human": 126.07407407407408,
+            "mean_words_synthetic": 96.59493670886076,
+            "n": 133,
+            "n_human": 54,
+            "n_synthetic": 79,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.7707454289732771
+          },
+          "dbpedia": {
+            "auroc": 0.5926177536231885,
+            "ci_high": 0.6929404438405797,
+            "ci_low": 0.4947860054347826,
+            "hs_word_ratio": 1.094344934063893,
+            "mean_words_human": 85.390625,
+            "mean_words_synthetic": 78.02898550724638,
+            "n": 133,
+            "n_human": 64,
+            "n_synthetic": 69,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.6520606884057971
+          },
+          "imdb": {
+            "auroc": 0.9601240584847143,
+            "ci_high": 0.98604342046965,
+            "ci_low": 0.9240086397873283,
+            "hs_word_ratio": 1.9058085536598808,
+            "mean_words_human": 242.8360655737705,
+            "mean_words_synthetic": 127.41891891891892,
+            "n": 135,
+            "n_human": 61,
+            "n_synthetic": 74,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.8100354452813469
+          }
+        },
+        "spearman_ratio_vs_auroc": 0.39999999999999997
+      }
+    },
+    "RoBERTa-base, fine-tuned (OOD)": {
+      "auroc": 0.9474907817109145,
+      "detector": "RoBERTa-base fine-tuned (OOD)",
+      "n": 1478,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": -0.13146862378305396,
+        "spearman": -0.04494052032458725
+      },
+      "setting": "ood_domain_shift",
+      "short_name": "RoBERTa-base, fine-tuned (OOD)",
+      "step4": {
+        "auroc_spread": 0.10506811775759473,
+        "n_domains_used": 4,
+        "pearson_ratio_vs_auroc": 0.6672381878884681,
+        "per_domain": {
+          "ag_news": {
+            "auroc": 0.8863834951456311,
+            "ci_high": 0.9253956310679612,
+            "ci_low": 0.845866504854369,
+            "hs_word_ratio": 0.7493704738915005,
+            "mean_words_human": 57.265,
+            "mean_words_synthetic": 76.41747572815534,
+            "n": 303,
+            "n_human": 200,
+            "n_synthetic": 103,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.18968446601941746
+          },
+          "amazon_reviews": {
+            "auroc": 0.9808290155440414,
+            "ci_high": 0.9904669689119171,
+            "ci_low": 0.9682901554404145,
+            "hs_word_ratio": 1.2199776344533444,
+            "mean_words_human": 121.53,
+            "mean_words_synthetic": 99.61658031088083,
+            "n": 393,
+            "n_human": 200,
+            "n_synthetic": 193,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.7013341968911917
+          },
+          "dbpedia": {
+            "auroc": 0.9914516129032258,
+            "ci_high": 0.9971512096774194,
+            "ci_low": 0.983225806451613,
+            "hs_word_ratio": 1.0740809716599191,
+            "mean_words_human": 85.58,
+            "mean_words_synthetic": 79.6774193548387,
+            "n": 386,
+            "n_human": 200,
+            "n_synthetic": 186,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.6343817204301077
+          },
+          "imdb": {
+            "auroc": 0.9852295918367348,
+            "ci_high": 0.9948214285714285,
+            "ci_low": 0.9722940051020408,
+            "hs_word_ratio": 1.8404170168487612,
+            "mean_words_human": 234.625,
+            "mean_words_synthetic": 127.48469387755102,
+            "n": 396,
+            "n_human": 200,
+            "n_synthetic": 196,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.8037755102040816
+          }
+        },
+        "spearman_ratio_vs_auroc": 0.39999999999999997
+      }
+    },
+    "SynDet-Lite 15 verified features, ported extractors (OOD)": {
+      "auroc": 0.7759762465505757,
+      "detector": "SynDet-Lite 15 verified features, ported extractors (OOD)",
+      "n": 1174,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": -0.7904233040467177,
+        "spearman": -0.256834854075432
+      },
+      "setting": "ood_domain_shift",
+      "short_name": "SynDet-Lite 15 verified features, ported extractors (OOD)",
+      "step4": {
+        "auroc_spread": 0.08762852205475147,
+        "n_domains_used": 4,
+        "pearson_ratio_vs_auroc": 0.08878014876725124,
+        "per_domain": {
+          "ag_news": {
+            "auroc": 0.8293867638129933,
+            "ci_high": 0.8918507134183363,
+            "ci_low": 0.7608435792349726,
+            "hs_word_ratio": 0.735300392558457,
+            "mean_words_human": 62.77777777777778,
+            "mean_words_synthetic": 85.37704918032787,
+            "n": 169,
+            "n_human": 108,
+            "n_synthetic": 61,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.20719489981785064
+          },
+          "amazon_reviews": {
+            "auroc": 0.7417582417582418,
+            "ci_high": 0.7944457945900253,
+            "ci_low": 0.6871935756551142,
+            "hs_word_ratio": 1.1090160786900742,
+            "mean_words_human": 123.77472527472527,
+            "mean_words_synthetic": 111.6076923076923,
+            "n": 312,
+            "n_human": 182,
+            "n_synthetic": 130,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.6100380388841927
+          },
+          "dbpedia": {
+            "auroc": 0.7729038112522686,
+            "ci_high": 0.8232146098003629,
+            "ci_low": 0.7218448275862069,
+            "hs_word_ratio": 1.0395561891938274,
+            "mean_words_human": 85.75263157894737,
+            "mean_words_synthetic": 82.48965517241379,
+            "n": 335,
+            "n_human": 190,
+            "n_synthetic": 145,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.5801996370235935
+          },
+          "imdb": {
+            "auroc": 0.8199021464646464,
+            "ci_high": 0.8616161616161616,
+            "ci_low": 0.7778701073232324,
+            "hs_word_ratio": 1.71756235635393,
+            "mean_words_human": 235.93939393939394,
+            "mean_words_synthetic": 137.36875,
+            "n": 358,
+            "n_human": 198,
+            "n_synthetic": 160,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.7697758838383838
+          }
+        },
+        "spearman_ratio_vs_auroc": -0.39999999999999997
+      }
+    },
+    "SynDet-Lite 19 features, ported extractors (OOD)": {
+      "auroc": 0.8548828622358033,
+      "detector": "SynDet-Lite 19 features, ported extractors (OOD)",
+      "n": 1074,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": -0.7928269605113459,
+        "spearman": -0.3724990852576098
+      },
+      "setting": "ood_domain_shift",
+      "short_name": "SynDet-Lite 19 features, ported extractors (OOD)",
+      "step4": {
+        "auroc_spread": 0.10998242349048803,
+        "n_domains_used": 4,
+        "pearson_ratio_vs_auroc": -0.21353957245545485,
+        "per_domain": {
+          "ag_news": {
+            "auroc": 0.9311965811965812,
+            "ci_high": 0.9794871794871793,
+            "ci_low": 0.8713675213675214,
+            "hs_word_ratio": 0.8850640657869574,
+            "mean_words_human": 79.11111111111111,
+            "mean_words_synthetic": 89.38461538461539,
+            "n": 97,
+            "n_human": 45,
+            "n_synthetic": 52,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.37606837606837606
+          },
+          "amazon_reviews": {
+            "auroc": 0.8212141577060932,
+            "ci_high": 0.8692652329749103,
+            "ci_low": 0.7706081989247312,
+            "hs_word_ratio": 1.0888747255860067,
+            "mean_words_human": 124.0,
+            "mean_words_synthetic": 113.87903225806451,
+            "n": 304,
+            "n_human": 180,
+            "n_synthetic": 124,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.5934587813620071
+          },
+          "dbpedia": {
+            "auroc": 0.8685842513259893,
+            "ci_high": 0.9062892696858424,
+            "ci_low": 0.8248031415748673,
+            "hs_word_ratio": 1.011807324035874,
+            "mean_words_human": 85.75263157894737,
+            "mean_words_synthetic": 84.75193798449612,
+            "n": 319,
+            "n_human": 190,
+            "n_synthetic": 129,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.5281313749490004
+          },
+          "imdb": {
+            "auroc": 0.8751657020918878,
+            "ci_high": 0.9112548094021791,
+            "ci_low": 0.8356825309580005,
+            "hs_word_ratio": 1.7056815270334784,
+            "mean_words_human": 236.34010152284264,
+            "mean_words_synthetic": 138.56050955414014,
+            "n": 354,
+            "n_human": 197,
+            "n_synthetic": 157,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.7655274984642245
+          }
+        },
+        "spearman_ratio_vs_auroc": -0.39999999999999997
+      }
+    },
+    "SynDet-Lite, 19 features (OOD)": {
+      "auroc": 0.565766607952924,
+      "detector": "SynDet-Lite 19 features (OOD)",
+      "n": 1428,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": -0.7972943894625609,
+        "spearman": -0.42068691960516064
+      },
+      "setting": "ood_domain_shift",
+      "short_name": "SynDet-Lite, 19 features (OOD)",
+      "step4": {
+        "auroc_spread": 0.40016541941645967,
+        "n_domains_used": 4,
+        "pearson_ratio_vs_auroc": 0.9595100016396139,
+        "per_domain": {
+          "ag_news": {
+            "auroc": 0.34534478466517304,
+            "ci_high": 0.414116567089868,
+            "ci_low": 0.27669591735125715,
+            "hs_word_ratio": 0.7948074561274917,
+            "mean_words_human": 60.73717948717949,
+            "mean_words_synthetic": 76.41747572815534,
+            "n": 259,
+            "n_human": 156,
+            "n_synthetic": 103,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.2394822006472492
+          },
+          "amazon_reviews": {
+            "auroc": 0.5884132705411876,
+            "ci_high": 0.641533584151122,
+            "ci_low": 0.5335282433107947,
+            "hs_word_ratio": 1.2162510974215788,
+            "mean_words_human": 121.66331658291458,
+            "mean_words_synthetic": 100.03141361256544,
+            "n": 390,
+            "n_human": 199,
+            "n_synthetic": 191,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.6992422847220395
+          },
+          "dbpedia": {
+            "auroc": 0.5343852459016394,
+            "ci_high": 0.5921372950819672,
+            "ci_low": 0.477583674863388,
+            "hs_word_ratio": 1.069969255995081,
+            "mean_words_human": 85.58,
+            "mean_words_synthetic": 79.98360655737704,
+            "n": 383,
+            "n_human": 200,
+            "n_synthetic": 183,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.6283879781420765
+          },
+          "imdb": {
+            "auroc": 0.7455102040816327,
+            "ci_high": 0.7967142857142857,
+            "ci_low": 0.6957895408163266,
+            "hs_word_ratio": 1.8404170168487612,
+            "mean_words_human": 234.625,
+            "mean_words_synthetic": 127.48469387755102,
+            "n": 396,
+            "n_human": 200,
+            "n_synthetic": 196,
+            "resamples_used": 2000,
+            "resampling_unit": "rows of this domain, stratified by class",
+            "word_count_alone_auroc": 0.8037755102040816
+          }
+        },
+        "spearman_ratio_vs_auroc": 1.0
+      }
+    },
+    "SynDet-Lite, 19 features (in-domain)": {
+      "auroc": 0.9868838594895412,
+      "detector": "SynDet-Lite 19 features (in-domain, out-of-fold)",
+      "n": 9462,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": -0.6431852857082834,
+        "spearman": -0.9063559713857727
+      },
+      "setting": "in_domain_out_of_fold",
+      "short_name": "SynDet-Lite, 19 features (in-domain)"
+    },
+    "SynDet-Lite, residualized features (in-domain)": {
+      "auroc": 0.8975680812390534,
+      "detector": "SynDet-Lite on residualized features (in-domain, out-of-fold)",
+      "n": 9462,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": -0.47609776419019517,
+        "spearman": -0.5987833754921996
+      },
+      "setting": "in_domain_out_of_fold",
+      "short_name": "SynDet-Lite, residualized features (in-domain)"
+    },
+    "Word count alone (positive control)": {
+      "auroc": 0.9418293562010791,
+      "detector": "log word count alone (in-domain, out-of-fold)",
+      "n": 9462,
+      "score_to_word_count": {
+        "note": "positive means the detector calls longer documents more synthetic",
+        "pearson": -0.804130597201994,
+        "spearman": -0.9999499018691855
+      },
+      "setting": "in_domain_out_of_fold",
+      "short_name": "Word count alone (positive control)"
+    }
+  },
+  "min_per_class_for_a_domain_cell": 20,
+  "note": "Step 4 needs a per-document score and a domain label and no retraining, so it applies to every out-of-domain detector whose scores were retained; four domains carry no inferential weight and the correlation is reported as descriptive"
+}

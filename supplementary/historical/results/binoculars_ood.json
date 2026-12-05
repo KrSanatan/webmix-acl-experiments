@@ -1,0 +1,12 @@
+{
+  "method": "Binoculars (gpt2 / gpt2-medium) \u2014 OOD",
+  "n_docs": 1478,
+  "auroc_overall": 0.37826143067846607,
+  "per_domain": {
+    "dbpedia": 0.3874193548387097,
+    "imdb": 0.3695408163265306,
+    "ag_news": 0.3218932038834952,
+    "amazon_reviews": 0.4287823834196891
+  },
+  "note": "Same scorer pair as in-domain Binoculars baseline; OOD ood_v2 set."
+}

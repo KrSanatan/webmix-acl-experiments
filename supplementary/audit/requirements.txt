@@ -1,0 +1,16 @@
+# Extra packages the audit runners need. The audited webmix package needs none of them,
+# which is why they are not in the top-level requirements.txt.
+#
+# pandas is used by the imported runners (stratified_oof.py, contamination_robustness.py,
+# r1_corrected_scale.py, r1_bootstrap_ci.py). The scripts written for the audit use numpy only.
+pandas==2.2.3
+
+# matplotlib is needed only by the two figure scripts, make_length_confound_figure.py and
+# make_ood_domain_figure.py. The figures in the paper were drawn with this version.
+matplotlib==3.6.2
+
+# torch and transformers are needed only by the scripts that score text with a language model:
+# binoculars_scale_ladder.py, binoculars_independent_verifier.py, detectgpt_configurable_scorer.py
+# and detectgpt_perturbation_budget.py. The results here were produced with the CPU builds.
+# Install them separately if you want those runs:
+#   pip install torch==2.0.1 transformers==4.35.2

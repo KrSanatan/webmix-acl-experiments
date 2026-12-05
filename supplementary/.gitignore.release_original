@@ -1,0 +1,30 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+featenv/
+build/
+dist/
+*.egg-info/
+.DS_Store
+
+# Data and result files are shipped in the supplementary archive rather than tracked. These rules
+# name file types instead of directories on purpose, so that unpacking cannot shadow a README this
+# repository does track.
+*.jsonl
+*.csv
+*.npy
+*.pkl
+*.pt
+*.safetensors
+data/**/*.json
+!data/croissant.json
+derived/**/*.json
+results/**/*.json
+historical/experiments/**/*.json
+historical/results/**/*.json
+audit/results/**/*.json
+audit/results/figures/
+audit/logs/
+experiments/results/

@@ -1,0 +1,347 @@
+#!/usr/bin/env python3
+"""
+=======================================================================
+CRITICAL EXPERIMENT: Document Length Confound Analysis
+=======================================================================
+The question: "Is SynDet-Lite just a document length detector?"
+
+Human docs average 439 words. Gen-1 synthetic averages 176 words.
+If word count alone achieves high AUROC, our entire result is confounded.
+
+This script runs 4 experiments:
+  1. Word-count-only baseline AUROC
+  2. Pearson correlation of each feature with document length
+  3. SynDet-Lite AUROC after residualizing out length
+  4. SynDet-Lite AUROC on length-matched subsets
+
+RUN THIS IMMEDIATELY. Takes < 2 minutes.
+=======================================================================
+"""
+
+import os
+import json
+import numpy as np
+import pandas as pd
+from sklearn.metrics import roc_auc_score, f1_score
+from sklearn.model_selection import GroupKFold
+from sklearn.linear_model import LogisticRegression
+from sklearn.preprocessing import StandardScaler
+from xgboost import XGBClassifier
+from scipy import stats
+
+RESULTS_DIR = "experiments/results"
+OUTPUT_PATH = os.path.join(RESULTS_DIR, "length_confound_analysis.json")
+
+print("=" * 70)
+print("CRITICAL: Document Length Confound Analysis")
+print("=" * 70)
+
+# ── Load all signal files and merge ───────────────────────
+signal_files = {
+    "s1": os.path.join(RESULTS_DIR, "signal1_perplexity.jsonl"),
+    "s2": os.path.join(RESULTS_DIR, "signal2_lexical.jsonl"),
+    "s3": os.path.join(RESULTS_DIR, "signal3_burstiness.jsonl"),
+    "s4": os.path.join(RESULTS_DIR, "signal4_syntactic.jsonl"),
+    "s5": os.path.join(RESULTS_DIR, "signal5_similarity.jsonl"),
+}
+
+S1_FEATURES = ["ppl_mean", "ppl_variance", "ppl_skewness", "ppl_kurtosis"]
+S2_FEATURES = ["lex_ttr", "lex_hapax_ratio", "lex_yules_k", "lex_bigram_entropy"]
+S3_FEATURES = ["burst_mean_burstiness", "burst_vocab_concentration", "burst_topic_coherence"]
+S4_FEATURES = ["syn_depth_mean", "syn_depth_var", "syn_dep_dist_mean", "syn_sent_len_var"]
+S5_FEATURES = ["sim_compression_ratio", "sim_trigram_repetition", "sim_para_sim_mean", "sim_para_sim_max"]
+ALL_FEATURES = S1_FEATURES + S2_FEATURES + S3_FEATURES + S4_FEATURES + S5_FEATURES
+
+# Load and merge
+signal_data = {}
+for sig_name, path in signal_files.items():
+    sig_docs = {}
+    with open(path) as f:
+        for line in f:
+            doc = json.loads(line)
+            sig_docs[doc["id"]] = doc
+    signal_data[sig_name] = sig_docs
+
+common_ids = set(signal_data["s1"].keys())
+for sig_name in ["s2", "s3", "s4", "s5"]:
+    common_ids &= set(signal_data[sig_name].keys())
+
+rows = []
+for doc_id in common_ids:
+    row = {"id": doc_id}
+    row["is_synthetic"] = int(signal_data["s1"][doc_id]["is_synthetic"])
+    row["generation"] = signal_data["s1"][doc_id]["generation"]
+    row["model"] = signal_data["s1"][doc_id].get("model", "human")
+
+    for sig_name, features in [
+        ("s1", S1_FEATURES), ("s2", S2_FEATURES),
+        ("s3", S3_FEATURES), ("s4", S4_FEATURES), ("s5", S5_FEATURES)
+    ]:
+        for feat in features:
+            val = signal_data[sig_name][doc_id].get(feat, 0.0)
+            row[feat] = float(val) if val is not None and not np.isnan(float(val)) else 0.0
+    rows.append(row)
+
+df = pd.DataFrame(rows)
+
+# We need word count — estimate from text or use a proxy
+# Load the benchmark to get actual text lengths
+BENCHMARK_PATH = "data/benchmark/webmix_collapse_v5_train.jsonl"
+text_lengths = {}
+if os.path.exists(BENCHMARK_PATH):
+    with open(BENCHMARK_PATH) as f:
+        for line in f:
+            doc = json.loads(line)
+            text_lengths[doc["id"]] = len(doc["text"].split())
+
+df["word_count"] = df["id"].map(text_lengths)
+df = df.dropna(subset=["word_count"])
+
+print(f"\nDocuments with length info: {len(df)}")
+print(f"Human: {(df['is_synthetic']==0).sum()}, Synthetic: {(df['is_synthetic']==1).sum()}")
+
+# ── Group IDs for fair CV ─────────────────────────────────
+def extract_group_id(doc_id):
+    if doc_id.startswith("syn_"):
+        parts = doc_id.split("_")
+        if len(parts) >= 3:
+            return f"{parts[1]}_{parts[2]}"
+    elif doc_id.startswith("c4_"):
+        parts = doc_id.split("_")
+        if len(parts) >= 2:
+            return f"{parts[0]}_{parts[1]}"
+    return doc_id
+
+df['group_id'] = df['id'].apply(extract_group_id)
+
+X_all = df[ALL_FEATURES].values
+y = df["is_synthetic"].values
+groups = df["group_id"].values
+
+# ═══════════════════════════════════════════════════════════
+# EXPERIMENT 1: Word-count-only AUROC
+# ═══════════════════════════════════════════════════════════
+print("\n" + "=" * 70)
+print("EXPERIMENT 1: Word-Count-Only Baseline")
+print("=" * 70)
+
+X_length = df[["word_count"]].values
+scaler_len = StandardScaler()
+X_length_scaled = scaler_len.fit_transform(X_length)
+
+# Simple logistic regression on word count alone
+cv = GroupKFold(n_splits=5)
+length_aurocs = []
+for train_idx, test_idx in cv.split(X_length_scaled, y, groups):
+    lr = LogisticRegression(random_state=42)
+    lr.fit(X_length_scaled[train_idx], y[train_idx])
+    probs = lr.predict_proba(X_length_scaled[test_idx])[:, 1]
+    length_aurocs.append(roc_auc_score(y[test_idx], probs))
+
+length_auroc_mean = np.mean(length_aurocs)
+length_auroc_std = np.std(length_aurocs)
+
+print(f"\n  Word-count-only AUROC: {length_auroc_mean:.4f} ± {length_auroc_std:.4f}")
+print(f"\n  Compare with SynDet-Lite: 0.981 ± 0.002")
+
+if length_auroc_mean > 0.90:
+    print("\n  ⚠️  WARNING: Length alone explains >90% of detection!")
+    print("  This is a CRITICAL confound that must be addressed.")
+elif length_auroc_mean > 0.80:
+    print("\n  ⚠️  CAUTION: Length contributes substantially.")
+    print("  Need to show SynDet-Lite works beyond length.")
+else:
+    print("\n  ✅ Length alone is NOT sufficient for detection.")
+    print("  SynDet-Lite captures signals beyond document length.")
+
+# Also try XGBoost on word count alone
+length_aurocs_xgb = []
+for train_idx, test_idx in cv.split(X_length_scaled, y, groups):
+    xgb = XGBClassifier(n_estimators=50, max_depth=3, random_state=42, use_label_encoder=False, eval_metric="logloss")
+    xgb.fit(X_length_scaled[train_idx], y[train_idx])
+    probs = xgb.predict_proba(X_length_scaled[test_idx])[:, 1]
+    length_aurocs_xgb.append(roc_auc_score(y[test_idx], probs))
+
+print(f"  Word-count XGBoost AUROC: {np.mean(length_aurocs_xgb):.4f} ± {np.std(length_aurocs_xgb):.4f}")
+
+
+# ═══════════════════════════════════════════════════════════
+# EXPERIMENT 2: Feature correlation with document length
+# ═══════════════════════════════════════════════════════════
+print("\n" + "=" * 70)
+print("EXPERIMENT 2: Feature Correlation with Document Length")
+print("=" * 70)
+
+print(f"\n  {'Feature':<30} {'Pearson r':>10} {'p-value':>12} {'Correlated?':>12}")
+print("  " + "-" * 66)
+
+correlations = {}
+for feat in ALL_FEATURES:
+    r, p = stats.pearsonr(df[feat].values, df["word_count"].values)
+    correlated = "YES" if abs(r) > 0.3 else "no"
+    print(f"  {feat:<30} {r:>10.4f} {p:>12.2e} {correlated:>12}")
+    correlations[feat] = {"pearson_r": float(r), "p_value": float(p)}
+
+
+# ═══════════════════════════════════════════════════════════
+# EXPERIMENT 3: SynDet-Lite after residualizing out length
+# ═══════════════════════════════════════════════════════════
+print("\n" + "=" * 70)
+print("EXPERIMENT 3: SynDet-Lite After Removing Length Effect")
+print("=" * 70)
+
+# Residualize: for each feature, regress out word_count
+X_residualized = np.zeros_like(X_all)
+for i, feat in enumerate(ALL_FEATURES):
+    slope, intercept, _, _, _ = stats.linregress(df["word_count"].values, X_all[:, i])
+    X_residualized[:, i] = X_all[:, i] - (slope * df["word_count"].values + intercept)
+
+scaler_res = StandardScaler()
+X_res_scaled = scaler_res.fit_transform(X_residualized)
+
+residual_aurocs = []
+for train_idx, test_idx in cv.split(X_res_scaled, y, groups):
+    clf = XGBClassifier(n_estimators=200, max_depth=6, learning_rate=0.1,
+                        subsample=0.8, colsample_bytree=0.8,
+                        use_label_encoder=False, eval_metric="logloss",
+                        random_state=42, n_jobs=-1)
+    clf.fit(X_res_scaled[train_idx], y[train_idx])
+    probs = clf.predict_proba(X_res_scaled[test_idx])[:, 1]
+    residual_aurocs.append(roc_auc_score(y[test_idx], probs))
+
+res_auroc_mean = np.mean(residual_aurocs)
+res_auroc_std = np.std(residual_aurocs)
+print(f"\n  SynDet-Lite (original):       0.981 ± 0.002")
+print(f"  SynDet-Lite (length removed): {res_auroc_mean:.4f} ± {res_auroc_std:.4f}")
+print(f"  Drop: {0.981 - res_auroc_mean:.4f}")
+
+if res_auroc_mean > 0.95:
+    print("\n  ✅ EXCELLENT: SynDet-Lite retains strong performance without length!")
+elif res_auroc_mean > 0.90:
+    print("\n  ✅ GOOD: Moderate drop but still strong without length.")
+else:
+    print("\n  ⚠️  Significant drop — length was carrying substantial signal.")
+
+
+# ═══════════════════════════════════════════════════════════
+# EXPERIMENT 4: Performance on length-matched subset
+# ═══════════════════════════════════════════════════════════
+print("\n" + "=" * 70)
+print("EXPERIMENT 4: Length-Matched Subset Analysis")
+print("=" * 70)
+
+# Find the overlapping length range
+human_lengths = df[df["is_synthetic"] == 0]["word_count"]
+synth_lengths = df[df["is_synthetic"] == 1]["word_count"]
+
+# Use the overlap range
+low = max(human_lengths.quantile(0.1), synth_lengths.quantile(0.1))
+high = min(human_lengths.quantile(0.9), synth_lengths.quantile(0.9))
+
+print(f"  Human length range (10-90%): {human_lengths.quantile(0.1):.0f} - {human_lengths.quantile(0.9):.0f}")
+print(f"  Synth length range (10-90%): {synth_lengths.quantile(0.1):.0f} - {synth_lengths.quantile(0.9):.0f}")
+print(f"  Overlap range: {low:.0f} - {high:.0f}")
+
+df_matched = df[(df["word_count"] >= low) & (df["word_count"] <= high)]
+print(f"  Length-matched docs: {len(df_matched)} (Human: {(df_matched['is_synthetic']==0).sum()}, Synth: {(df_matched['is_synthetic']==1).sum()})")
+
+if len(df_matched) > 100 and df_matched["is_synthetic"].nunique() == 2:
+    X_matched = df_matched[ALL_FEATURES].values
+    y_matched = df_matched["is_synthetic"].values
+    groups_matched = df_matched["group_id"].values
+
+    scaler_m = StandardScaler()
+    X_m_scaled = scaler_m.fit_transform(X_matched)
+
+    n_splits = min(5, df_matched["group_id"].nunique())
+    if n_splits >= 2:
+        cv_m = GroupKFold(n_splits=n_splits)
+        matched_aurocs = []
+        for train_idx, test_idx in cv_m.split(X_m_scaled, y_matched, groups_matched):
+            clf = XGBClassifier(n_estimators=200, max_depth=6, learning_rate=0.1,
+                                subsample=0.8, colsample_bytree=0.8,
+                                use_label_encoder=False, eval_metric="logloss",
+                                random_state=42, n_jobs=-1)
+            clf.fit(X_m_scaled[train_idx], y_matched[train_idx])
+            probs = clf.predict_proba(X_m_scaled[test_idx])[:, 1]
+            matched_aurocs.append(roc_auc_score(y_matched[test_idx], probs))
+
+        m_auroc_mean = np.mean(matched_aurocs)
+        m_auroc_std = np.std(matched_aurocs)
+        print(f"\n  SynDet-Lite on length-matched subset: {m_auroc_mean:.4f} ± {m_auroc_std:.4f}")
+    else:
+        print("\n  ⚠️  Not enough groups for CV on matched subset")
+        m_auroc_mean = None
+        m_auroc_std = None
+else:
+    print("\n  ⚠️  Not enough length-matched documents for reliable evaluation")
+    m_auroc_mean = None
+    m_auroc_std = None
+
+
+# ═══════════════════════════════════════════════════════════
+# EXPERIMENT 5: SynDet-Lite with word_count as additional feature
+# ═══════════════════════════════════════════════════════════
+print("\n" + "=" * 70)
+print("EXPERIMENT 5: SynDet-Lite WITH word count as 20th feature")
+print("=" * 70)
+
+X_with_length = np.column_stack([X_all, df["word_count"].values])
+scaler_wl = StandardScaler()
+X_wl_scaled = scaler_wl.fit_transform(X_with_length)
+
+wl_aurocs = []
+for train_idx, test_idx in cv.split(X_wl_scaled, y, groups):
+    clf = XGBClassifier(n_estimators=200, max_depth=6, learning_rate=0.1,
+                        subsample=0.8, colsample_bytree=0.8,
+                        use_label_encoder=False, eval_metric="logloss",
+                        random_state=42, n_jobs=-1)
+    clf.fit(X_wl_scaled[train_idx], y[train_idx])
+    probs = clf.predict_proba(X_wl_scaled[test_idx])[:, 1]
+    wl_aurocs.append(roc_auc_score(y[test_idx], probs))
+
+wl_auroc_mean = np.mean(wl_aurocs)
+print(f"  SynDet-Lite (19 features):          0.981")
+print(f"  SynDet-Lite + word_count (20 feat): {wl_auroc_mean:.4f}")
+print(f"  If adding length doesn't help much, SynDet-Lite already captures it implicitly.")
+
+
+# ═══════════════════════════════════════════════════════════
+# Save all results
+# ═══════════════════════════════════════════════════════════
+results = {
+    "word_count_only_auroc": {
+        "logistic_regression": {"mean": float(length_auroc_mean), "std": float(length_auroc_std)},
+        "xgboost": {"mean": float(np.mean(length_aurocs_xgb)), "std": float(np.std(length_aurocs_xgb))},
+    },
+    "feature_correlations_with_length": correlations,
+    "syndet_lite_length_residualized": {
+        "auroc_mean": float(res_auroc_mean),
+        "auroc_std": float(res_auroc_std),
+    },
+    "length_matched_subset": {
+        "n_docs": int(len(df_matched)) if df_matched is not None else 0,
+        "auroc_mean": float(m_auroc_mean) if m_auroc_mean is not None else None,
+        "auroc_std": float(m_auroc_std) if m_auroc_std is not None else None,
+    },
+    "syndet_lite_with_length_feature": {
+        "auroc_mean": float(wl_auroc_mean),
+    },
+    "human_avg_words": float(human_lengths.mean()),
+    "synth_avg_words": float(synth_lengths.mean()),
+}
+
+with open(OUTPUT_PATH, "w") as f:
+    json.dump(results, f, indent=2)
+
+print("\n" + "=" * 70)
+print("SUMMARY")
+print("=" * 70)
+print(f"  Word-count-only AUROC:        {length_auroc_mean:.4f}")
+print(f"  SynDet-Lite (original):       0.981")
+print(f"  SynDet-Lite (length removed): {res_auroc_mean:.4f}")
+if m_auroc_mean:
+    print(f"  SynDet-Lite (length-matched): {m_auroc_mean:.4f}")
+print(f"  SynDet-Lite + length feature: {wl_auroc_mean:.4f}")
+print(f"\n  Saved to: {OUTPUT_PATH}")
+print("=" * 70)

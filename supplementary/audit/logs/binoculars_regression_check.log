@@ -1,0 +1,39 @@
+=== CANONICAL 500 (expect canonical 0.7743, crude 0.6068) ===
+<local-host-path> FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+{
+  "bench": "data/ood_v2/ood_large_benchmark.jsonl",
+  "subset": 500,
+  "n_kept": 500,
+  "n_synth": 227,
+  "observer": "gpt2",
+  "performer": "gpt2-medium",
+  "max_len": 512,
+  "auroc_canonical_ppl_over_xppl": 0.7743,
+  "orient_canonical": "-score",
+  "auroc_logratio_variant": 0.7847,
+  "orient_logratio": "-score",
+  "auroc_crude_ppl_ratio": 0.6068,
+  "orient_crude": "+score"
+}
+canonical 0.7743 crude 0.6068 n 500 n_synth 227
+=== CANONICAL FULL 1478 (expect canonical 0.7219, crude 0.6232) ===
+<local-host-path> FutureWarning: `resume_download` is deprecated and will be removed in version 1.0.0. Downloads always resume when possible. If you want to force a new download, use `force_download=True`.
+  warnings.warn(
+{
+  "bench": "data/ood_v2/ood_large_benchmark.jsonl",
+  "subset": 0,
+  "n_kept": 1478,
+  "n_synth": 678,
+  "observer": "gpt2",
+  "performer": "gpt2-medium",
+  "max_len": 512,
+  "auroc_canonical_ppl_over_xppl": 0.7219,
+  "orient_canonical": "-score",
+  "auroc_logratio_variant": 0.7289,
+  "orient_logratio": "-score",
+  "auroc_crude_ppl_ratio": 0.6232,
+  "orient_crude": "+score"
+}
+canonical 0.7219 crude 0.6232 n 1478 n_synth 678
+=== DONE_MARKER ===

@@ -1,0 +1,376 @@
+{
+  "analysis": "every_out_of_domain_detector_on_the_row_set_syndet_lite_actually_covers",
+  "detectors": [
+    {
+      "detector": "RoBERTa-base, fine-tuned (OOD)",
+      "moved_by_the_restriction": 0.022720787765360906,
+      "own_rows": {
+        "auroc": 0.9474907817109145,
+        "n": 1478
+      },
+      "shared_rows": {
+        "auroc": 0.9702115694762754,
+        "ci_high": 0.9786145329343859,
+        "ci_low": 0.960638687293099,
+        "covers_the_whole_reference_set": true,
+        "n": 1074,
+        "n_human": 612,
+        "n_synthetic": 462,
+        "resamples_used": 2000,
+        "spearman_score_to_word_count": 0.04532132281085178,
+        "step3_matched": {
+          "auroc": 0.9669933644691265,
+          "n": 802
+        }
+      },
+      "source": "historical/results/ood_eval_v2/roberta_ood_v2_predictions.csv"
+    },
+    {
+      "detector": "SynDet-Lite, 19 features, ported extractors",
+      "moved_by_the_restriction": 0.0,
+      "own_rows": {
+        "auroc": 0.8548828622358033,
+        "n": 1074
+      },
+      "shared_rows": {
+        "auroc": 0.8548828622358033,
+        "ci_high": 0.8785514458308576,
+        "ci_low": 0.8303565239227005,
+        "covers_the_whole_reference_set": true,
+        "n": 1074,
+        "n_human": 612,
+        "n_synthetic": 462,
+        "resamples_used": 2000,
+        "spearman_score_to_word_count": -0.3724990852576098,
+        "step3_matched": {
+          "auroc": 0.827930174563591,
+          "n": 802
+        }
+      },
+      "source": "results/scores/syndet_recomputed_full19_ood.csv"
+    },
+    {
+      "detector": "Binoculars, Falcon-7B pair",
+      "moved_by_the_restriction": 0.002954287239165021,
+      "own_rows": {
+        "auroc": 0.8486393805309734,
+        "n": 1478
+      },
+      "shared_rows": {
+        "auroc": 0.8515936677701385,
+        "ci_high": 0.8740315444359562,
+        "ci_low": 0.8287765611295023,
+        "covers_the_whole_reference_set": true,
+        "n": 1074,
+        "n_human": 612,
+        "n_synthetic": 462,
+        "resamples_used": 2000,
+        "spearman_score_to_word_count": -0.013270421871271188,
+        "step3_matched": {
+          "auroc": 0.8558031355526395,
+          "n": 802
+        }
+      },
+      "source": "experiments/results/scores/binoculars_falcon7b_accel.jsonl"
+    },
+    {
+      "detector": "Fast-DetectGPT, Falcon-7B pair",
+      "moved_by_the_restriction": 0.004910947305533431,
+      "own_rows": {
+        "auroc": 0.8427286135693215,
+        "n": 1478
+      },
+      "shared_rows": {
+        "auroc": 0.8476395608748549,
+        "ci_high": 0.8704000792236086,
+        "ci_low": 0.8243853096794274,
+        "covers_the_whole_reference_set": true,
+        "n": 1074,
+        "n_human": 612,
+        "n_synthetic": 462,
+        "resamples_used": 2000,
+        "spearman_score_to_word_count": 0.0844384554560186,
+        "step3_matched": {
+          "auroc": 0.8552372186740131,
+          "n": 802
+        }
+      },
+      "source": "experiments/results/scores/fast_detectgpt_falcon7b_cpu.jsonl"
+    },
+    {
+      "detector": "LLM judge, Qwen2.5-32B",
+      "moved_by_the_restriction": 9.026688800917171e-05,
+      "own_rows": {
+        "auroc": 0.81652,
+        "n": 500
+      },
+      "shared_rows": {
+        "auroc": 0.8166102668880092,
+        "ci_high": 0.8594540128974587,
+        "ci_low": 0.771835094496233,
+        "covers_the_whole_reference_set": false,
+        "n": 355,
+        "n_human": 191,
+        "n_synthetic": 164,
+        "resamples_used": 2000,
+        "spearman_score_to_word_count": -0.22625890048910682,
+        "step3_matched": {
+          "auroc": 0.8355357655846022,
+          "n": 236
+        }
+      },
+      "source": "experiments/results/scores/llm_judge_qwen32b_accel.jsonl"
+    },
+    {
+      "detector": "Binoculars, GPT-2-large / GPT-2-XL",
+      "moved_by_the_restriction": -0.00737918415332528,
+      "own_rows": {
+        "auroc": 0.7871552359882007,
+        "n": 1478
+      },
+      "shared_rows": {
+        "auroc": 0.7797760518348754,
+        "ci_high": 0.8069664608267549,
+        "ci_low": 0.7517109116373822,
+        "covers_the_whole_reference_set": true,
+        "n": 1074,
+        "n_human": 612,
+        "n_synthetic": 462,
+        "resamples_used": 2000,
+        "spearman_score_to_word_count": 0.01788076397226052,
+        "step3_matched": {
+          "auroc": 0.7847028314500533,
+          "n": 802
+        }
+      },
+      "source": "experiments/results/scores/binoculars_gpt2_large_xl_accel.jsonl"
+    },
+    {
+      "detector": "SynDet-Lite, 15 features, ported extractors",
+      "moved_by_the_restriction": 0.0031808708418357146,
+      "own_rows": {
+        "auroc": 0.7759762465505757,
+        "n": 1174
+      },
+      "shared_rows": {
+        "auroc": 0.7791571173924114,
+        "ci_high": 0.8072289332399627,
+        "ci_low": 0.7500584008856068,
+        "covers_the_whole_reference_set": true,
+        "n": 1074,
+        "n_human": 612,
+        "n_synthetic": 462,
+        "resamples_used": 2000,
+        "spearman_score_to_word_count": -0.32044663607299917,
+        "step3_matched": {
+          "auroc": 0.7374176777507603,
+          "n": 802
+        }
+      },
+      "source": "results/scores/syndet_recomputed_verified15_ood.csv"
+    },
+    {
+      "detector": "Fast-DetectGPT, GPT-2 white-box",
+      "moved_by_the_restriction": -0.016172699548220204,
+      "own_rows": {
+        "auroc": 0.7677783923303836,
+        "n": 1478
+      },
+      "shared_rows": {
+        "auroc": 0.7516056927821634,
+        "ci_high": 0.779015116147469,
+        "ci_low": 0.7229538911524206,
+        "covers_the_whole_reference_set": true,
+        "n": 1074,
+        "n_human": 612,
+        "n_synthetic": 462,
+        "resamples_used": 2000,
+        "spearman_score_to_word_count": 0.3158825470603924,
+        "step3_matched": {
+          "auroc": 0.7728310147324955,
+          "n": 802
+        }
+      },
+      "source": "experiments/results/scores/fast_detectgpt_gpt2_cpu.jsonl"
+    },
+    {
+      "detector": "Binoculars, GPT-2 / GPT-2-medium",
+      "moved_by_the_restriction": 0.0020560071038338013,
+      "own_rows": {
+        "auroc": 0.7219487463126844,
+        "n": 1478
+      },
+      "shared_rows": {
+        "auroc": 0.7240047534165182,
+        "ci_high": 0.7538114867158985,
+        "ci_low": 0.6942866161616161,
+        "covers_the_whole_reference_set": true,
+        "n": 1074,
+        "n_human": 612,
+        "n_synthetic": 462,
+        "resamples_used": 2000,
+        "spearman_score_to_word_count": -0.03555108278565184,
+        "step3_matched": {
+          "auroc": 0.7361272628901561,
+          "n": 802
+        }
+      },
+      "source": "experiments/results/scores/binoculars_gpt2_pair_cpu.jsonl"
+    },
+    {
+      "detector": "DetectGPT, 100 perturbations",
+      "moved_by_the_restriction": 0.020639940748307883,
+      "own_rows": {
+        "auroc": 0.6483040000000001,
+        "n": 500
+      },
+      "shared_rows": {
+        "auroc": 0.668943940748308,
+        "ci_high": 0.7227110203039204,
+        "ci_low": 0.614698793257566,
+        "covers_the_whole_reference_set": false,
+        "n": 355,
+        "n_human": 191,
+        "n_synthetic": 164,
+        "resamples_used": 2000,
+        "spearman_score_to_word_count": 0.5759371238869015,
+        "step3_matched": {
+          "auroc": 0.7025998276357369,
+          "n": 236
+        }
+      },
+      "source": "experiments/results/scores/detectgpt_b100.jsonl"
+    },
+    {
+      "detector": "DetectGPT, 25 perturbations",
+      "moved_by_the_restriction": 0.01979083335461629,
+      "own_rows": {
+        "auroc": 0.642864,
+        "n": 500
+      },
+      "shared_rows": {
+        "auroc": 0.6626548333546163,
+        "ci_high": 0.7166397969607968,
+        "ci_low": 0.6073561805644234,
+        "covers_the_whole_reference_set": false,
+        "n": 355,
+        "n_human": 191,
+        "n_synthetic": 164,
+        "resamples_used": 2000,
+        "spearman_score_to_word_count": 0.5722008722270397,
+        "step3_matched": {
+          "auroc": 0.6966388968687158,
+          "n": 236
+        }
+      },
+      "source": "experiments/results/scores/detectgpt_b25.jsonl"
+    },
+    {
+      "detector": "SynDet-Lite, 19 features (OOD)",
+      "moved_by_the_restriction": 0.04446890121875535,
+      "own_rows": {
+        "auroc": 0.565766607952924,
+        "n": 1428
+      },
+      "shared_rows": {
+        "auroc": 0.6102355091716793,
+        "ci_high": 0.6434101359633274,
+        "ci_low": 0.5772306594115104,
+        "covers_the_whole_reference_set": false,
+        "n": 1073,
+        "n_human": 611,
+        "n_synthetic": 462,
+        "resamples_used": 2000,
+        "spearman_score_to_word_count": -0.491659875047053,
+        "step3_matched": {
+          "auroc": 0.541928125,
+          "n": 800
+        }
+      },
+      "source": "historical/results/ood_eval_v2/syndet_ood_v2_predictions.csv"
+    },
+    {
+      "detector": "Word count alone (shorter is synthetic)",
+      "moved_by_the_restriction": 0.0,
+      "own_rows": {
+        "auroc": 0.5769636137283196,
+        "n": 1074
+      },
+      "shared_rows": {
+        "auroc": 0.5769636137283196,
+        "ci_high": 0.6101366430410547,
+        "ci_low": 0.5437647217978101,
+        "covers_the_whole_reference_set": true,
+        "n": 1074,
+        "n_human": 612,
+        "n_synthetic": 462,
+        "resamples_used": 2000,
+        "spearman_score_to_word_count": -1.0,
+        "step3_matched": {
+          "auroc": 0.5252081765660661,
+          "n": 802
+        }
+      },
+      "source": "computed from the benchmark file"
+    }
+  ],
+  "paired_differences": {
+    "SynDet-Lite, 19 features, ported extractors minus Binoculars, Falcon-7B pair": {
+      "ci_high": 0.03506365298644714,
+      "ci_low": -0.02867797371473841,
+      "claim": "the feature ensemble against the strongest zero-shot rung",
+      "difference": 0.003289194465664891,
+      "interval_contains_zero": true,
+      "n": 1074,
+      "resamples_used": 2000,
+      "resampling_unit": "rows, stratified by class, the same resample scoring both detectors"
+    },
+    "SynDet-Lite, 19 features, ported extractors minus RoBERTa-base, fine-tuned (OOD)": {
+      "ci_high": -0.08884485612426786,
+      "ci_low": -0.1405801714625244,
+      "claim": "the feature ensemble against the fine-tuned transformer",
+      "difference": -0.11532870724047206,
+      "interval_contains_zero": false,
+      "n": 1074,
+      "resamples_used": 2000,
+      "resampling_unit": "rows, stratified by class, the same resample scoring both detectors"
+    },
+    "SynDet-Lite, 19 features, ported extractors minus SynDet-Lite, 15 features, ported extractors": {
+      "ci_high": 0.09120365949410073,
+      "ci_low": 0.06088294534985701,
+      "claim": "with and without the four spaCy features the port cannot reproduce",
+      "difference": 0.0757257448433919,
+      "interval_contains_zero": false,
+      "n": 1074,
+      "resamples_used": 2000,
+      "resampling_unit": "rows, stratified by class, the same resample scoring both detectors"
+    },
+    "SynDet-Lite, 19 features, ported extractors minus SynDet-Lite, 19 features (OOD)": {
+      "ci_high": 0.27430805010592246,
+      "ci_low": 0.21495822439971377,
+      "claim": "the same nineteen features under the training-time implementation against the shipped one",
+      "difference": 0.24443818592754762,
+      "interval_contains_zero": false,
+      "n": 1073,
+      "resamples_used": 2000,
+      "resampling_unit": "rows, stratified by class, the same resample scoring both detectors"
+    },
+    "SynDet-Lite, 19 features, ported extractors minus Word count alone (shorter is synthetic)": {
+      "ci_high": 0.3134429466230935,
+      "ci_low": 0.24287394250629543,
+      "claim": "the nineteen-feature ensemble against word count alone, out of domain",
+      "difference": 0.27791924850748373,
+      "interval_contains_zero": false,
+      "n": 1074,
+      "resamples_used": 2000,
+      "resampling_unit": "rows, stratified by class, the same resample scoring both detectors"
+    }
+  },
+  "reference_row_set": {
+    "n": 1074,
+    "source": "results/scores/syndet_recomputed_full19_ood.csv",
+    "why": "the documents where all five ported feature families scored, which is the row set the nineteen-feature recomputation is measured on"
+  },
+  "resamples": 2000,
+  "seed": 42
+}

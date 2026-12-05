@@ -1,0 +1,478 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "conformsTo": "dct:conformsTo",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "dct": "http://purl.org/dc/terms/",
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "sc": "https://schema.org/",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform",
+    "wd": "https://www.wikidata.org/wiki/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#"
+  },
+  "@type": "sc:Dataset",
+  "name": "WebMix-Collapse",
+  "description": "WebMix-Collapse is a 10,668-document benchmark (5,298 human, 5,370 synthetic) for evaluating synthetic text detection under controlled variation in contamination ratio (six levels), source model scale (ten model families spanning 1B-671B parameters) and recursive generation depth (five levels), with an out-of-domain set drawn from four held-out domains (AG News, Amazon Reviews, DBpedia, IMDb). The benchmark accompanies the Confound Attribution Protocol (CAP), a five-step diagnostic for the document-length confound in rewrite-based synthetic-text detection benchmarks.",
+  "conformsTo": "http://mlcommons.org/croissant/1.0",
+  "citeAs": "WebMix-Collapse: A Rewrite Benchmark for Sizing the Length Confound in Short-Form Synthetic-Text Detection. Under review; citation withheld to preserve double-blind anonymity.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "data/",
+  "version": "2.0.0",
+  "datePublished": "2026-04-09",
+  "keywords": [
+    "synthetic text detection",
+    "AI-generated text detection",
+    "benchmark",
+    "evaluation",
+    "distribution shift",
+    "out-of-distribution",
+    "contamination",
+    "document-length confound",
+    "model collapse",
+    "recursive generation"
+  ],
+  "creator": [
+    {
+      "@type": "Organization",
+      "name": "Anonymous Authors"
+    }
+  ],
+  "isAccessibleForFree": true,
+  "rai:dataCollection": "Seed documents (2,000) are drawn from the C4 corpus, which is built from a 2019 Common Crawl snapshot and so predates the generation models used. Synthetic documents are produced via a uniform rewrite prompt ('Rewrite the following text in your own words, preserving the meaning and approximate length.') by ten model families spanning 1B to 671B parameters: six local Ollama models (1B-4B), one Groq-hosted model (Llama-3.1-8B) and three SambaNova-hosted models (Llama-4-Maverick-17B, Llama-3.3-70B and DeepSeek-R1-671B). Shares are unequal: Llama-3.1-8B supplied 3,650 of the 4,214 generation-1 rewrites. Recursive generation depth is varied from 0 (original C4) to 5 using three of the local models. The out-of-domain set samples human documents from AG News, Amazon Reviews, DBpedia and IMDb and rewrites them with Qwen2.5-3B, Gemma2-2B and Llama-3.2-3B (ood_large_benchmark.jsonl); these three generators also contribute 103 in-domain documents, so the domains are held out and the generators are not. Separate out-of-domain files carry further rewrites by Llama-3.1-8B, a second Qwen2.5-3B run, GPT-4o-mini and GPT-4o. All generation prompts are released.",
+  "rai:dataCollectionType": [
+    "Web Scraping",
+    "Software Collection"
+  ],
+  "rai:dataCollectionRawData": "Source data are public-web text snapshots from the C4 corpus (Common Crawl-derived). Synthetic data are model outputs produced by the rewrite pipeline described above; raw API responses and provenance metadata (model identifier, depth, prompt) are recorded per document.",
+  "rai:dataCollectionTimeframe": "2025-01-01/2026-04-09",
+  "rai:dataPreprocessingProtocol": [
+    "Seed selection from C4 restricted to a pre-November 2022 snapshot.",
+    "Per-document provenance metadata (id, source_model, generation_depth, contamination_level, domain, word_count) attached at generation time.",
+    "Construction of controlled contamination splits at six ratios (0%, 5%, 10%, 20%, 40%, 60%) by stratified mixing of human and synthetic documents.",
+    "Construction of a 9,512-document training split (Generation-0 + Generation-1) with depths 2-5 held out for separate evaluation."
+  ],
+  "rai:dataUseCases": [
+    "Auditing and stress-testing synthetic text detectors under controlled contamination, scale and depth variation.",
+    "Confound analysis for rewrite-based detection benchmarks (e.g., document-length confound diagnosis via the Confound Attribution Protocol).",
+    "Out-of-domain evaluation across four held-out domains; the released files also support per-generator evaluation, including the commercial GPT-4o-mini and GPT-4o rewrites.",
+    "Methodological research on detector generalization, length residualization and length-matched evaluation."
+  ],
+  "rai:dataLimitations": [
+    "The benchmark covers English web text only; generalization to other languages, modalities, or stylistic registers (e.g., academic, conversational) is not established.",
+    "Synthetic documents are produced via a rewrite-of-seed protocol; detector behavior on free-form (prompt-only) generation may differ.",
+    "Generator coverage is uneven: one 8B model supplies 87% of the generation-1 rewrites, and performance on unseen model families may differ.",
+    "Controlled contamination ratios approximate but do not perfectly model the real-world contamination dynamics of evolving web corpora.",
+    "Not intended for high-stakes authorship attribution, content moderation, plagiarism enforcement, or any deployment without additional validation and human oversight."
+  ],
+  "rai:dataBiases": [
+    "Document-length confound: synthetic documents in this benchmark are systematically shorter than human documents (generation-1 rewrites average 193 words against 439 for the seed pool, a 2.3x gap; 194 against 422 words, 2.18x, over the 9,462 in-domain rows detectors are evaluated on). Length-dependent detectors can exploit this artifact to inflate in-domain AUROC; their decision thresholds then fail to transfer across domains, and their rankings invert where the length relationship is reversed. The Confound Attribution Protocol packaged with this benchmark is designed to measure this bias.",
+    "Possible equity implication of length sensitivity, not measured here: length-sensitive detectors may flag short-form writing as synthetic more often, and prior work reports that GPT detectors disproportionately flag non-native-English writing.",
+    "Inherited C4 sampling biases: any over- or under-representation of demographics, domains, or registers present in the C4 source corpus is inherited by both the human seed split and the synthetic rewrites derived from it."
+  ],
+  "rai:dataSocialImpact": "This benchmark is released to support transparent and rigorous evaluation of synthetic-text detectors. The accompanying Confound Attribution Protocol exposes a length-based shortcut common to rewrite-based detection benchmarks; we expect this to reduce overconfident deployment of detectors that exploit such shortcuts and to discourage downstream harms - in particular the false-positive flagging of short-form or non-native-English writing - that follow from such deployments.",
+  "rai:personalSensitiveInformation": "The dataset is derived from public web text (C4) and from model rewrites of C4 seeds. No personally identifiable information was deliberately collected, annotated, or added. Users should be aware that C4-derived corpora may contain incidental PII present in the underlying web pages; standard care should be exercised when redistributing individual records or using the dataset to train downstream models.",
+  "rai:dataReleaseMaintenancePlan": "Versioned releases (current version 2.0.0). The permanent public location is withheld during double-blind review and will be published with the paper; contributions extending the out-of-domain axis (additional generators or domains) will be accepted through that repository. License is CC BY 4.0; SHA-256 file hashes are published in this Croissant metadata file for integrity verification.",
+  "rai:hasSyntheticData": true,
+  "prov:wasDerivedFrom": [
+    {
+      "@id": "https://huggingface.co/datasets/allenai/c4",
+      "name": "C4 (Colossal Clean Crawled Corpus)",
+      "license": "https://opendatacommons.org/licenses/by/1-0/",
+      "description": "Source corpus for the 2,000 human seed documents (pre-November 2022 snapshot)."
+    }
+  ],
+  "prov:wasGeneratedBy": [
+    {
+      "@type": "prov:Activity",
+      "@id": "#activity-seed-selection",
+      "rdfs:label": "Seed corpus selection from C4",
+      "description": "Random sampling of 2,000 web documents (200-1,000 words) from a pre-November 2022 snapshot of the C4 corpus, chosen to minimize contamination by post-ChatGPT synthetic web text.",
+      "prov:type": {
+        "@id": "https://www.wikidata.org/wiki/Q4929239"
+      }
+    },
+    {
+      "@type": "prov:Activity",
+      "@id": "#activity-synthetic-generation",
+      "rdfs:label": "Synthetic document generation via LLM rewriting",
+      "description": "Seed documents from C4 were rewritten by ten generator model families spanning 1B-671B parameters using a uniform rewrite prompt: 'Rewrite the following text in your own words, preserving the meaning and approximate length.' Generators comprised six local Ollama models (Llama-3.2-1B, Llama-3.2-3B, Gemma-2-2B, Phi-3-Mini-3.8B, Qwen2.5-1.5B, Qwen2.5-3B), one Groq-hosted model (Llama-3.1-8B) and three SambaNova-hosted models (Llama-4-Maverick-17B, Llama-3.3-70B, DeepSeek-R1-671B), in unequal shares (Llama-3.1-8B supplied 3,650 of 4,214 generation-1 rewrites). Recursive rewrite depth was varied from 0 (original C4) to 5 using three of the local models. The out-of-domain set rewrites human documents from AG News, Amazon Reviews, DBpedia and IMDb with Qwen2.5-3B, Gemma2-2B and Llama-3.2-3B; separate files carry rewrites by Llama-3.1-8B, a second Qwen2.5-3B run, OpenAI GPT-4o-mini and OpenAI GPT-4o. All generation prompts are released.",
+      "prov:type": {
+        "@id": "https://www.wikidata.org/wiki/Q1428155"
+      }
+    },
+    {
+      "@type": "prov:Activity",
+      "@id": "#activity-preprocessing-and-splits",
+      "rdfs:label": "Provenance metadata attachment and split construction",
+      "description": "Per-document provenance metadata (id, source, generation, contamination_level, domain, word_count, is_synthetic, split) was attached at generation time. Six controlled contamination splits (0%, 5%, 10%, 20%, 40%, 60%) were constructed by stratified mixing of human and synthetic documents at 500 documents per split. A 9,512-document training split (Generation-0 + Generation-1 only) was constructed, with 1,156 depth 2-5 documents held out as a separate evaluation axis.",
+      "prov:type": {
+        "@id": "https://www.wikidata.org/wiki/Q748250"
+      }
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "main_benchmark_v5",
+      "name": "webmix_collapse_v5_master.jsonl",
+      "description": "Full 10,668-document benchmark (5,298 human, 5,370 synthetic) including all generation depths (0-5).",
+      "contentUrl": "data/benchmark/webmix_collapse_v5_master.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "847575d134e7e36cc953adc8adb3df69d5e5c39becca477dd7638dc61522379d"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "train_split_v5",
+      "name": "webmix_collapse_v5_train.jsonl",
+      "description": "9,512-document training split (Generation-0 + Generation-1 only); the 1,156 depth 2-5 documents are held out as a separate evaluation axis.",
+      "contentUrl": "data/benchmark/webmix_collapse_v5_train.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "76db2992e782636b06f6bdd20ac100d7ddbc923bccae4457318984eadbfcb681"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "ood_sambanova",
+      "name": "ood_large_benchmark.jsonl",
+      "description": "OOD evaluation set - SambaNova generator family (1,478 documents: 800 human seeds + 678 synthetic; 4 held-out domains).",
+      "contentUrl": "data/ood_v2/ood_large_benchmark.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "450197d923403fcdf913395500a121518e31e52aaf137b63304247c545882939"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "ood_llama8b",
+      "name": "ood_eval_llama8b.jsonl",
+      "description": "OOD evaluation set - Llama-3.1-8B generator via Groq (1,599 documents: 800 human seeds + 799 synthetic; 4 held-out domains).",
+      "contentUrl": "data/ood_v2/ood_eval_llama8b.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "9619194781d4d11346ae8e0c06531f9ef9e30df0bb334de800d53d73bc3064b1"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "ood_qwen3b",
+      "name": "ood_eval_qwen3b.jsonl",
+      "description": "OOD evaluation set - Qwen2.5-3B generator via local Ollama (1,600 documents: 800 human seeds + 800 synthetic; 4 held-out domains).",
+      "contentUrl": "data/ood_v2/ood_eval_qwen3b.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "e2d66cefbec037606e99cd23b68a60b784d3842abaeda6badf951f3bc063f55f"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "ood_gpt4o_mini",
+      "name": "ood_eval_gpt4o_mini.jsonl",
+      "description": "OOD evaluation set - OpenAI GPT-4o-mini generator (1,600 documents: 800 human seeds + 800 synthetic; 4 held-out domains).",
+      "contentUrl": "data/ood_v2/ood_eval_gpt4o_mini.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "c43ec048e12c1520d135d234c8b4a60b0592ce582cca6295ade1e60a1b6617f7"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "ood_gpt4o",
+      "name": "ood_eval_gpt4o.jsonl",
+      "description": "OOD evaluation set - OpenAI GPT-4o generator (1,600 documents: 800 human seeds + 800 synthetic; 4 held-out domains).",
+      "contentUrl": "data/ood_v2/ood_eval_gpt4o.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "d5477dc1f88afec0854d3f3c2922c2cc61bb12666af262905c78bb41c8444040"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "ood_multigen_gpt4o",
+      "name": "ood_multigen_gpt4o.jsonl",
+      "description": "OOD pipeline intermediate: synthetic-only subset of ood_eval_gpt4o.jsonl (800 documents).",
+      "contentUrl": "data/ood_v2/ood_multigen_gpt4o.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "40d76c774734d1e9d6f36935e4db1bf05664bc3691ed2d34212ded52b895bc3b"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "ood_multigen_gpt4o_mini",
+      "name": "ood_multigen_gpt4o_mini.jsonl",
+      "description": "OOD pipeline intermediate: synthetic-only subset of ood_eval_gpt4o_mini.jsonl (800 documents).",
+      "contentUrl": "data/ood_v2/ood_multigen_gpt4o_mini.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "0ea3384a43473e9c932c8ca1d4d77b63838345da693e6d00118dac2129d81583"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "ood_multigen_llama8b",
+      "name": "ood_multigen_llama8b.jsonl",
+      "description": "OOD pipeline intermediate: synthetic-only subset of ood_eval_llama8b.jsonl (799 documents).",
+      "contentUrl": "data/ood_v2/ood_multigen_llama8b.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "7ef432307a51e0ec9bf3b4b7a31546b0db62df706a41d335c76dde627f2661c4"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "ood_multigen_qwen3b",
+      "name": "ood_multigen_qwen3b.jsonl",
+      "description": "OOD pipeline intermediate: synthetic-only subset of ood_eval_qwen3b.jsonl (800 documents).",
+      "contentUrl": "data/ood_v2/ood_multigen_qwen3b.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "71a407712653fb57d046b51c99bb5c43762e65d24e3902515dce088e499b346e"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "original_generation_human",
+      "name": "original_gen_human.jsonl",
+      "description": "Originally-generated human documents for falsification test (400 documents).",
+      "contentUrl": "data/original_generation/original_gen_human.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "6b3b99f568e00b75c5895c3d74e44d6d0dfa3cd2db499efbee35a2f5164d95e4"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "original_generation_synthetic",
+      "name": "original_gen_synthetic.jsonl",
+      "description": "Originally-generated synthetic documents for falsification test (387 documents).",
+      "contentUrl": "data/original_generation/original_gen_synthetic.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "93effde56ec47645b2cc8c4eecd50538e449c7b166e0c5f11953d4d14c4347be"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "seed_corpus",
+      "name": "seed_corpus.jsonl",
+      "description": "Original C4 seed documents (2,000 documents, pre-November 2022 snapshot to minimize contamination by post-ChatGPT synthetic web text).",
+      "contentUrl": "data/seed/seed_corpus.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "9ae4b193b4d34d04590616ef3982cce4cc29bff0ed4db9fb6878ca76eb1c936d"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "split_clean",
+      "name": "webmix_collapse_clean.jsonl",
+      "description": "Controlled contamination split: 0% synthetic (500 documents).",
+      "contentUrl": "data/controlled_splits/webmix_collapse_clean.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "fde75715bbb4a5fb2c6774a48ce8b641cdb62f9107d965695d24b5cfd414ed77"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "split_5pct",
+      "name": "webmix_collapse_5pct.jsonl",
+      "description": "Controlled contamination split: 5% synthetic (500 documents).",
+      "contentUrl": "data/controlled_splits/webmix_collapse_5pct.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "b4ef1639cddf0d836429f59bdb7cf9333f604cc7938014a605b24d98e366c35c"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "split_10pct",
+      "name": "webmix_collapse_10pct.jsonl",
+      "description": "Controlled contamination split: 10% synthetic (500 documents).",
+      "contentUrl": "data/controlled_splits/webmix_collapse_10pct.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "22be1fffc794d0264539afbfe56251ba5667cb52e53508b85b4d5d27f1e087c1"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "split_20pct",
+      "name": "webmix_collapse_20pct.jsonl",
+      "description": "Controlled contamination split: 20% synthetic (500 documents).",
+      "contentUrl": "data/controlled_splits/webmix_collapse_20pct.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "f50f1c83b29d5f402eece72091d81fdd869035d039b2f4c852a5591f7bc42fd8"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "split_40pct",
+      "name": "webmix_collapse_40pct.jsonl",
+      "description": "Controlled contamination split: 40% synthetic (500 documents).",
+      "contentUrl": "data/controlled_splits/webmix_collapse_40pct.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "cc87046e9f927c3aa248ae0936c87724369a8335688566fa55f900414eb69405"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "split_60pct",
+      "name": "webmix_collapse_60pct.jsonl",
+      "description": "Controlled contamination split: 60% synthetic (500 documents).",
+      "contentUrl": "data/controlled_splits/webmix_collapse_60pct.jsonl",
+      "encodingFormat": "application/jsonlines",
+      "sha256": "26ba330dc40103f5330fb0368e29be4d4e458774088dfeaec31eb1df78e03ce8"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "documents",
+      "name": "documents",
+      "description": "JSONL records used in benchmark, OOD evaluation, original-generation, and controlled contamination split files. All files share this schema.",
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "documents/id",
+          "name": "id",
+          "description": "Unique document identifier (e.g., 'c4_001309' for C4 seeds, generated IDs for synthetic docs).",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "main_benchmark_v5"
+            },
+            "extract": {
+              "column": "id"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/text",
+          "name": "text",
+          "description": "Document text content.",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "main_benchmark_v5"
+            },
+            "extract": {
+              "column": "text"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/domain",
+          "name": "domain",
+          "description": "Source domain category from C4 seed (e.g., 'web', 'news', 'blog').",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "main_benchmark_v5"
+            },
+            "extract": {
+              "column": "domain"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/source",
+          "name": "source",
+          "description": "Origin tag for the document: 'c4' for human seeds, or the generator model identifier for synthetic documents (e.g., 'llama-3.2-3b', 'deepseek-r1', 'gpt-4o-mini').",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "main_benchmark_v5"
+            },
+            "extract": {
+              "column": "source"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/word_count",
+          "name": "word_count",
+          "description": "Whitespace-tokenized word count for the document.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "main_benchmark_v5"
+            },
+            "extract": {
+              "column": "word_count"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/is_synthetic",
+          "name": "is_synthetic",
+          "description": "Document label: false = human-authored (C4), true = synthetic.",
+          "dataType": "sc:Boolean",
+          "source": {
+            "fileObject": {
+              "@id": "main_benchmark_v5"
+            },
+            "extract": {
+              "column": "is_synthetic"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/generation",
+          "name": "generation",
+          "description": "Recursive generation depth: 0 = original C4 seed, 1 = first rewrite, ..., 5 = fifth recursive rewrite.",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "main_benchmark_v5"
+            },
+            "extract": {
+              "column": "generation"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/contamination_level",
+          "name": "contamination_level",
+          "description": "Fraction of synthetic content in the controlled split this row belongs to (0.0, 0.05, 0.10, 0.20, 0.40, 0.60); not meaningful for non-split files.",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "main_benchmark_v5"
+            },
+            "extract": {
+              "column": "contamination_level"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "documents/split",
+          "name": "split",
+          "description": "Split label identifying which contamination bucket or evaluation set the row belongs to (e.g., 'contamination_60pct').",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "main_benchmark_v5"
+            },
+            "extract": {
+              "column": "split"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "_self_contained": "Content paths are relative to the repository root, so every digest can be checked offline. The permanent public location is withheld while the paper is under double-blind review."
+}

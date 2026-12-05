@@ -1,0 +1,403 @@
+{
+  "analysis": "bootstrap_intervals_for_every_row_of_the_cross_detector_cap_table",
+  "detectors": {
+    "Binoculars, Falcon-7B pair": {
+      "detector": "Binoculars, Falcon-7B / Falcon-7B-Instruct (OOD)",
+      "full_set": {
+        "auroc": 0.8486393805309734,
+        "ci_high": 0.868414961283186,
+        "ci_low": 0.8291265671091446,
+        "resamples_used": 2000,
+        "width": 0.0392883941740414
+      },
+      "matched_interval_contains_full_set_auroc": true,
+      "matched_subset": {
+        "auroc": 0.8473412673173981,
+        "ci_high": 0.869628192705274,
+        "ci_low": 0.8233029604660125,
+        "n": 1034,
+        "resamples_used": 2000,
+        "width": 0.04632523223926155
+      },
+      "matching_moved_auroc_by": -0.0012981132135753137,
+      "n": 1478,
+      "resampling_unit": "rows, stratified by class",
+      "setting": "ood_domain_shift",
+      "short_name": "Binoculars, Falcon-7B pair"
+    },
+    "Binoculars, GPT-2 / GPT-2-medium": {
+      "detector": "Binoculars, GPT-2 / GPT-2-medium (OOD)",
+      "full_set": {
+        "auroc": 0.7219487463126844,
+        "ci_high": 0.7489188329646018,
+        "ci_low": 0.6956339878318585,
+        "resamples_used": 2000,
+        "width": 0.05328484513274334
+      },
+      "matched_interval_contains_full_set_auroc": true,
+      "matched_subset": {
+        "auroc": 0.7312758849036062,
+        "ci_high": 0.7616365619236107,
+        "ci_low": 0.6991033113970272,
+        "n": 1034,
+        "resamples_used": 2000,
+        "width": 0.06253325052658354
+      },
+      "matching_moved_auroc_by": 0.009327138590921824,
+      "n": 1478,
+      "resampling_unit": "rows, stratified by class",
+      "setting": "ood_domain_shift",
+      "short_name": "Binoculars, GPT-2 / GPT-2-medium"
+    },
+    "Binoculars, GPT-2-large / GPT-2-XL": {
+      "detector": "Binoculars, GPT-2-large / GPT-2-XL (OOD)",
+      "full_set": {
+        "auroc": 0.7871552359882007,
+        "ci_high": 0.810551622418879,
+        "ci_low": 0.7636400258112095,
+        "resamples_used": 2000,
+        "width": 0.046911596607669526
+      },
+      "matched_interval_contains_full_set_auroc": true,
+      "matched_subset": {
+        "auroc": 0.7793399653558507,
+        "ci_high": 0.8067074402612903,
+        "ci_low": 0.750116727586994,
+        "n": 1034,
+        "resamples_used": 2000,
+        "width": 0.05659071267429627
+      },
+      "matching_moved_auroc_by": -0.007815270632349991,
+      "n": 1478,
+      "resampling_unit": "rows, stratified by class",
+      "setting": "ood_domain_shift",
+      "short_name": "Binoculars, GPT-2-large / GPT-2-XL"
+    },
+    "DetectGPT, 100 perturbations": {
+      "detector": "DetectGPT, GPT-2 + T5-small, 100 perturbations",
+      "full_set": {
+        "auroc": 0.6483040000000001,
+        "ci_high": 0.6930576,
+        "ci_low": 0.6002212,
+        "resamples_used": 2000,
+        "width": 0.09283640000000004
+      },
+      "matched_interval_contains_full_set_auroc": true,
+      "matched_subset": {
+        "auroc": 0.7010403069498834,
+        "ci_high": 0.7564257742969028,
+        "ci_low": 0.643876824492702,
+        "n": 318,
+        "resamples_used": 2000,
+        "width": 0.11254894980420083
+      },
+      "matching_moved_auroc_by": 0.052736306949883294,
+      "n": 500,
+      "resampling_unit": "rows, stratified by class",
+      "setting": "ood_domain_shift_500",
+      "short_name": "DetectGPT, 100 perturbations"
+    },
+    "DetectGPT, 25 perturbations": {
+      "detector": "DetectGPT, GPT-2 + T5-small, 25 perturbations",
+      "full_set": {
+        "auroc": 0.642864,
+        "ci_high": 0.6886276,
+        "ci_low": 0.594596,
+        "resamples_used": 2000,
+        "width": 0.09403159999999999
+      },
+      "matched_interval_contains_full_set_auroc": true,
+      "matched_subset": {
+        "auroc": 0.6927732289070845,
+        "ci_high": 0.7482704402515724,
+        "ci_low": 0.6368023416795221,
+        "n": 318,
+        "resamples_used": 2000,
+        "width": 0.11146809857205031
+      },
+      "matching_moved_auroc_by": 0.04990922890708449,
+      "n": 500,
+      "resampling_unit": "rows, stratified by class",
+      "setting": "ood_domain_shift_500",
+      "short_name": "DetectGPT, 25 perturbations"
+    },
+    "Fast-DetectGPT, Falcon-7B pair": {
+      "detector": "Fast-DetectGPT, Falcon-7B pair",
+      "full_set": {
+        "auroc": 0.8427286135693215,
+        "ci_high": 0.8616857485250737,
+        "ci_low": 0.8225404221976401,
+        "resamples_used": 2000,
+        "width": 0.039145326327433616
+      },
+      "matched_interval_contains_full_set_auroc": true,
+      "matched_subset": {
+        "auroc": 0.8454594091040034,
+        "ci_high": 0.8685790473981346,
+        "ci_low": 0.8215666376094788,
+        "n": 1034,
+        "resamples_used": 2000,
+        "width": 0.04701240978865584
+      },
+      "matching_moved_auroc_by": 0.002730795534681918,
+      "n": 1478,
+      "resampling_unit": "rows, stratified by class",
+      "setting": "ood_domain_shift",
+      "short_name": "Fast-DetectGPT, Falcon-7B pair"
+    },
+    "Fast-DetectGPT, GPT-2 white-box": {
+      "detector": "Fast-DetectGPT, GPT-2 white-box",
+      "full_set": {
+        "auroc": 0.7677783923303836,
+        "ci_high": 0.7901241242625369,
+        "ci_low": 0.7448269727138642,
+        "resamples_used": 2000,
+        "width": 0.04529715154867264
+      },
+      "matched_interval_contains_full_set_auroc": true,
+      "matched_subset": {
+        "auroc": 0.7771625469061577,
+        "ci_high": 0.8045233810594525,
+        "ci_low": 0.7488611577730472,
+        "n": 1034,
+        "resamples_used": 2000,
+        "width": 0.055662223286405355
+      },
+      "matching_moved_auroc_by": 0.009384154575774128,
+      "n": 1478,
+      "resampling_unit": "rows, stratified by class",
+      "setting": "ood_domain_shift",
+      "short_name": "Fast-DetectGPT, GPT-2 white-box"
+    },
+    "LLM judge, Qwen2.5-32B": {
+      "detector": "Qwen2.5-32B judge, one-word verdict",
+      "full_set": {
+        "auroc": 0.81652,
+        "ci_high": 0.8510516,
+        "ci_low": 0.777792,
+        "resamples_used": 2000,
+        "width": 0.07325959999999998
+      },
+      "matched_interval_contains_full_set_auroc": true,
+      "matched_subset": {
+        "auroc": 0.793896602191369,
+        "ci_high": 0.8393304260116293,
+        "ci_low": 0.7422985641390768,
+        "n": 318,
+        "resamples_used": 2000,
+        "width": 0.09703186187255253
+      },
+      "matching_moved_auroc_by": -0.022623397808630985,
+      "n": 500,
+      "resampling_unit": "rows, stratified by class",
+      "setting": "ood_domain_shift_500",
+      "short_name": "LLM judge, Qwen2.5-32B"
+    },
+    "RoBERTa-base, fine-tuned (OOD)": {
+      "detector": "RoBERTa-base fine-tuned (OOD)",
+      "full_set": {
+        "auroc": 0.9474907817109145,
+        "ci_high": 0.957778599741888,
+        "ci_low": 0.9368684550147492,
+        "resamples_used": 2000,
+        "width": 0.020910144727138702
+      },
+      "matched_interval_contains_full_set_auroc": true,
+      "matched_subset": {
+        "auroc": 0.9569754086400861,
+        "ci_high": 0.9685097871592173,
+        "ci_low": 0.9447649828462826,
+        "n": 1034,
+        "resamples_used": 2000,
+        "width": 0.023744804312934686
+      },
+      "matching_moved_auroc_by": 0.009484626929171625,
+      "n": 1478,
+      "resampling_unit": "rows, stratified by class",
+      "setting": "ood_domain_shift",
+      "short_name": "RoBERTa-base, fine-tuned (OOD)"
+    },
+    "SynDet-Lite 15 verified features, ported extractors (OOD)": {
+      "detector": "SynDet-Lite 15 verified features, ported extractors (OOD)",
+      "full_set": {
+        "auroc": 0.7759762465505757,
+        "ci_high": 0.8030220004876774,
+        "ci_low": 0.7473517490960129,
+        "resamples_used": 2000,
+        "width": 0.05567025139166448
+      },
+      "matched_interval_contains_full_set_auroc": false,
+      "matched_subset": {
+        "auroc": 0.7323337521214927,
+        "ci_high": 0.7661770013665719,
+        "ci_low": 0.697755763847561,
+        "n": 852,
+        "resamples_used": 2000,
+        "width": 0.06842123751901086
+      },
+      "matching_moved_auroc_by": -0.04364249442908308,
+      "n": 1174,
+      "resampling_unit": "rows, stratified by class",
+      "setting": "ood_domain_shift",
+      "short_name": "SynDet-Lite 15 verified features, ported extractors (OOD)"
+    },
+    "SynDet-Lite 19 features, ported extractors (OOD)": {
+      "detector": "SynDet-Lite 19 features, ported extractors (OOD)",
+      "full_set": {
+        "auroc": 0.8548828622358033,
+        "ci_high": 0.8785514458308576,
+        "ci_low": 0.8303565239227005,
+        "resamples_used": 2000,
+        "width": 0.04819492190815711
+      },
+      "matched_interval_contains_full_set_auroc": true,
+      "matched_subset": {
+        "auroc": 0.827930174563591,
+        "ci_high": 0.8569767134532745,
+        "ci_low": 0.7971157673148799,
+        "n": 802,
+        "resamples_used": 2000,
+        "width": 0.059860946138394655
+      },
+      "matching_moved_auroc_by": -0.026952687672212372,
+      "n": 1074,
+      "resampling_unit": "rows, stratified by class",
+      "setting": "ood_domain_shift",
+      "short_name": "SynDet-Lite 19 features, ported extractors (OOD)"
+    },
+    "SynDet-Lite, 19 features (OOD)": {
+      "detector": "SynDet-Lite 19 features (OOD)",
+      "full_set": {
+        "auroc": 0.565766607952924,
+        "ci_high": 0.5939149109945583,
+        "ci_low": 0.5380427659092921,
+        "resamples_used": 2000,
+        "width": 0.05587214508526617
+      },
+      "matched_interval_contains_full_set_auroc": false,
+      "matched_subset": {
+        "auroc": 0.5240947832001489,
+        "ci_high": 0.558013434333071,
+        "ci_low": 0.4861818831245322,
+        "n": 1026,
+        "resamples_used": 2000,
+        "width": 0.07183155120853885
+      },
+      "matching_moved_auroc_by": -0.04167182475277509,
+      "n": 1428,
+      "resampling_unit": "rows, stratified by class",
+      "setting": "ood_domain_shift",
+      "short_name": "SynDet-Lite, 19 features (OOD)"
+    },
+    "SynDet-Lite, 19 features (in-domain)": {
+      "detector": "SynDet-Lite 19 features (in-domain, out-of-fold)",
+      "full_set": {
+        "auroc": 0.9868838594895412,
+        "ci_high": 0.9888364579901061,
+        "ci_low": 0.984791369960026,
+        "resamples_used": 2000,
+        "width": 0.0040450880300800796
+      },
+      "matched_interval_contains_full_set_auroc": false,
+      "matched_subset": {
+        "auroc": 0.9095957837696702,
+        "ci_high": 0.9217232953483625,
+        "ci_low": 0.8971717615368344,
+        "n": 2908,
+        "resamples_used": 2000,
+        "width": 0.02455153381152808
+      },
+      "matching_moved_auroc_by": -0.07728807571987095,
+      "n": 9462,
+      "resampling_unit": "components",
+      "setting": "in_domain_out_of_fold",
+      "short_name": "SynDet-Lite, 19 features (in-domain)"
+    },
+    "SynDet-Lite, residualized features (in-domain)": {
+      "detector": "SynDet-Lite on residualized features (in-domain, out-of-fold)",
+      "full_set": {
+        "auroc": 0.8975680812390534,
+        "ci_high": 0.9038431975068318,
+        "ci_low": 0.8911327701201814,
+        "resamples_used": 2000,
+        "width": 0.012710427386650403
+      },
+      "matched_interval_contains_full_set_auroc": false,
+      "matched_subset": {
+        "auroc": 0.8544710886252221,
+        "ci_high": 0.8682384897981705,
+        "ci_low": 0.8408269852845841,
+        "n": 2908,
+        "resamples_used": 2000,
+        "width": 0.027411504513586427
+      },
+      "matching_moved_auroc_by": -0.043096992613831264,
+      "n": 9462,
+      "resampling_unit": "components",
+      "setting": "in_domain_out_of_fold",
+      "short_name": "SynDet-Lite, residualized features (in-domain)"
+    },
+    "Word count alone (positive control)": {
+      "detector": "log word count alone (in-domain, out-of-fold)",
+      "full_set": {
+        "auroc": 0.9418293562010791,
+        "ci_high": 0.9462850577191968,
+        "ci_low": 0.9374265771229118,
+        "resamples_used": 2000,
+        "width": 0.008858480596285023
+      },
+      "matched_interval_contains_full_set_auroc": false,
+      "matched_subset": {
+        "auroc": 0.5985090222107019,
+        "ci_high": 0.6204667199992393,
+        "ci_low": 0.5768979015712306,
+        "n": 2908,
+        "resamples_used": 2000,
+        "width": 0.04356881842800875
+      },
+      "matching_moved_auroc_by": -0.3433203339903772,
+      "n": 9462,
+      "resampling_unit": "components",
+      "setting": "in_domain_out_of_fold",
+      "short_name": "Word count alone (positive control)"
+    }
+  },
+  "paired_differences": {
+    "DetectGPT, 100 perturbations minus DetectGPT, 25 perturbations": {
+      "ci_high": 0.019640799999999934,
+      "ci_low": -0.009040800000000047,
+      "claim": "the prescribed 100-perturbation budget against a quarter of it, same 500 documents",
+      "difference": 0.005440000000000111,
+      "interval_contains_zero": true,
+      "n": 500,
+      "resamples_used": 2000,
+      "resampling_unit": "rows, stratified by class"
+    },
+    "Fast-DetectGPT, Falcon-7B pair minus Binoculars, Falcon-7B pair": {
+      "ci_high": -0.001124492994100252,
+      "ci_low": -0.010734467182890903,
+      "claim": "Fast-DetectGPT against Binoculars at Falcon-7B scale, same 1,478 documents",
+      "difference": -0.0059107669616519365,
+      "interval_contains_zero": false,
+      "n": 1478,
+      "resamples_used": 2000,
+      "resampling_unit": "rows, stratified by class"
+    },
+    "SynDet-Lite, 19 features (in-domain) minus Word count alone (positive control)": {
+      "ci_high": 0.0495292858077062,
+      "ci_low": 0.041082910607500245,
+      "claim": "the 19-feature ensemble against word count alone, same 9,462 in-domain rows",
+      "difference": 0.045054503288462056,
+      "interval_contains_zero": false,
+      "n": 9462,
+      "resamples_used": 2000,
+      "resampling_unit": "components"
+    }
+  },
+  "resamples": 2000,
+  "resampling_unit": {
+    "in_domain_out_of_fold": "components, drawn with replacement, all rows of a component together, since a source document and its rewrites are not independent; not stratified by class, because a component holds both",
+    "ood_domain_shift": "rows, human and synthetic drawn separately so the class balance is preserved"
+  },
+  "seed": 42
+}

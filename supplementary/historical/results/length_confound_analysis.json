@@ -1,0 +1,104 @@
+{
+  "word_count_only_auroc": {
+    "logistic_regression": {
+      "mean": 0.9420553260802734,
+      "std": 0.0030162714081538385
+    },
+    "xgboost": {
+      "mean": 0.9458961273703623,
+      "std": 0.0026821803878177833
+    }
+  },
+  "feature_correlations_with_length": {
+    "ppl_mean": {
+      "pearson_r": 0.1521421679193809,
+      "p_value": 4.1831115739152294e-50
+    },
+    "ppl_variance": {
+      "pearson_r": 0.09524206382231648,
+      "p_value": 1.6269674945078846e-20
+    },
+    "ppl_skewness": {
+      "pearson_r": 0.05539957223577541,
+      "p_value": 6.956097141675862e-08
+    },
+    "ppl_kurtosis": {
+      "pearson_r": 0.09607403468596953,
+      "p_value": 7.545652809178092e-21
+    },
+    "lex_ttr": {
+      "pearson_r": -0.6736668064410624,
+      "p_value": 0.0
+    },
+    "lex_hapax_ratio": {
+      "pearson_r": -0.5901342386743758,
+      "p_value": 0.0
+    },
+    "lex_yules_k": {
+      "pearson_r": -0.04218710315685047,
+      "p_value": 4.044138535105807e-05
+    },
+    "lex_bigram_entropy": {
+      "pearson_r": 0.9299442151424773,
+      "p_value": 0.0
+    },
+    "burst_mean_burstiness": {
+      "pearson_r": 0.396163839696238,
+      "p_value": 0.0
+    },
+    "burst_vocab_concentration": {
+      "pearson_r": -0.21303311675151548,
+      "p_value": 1.500678715934879e-97
+    },
+    "burst_topic_coherence": {
+      "pearson_r": 0.2864992984672001,
+      "p_value": 3.3042271103053725e-178
+    },
+    "syn_depth_mean": {
+      "pearson_r": -0.02507591224737319,
+      "p_value": 0.014717139865822394
+    },
+    "syn_depth_var": {
+      "pearson_r": 0.1033340841694309,
+      "p_value": 6.96449039998767e-24
+    },
+    "syn_dep_dist_mean": {
+      "pearson_r": 0.034639024416369214,
+      "p_value": 0.0007516779883662778
+    },
+    "syn_sent_len_var": {
+      "pearson_r": 0.02111876195203919,
+      "p_value": 0.039952561162687306
+    },
+    "sim_compression_ratio": {
+      "pearson_r": -0.5840652275220085,
+      "p_value": 0.0
+    },
+    "sim_trigram_repetition": {
+      "pearson_r": 0.1330135242570528,
+      "p_value": 1.3117664653656832e-38
+    },
+    "sim_para_sim_mean": {
+      "pearson_r": -0.07022652459978926,
+      "p_value": 7.993012114154196e-12
+    },
+    "sim_para_sim_max": {
+      "pearson_r": 0.08737886444351875,
+      "p_value": 1.6694415917902054e-17
+    }
+  },
+  "syndet_lite_length_residualized": {
+    "auroc_mean": 0.9642954448306919,
+    "auroc_std": 0.005457800517050321
+  },
+  "length_matched_subset": {
+    "n_docs": 763,
+    "auroc_mean": 0.8942541907785866,
+    "auroc_std": 0.028032141377189145
+  },
+  "syndet_lite_with_length_feature": {
+    "auroc_mean": 0.9905080388347306
+  },
+  "human_avg_words": 421.9890462700661,
+  "synth_avg_words": 193.658747300216
+}

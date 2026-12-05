@@ -1,0 +1,9 @@
+{
+  "method": "DetectGPT (re-implementation)",
+  "n_docs": 500,
+  "n_perturbations": 25,
+  "auroc": 0.6601279999999999,
+  "scorer": "gpt2",
+  "perturbation_model": "t5-small",
+  "note": "Run on WebMix-Collapse v4 benchmark, same data as SynDet-Lite"
+}

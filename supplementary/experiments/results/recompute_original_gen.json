@@ -1,0 +1,505 @@
+{
+  "analysis": "the_originally_generated_split_under_one_feature_implementation",
+  "documents_with_a_declined_family": 107,
+  "feature_port": "syndet_features.py, checked by verify_syndet_features.py",
+  "feature_sets": {
+    "full19": {
+      "all_rows": {
+        "auroc": 0.28895703359063835,
+        "bootstrap": {
+          "ci_high": 0.3330965158083959,
+          "ci_low": 0.24642240315815447,
+          "resamples_used": 2000,
+          "resampling_unit": "rows, stratified by class"
+        },
+        "declined_documents": 107,
+        "mean_words_human": 241.4795918367347,
+        "mean_words_synthetic": 524.3290155440415,
+        "n": 680,
+        "n_human": 294,
+        "n_synthetic": 386,
+        "per_category": {
+          "blog_post": {
+            "auroc": 0.4941573033707865,
+            "mean_words_human": 385.94,
+            "mean_words_synthetic": 622.7191011235955,
+            "n": 189,
+            "n_human": 100,
+            "n_synthetic": 89,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.11977528089887642
+          },
+          "news_article": {
+            "auroc": 0.0,
+            "mean_words_human": 49.0,
+            "mean_words_synthetic": 455.72463768115944,
+            "n": 72,
+            "n_human": 3,
+            "n_synthetic": 69,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.0
+          },
+          "product_review": {
+            "auroc": 0.25211352657004826,
+            "mean_words_human": 201.35416666666666,
+            "mean_words_synthetic": 443.6666666666667,
+            "n": 165,
+            "n_human": 96,
+            "n_synthetic": 69,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.04068538647342995
+          },
+          "qa_explanation": {
+            "auroc": 0.010175438596491225,
+            "mean_words_human": 136.0421052631579,
+            "mean_words_synthetic": 511.22222222222223,
+            "n": 185,
+            "n_human": 95,
+            "n_synthetic": 90,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.001403508771929825
+          }
+        },
+        "spearman_score_to_word_count": -0.8105424443511566,
+        "step1_word_count_only_auroc_shorter_is_synthetic": 0.0906559514997709,
+        "step3_matched": {
+          "auroc": 0.8528395061728395,
+          "n": 180
+        },
+        "word_count_bootstrap": {
+          "ci_high": 0.11622442370730676,
+          "ci_low": 0.06757935039300694,
+          "resamples_used": 2000,
+          "resampling_unit": "rows, stratified by class"
+        }
+      },
+      "categories_in_both_classes": {
+        "auroc": 0.29269941415051826,
+        "bootstrap": {
+          "ci_high": 0.3376904547307882,
+          "ci_low": 0.2497939869954291,
+          "resamples_used": 2000,
+          "resampling_unit": "rows, stratified by class"
+        },
+        "mean_words_human": 241.4795918367347,
+        "mean_words_synthetic": 515.7413249211356,
+        "n": 611,
+        "n_human": 294,
+        "n_synthetic": 317,
+        "per_category": {
+          "blog_post": {
+            "auroc": 0.4941573033707865,
+            "mean_words_human": 385.94,
+            "mean_words_synthetic": 622.7191011235955,
+            "n": 189,
+            "n_human": 100,
+            "n_synthetic": 89,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.11977528089887642
+          },
+          "news_article": {
+            "auroc": 0.0,
+            "mean_words_human": 49.0,
+            "mean_words_synthetic": 455.72463768115944,
+            "n": 72,
+            "n_human": 3,
+            "n_synthetic": 69,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.0
+          },
+          "product_review": {
+            "auroc": 0.25211352657004826,
+            "mean_words_human": 201.35416666666666,
+            "mean_words_synthetic": 443.6666666666667,
+            "n": 165,
+            "n_human": 96,
+            "n_synthetic": 69,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.04068538647342995
+          },
+          "qa_explanation": {
+            "auroc": 0.010175438596491225,
+            "mean_words_human": 136.0421052631579,
+            "mean_words_synthetic": 511.22222222222223,
+            "n": 185,
+            "n_human": 95,
+            "n_synthetic": 90,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.001403508771929825
+          }
+        },
+        "spearman_score_to_word_count": -0.8227415847109311,
+        "step1_word_count_only_auroc_shorter_is_synthetic": 0.09644520268675295,
+        "step3_matched": {
+          "auroc": 0.8474948347107438,
+          "n": 176
+        },
+        "what": "the same model and scores, restricted to the four categories both classes contain",
+        "word_count_bootstrap": {
+          "ci_high": 0.12413799115860853,
+          "ci_low": 0.0715677911543166,
+          "resamples_used": 2000,
+          "resampling_unit": "rows, stratified by class"
+        }
+      },
+      "features": [
+        "ppl_mean",
+        "ppl_variance",
+        "ppl_skewness",
+        "ppl_kurtosis",
+        "lex_ttr",
+        "lex_hapax_ratio",
+        "lex_yules_k",
+        "lex_bigram_entropy",
+        "burst_mean_burstiness",
+        "burst_vocab_concentration",
+        "burst_topic_coherence",
+        "syn_depth_mean",
+        "syn_depth_var",
+        "syn_dep_dist_mean",
+        "syn_sent_len_var",
+        "sim_compression_ratio",
+        "sim_trigram_repetition",
+        "sim_para_sim_mean",
+        "sim_para_sim_max"
+      ],
+      "n_features": 19,
+      "note": "all nineteen; the four spaCy features do not reproduce the caches on this host and the release pins no spaCy version, so this mixes domain shift with a parser difference",
+      "per_document_scores": "results/scores/syndet_recomputed_full19_original_gen.csv",
+      "per_generator": {
+        "DeepSeek-R1-Distill-Llama-70B": {
+          "auroc_against_all_human": 0.08673469387755102,
+          "mean_words": 790.3,
+          "n_synthetic": 20
+        },
+        "Meta-Llama-3.3-70B-Instruct": {
+          "auroc_against_all_human": 0.22653061224489796,
+          "mean_words": 595.25,
+          "n_synthetic": 20
+        },
+        "gemma2:2b": {
+          "auroc_against_all_human": 0.3292517006802721,
+          "mean_words": 451.9,
+          "n_synthetic": 50
+        },
+        "llama-3.1-8b-instant": {
+          "auroc_against_all_human": 0.29299319727891154,
+          "mean_words": 536.76,
+          "n_synthetic": 50
+        },
+        "llama3.2:1b": {
+          "auroc_against_all_human": 0.31136054421768705,
+          "mean_words": 501.82,
+          "n_synthetic": 50
+        },
+        "llama3.2:3b": {
+          "auroc_against_all_human": 0.3001360544217687,
+          "mean_words": 521.92,
+          "n_synthetic": 50
+        },
+        "phi3:mini": {
+          "auroc_against_all_human": 0.3486032710956723,
+          "mean_words": 478.36170212765956,
+          "n_synthetic": 47
+        },
+        "qwen2.5:1.5b": {
+          "auroc_against_all_human": 0.3360405386644454,
+          "mean_words": 438.0,
+          "n_synthetic": 49
+        },
+        "qwen2.5:3b": {
+          "auroc_against_all_human": 0.21469387755102037,
+          "mean_words": 602.3,
+          "n_synthetic": 50
+        }
+      },
+      "probability_distribution": {
+        "fraction_above_0.99": 0.2073529411764706,
+        "median_human": 0.9511914253234863,
+        "median_synthetic": 0.015266560018062592
+      },
+      "signal1_convention_diagnostic": {
+        "auroc": 0.24263332275915545,
+        "auroc_with_signal1_in_nats": 0.28895703359063835,
+        "fraction_above_0.99": 0.13676470588235295,
+        "what": "the same model and the same rows, with signal 1 exponentiated as eval_ood_v2.py computed it and every other feature unchanged"
+      }
+    },
+    "verified15": {
+      "all_rows": {
+        "auroc": 0.23108654083395017,
+        "bootstrap": {
+          "ci_high": 0.26971841845546507,
+          "ci_low": 0.19608314828522083,
+          "resamples_used": 2000,
+          "resampling_unit": "rows, stratified by class"
+        },
+        "declined_documents": 65,
+        "mean_words_human": 217.36904761904762,
+        "mean_words_synthetic": 524.3290155440415,
+        "n": 722,
+        "n_human": 336,
+        "n_synthetic": 386,
+        "per_category": {
+          "blog_post": {
+            "auroc": 0.42022471910112363,
+            "mean_words_human": 385.94,
+            "mean_words_synthetic": 622.7191011235955,
+            "n": 189,
+            "n_human": 100,
+            "n_synthetic": 89,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.11977528089887642
+          },
+          "news_article": {
+            "auroc": 0.0,
+            "mean_words_human": 42.51219512195122,
+            "mean_words_synthetic": 455.72463768115944,
+            "n": 110,
+            "n_human": 41,
+            "n_synthetic": 69,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.0
+          },
+          "product_review": {
+            "auroc": 0.2351710742566861,
+            "mean_words_human": 200.43298969072166,
+            "mean_words_synthetic": 443.6666666666667,
+            "n": 166,
+            "n_human": 97,
+            "n_synthetic": 69,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.04026594949947707
+          },
+          "qa_explanation": {
+            "auroc": 0.008390022675736962,
+            "mean_words_human": 135.27551020408163,
+            "mean_words_synthetic": 511.22222222222223,
+            "n": 188,
+            "n_human": 98,
+            "n_synthetic": 90,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.0013605442176870763
+          }
+        },
+        "spearman_score_to_word_count": -0.8528534845098585,
+        "step1_word_count_only_auroc_shorter_is_synthetic": 0.07932395756229953,
+        "step3_matched": {
+          "auroc": 0.8108641975308643,
+          "n": 180
+        },
+        "word_count_bootstrap": {
+          "ci_high": 0.10159844945102389,
+          "ci_low": 0.05923351529731064,
+          "resamples_used": 2000,
+          "resampling_unit": "rows, stratified by class"
+        }
+      },
+      "categories_in_both_classes": {
+        "auroc": 0.23951291873216163,
+        "bootstrap": {
+          "ci_high": 0.2819358382154123,
+          "ci_low": 0.2038826611086075,
+          "resamples_used": 2000,
+          "resampling_unit": "rows, stratified by class"
+        },
+        "mean_words_human": 217.36904761904762,
+        "mean_words_synthetic": 515.7413249211356,
+        "n": 653,
+        "n_human": 336,
+        "n_synthetic": 317,
+        "per_category": {
+          "blog_post": {
+            "auroc": 0.42022471910112363,
+            "mean_words_human": 385.94,
+            "mean_words_synthetic": 622.7191011235955,
+            "n": 189,
+            "n_human": 100,
+            "n_synthetic": 89,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.11977528089887642
+          },
+          "news_article": {
+            "auroc": 0.0,
+            "mean_words_human": 42.51219512195122,
+            "mean_words_synthetic": 455.72463768115944,
+            "n": 110,
+            "n_human": 41,
+            "n_synthetic": 69,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.0
+          },
+          "product_review": {
+            "auroc": 0.2351710742566861,
+            "mean_words_human": 200.43298969072166,
+            "mean_words_synthetic": 443.6666666666667,
+            "n": 166,
+            "n_human": 97,
+            "n_synthetic": 69,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.04026594949947707
+          },
+          "qa_explanation": {
+            "auroc": 0.008390022675736962,
+            "mean_words_human": 135.27551020408163,
+            "mean_words_synthetic": 511.22222222222223,
+            "n": 188,
+            "n_human": 98,
+            "n_synthetic": 90,
+            "step1_word_count_only_auroc_shorter_is_synthetic": 0.0013605442176870763
+          }
+        },
+        "spearman_score_to_word_count": -0.8529512117038303,
+        "step1_word_count_only_auroc_shorter_is_synthetic": 0.08438955235090881,
+        "step3_matched": {
+          "auroc": 0.8135330578512396,
+          "n": 176
+        },
+        "what": "the same model and scores, restricted to the four categories both classes contain",
+        "word_count_bootstrap": {
+          "ci_high": 0.10780123366381253,
+          "ci_low": 0.06354166666666668,
+          "resamples_used": 2000,
+          "resampling_unit": "rows, stratified by class"
+        }
+      },
+      "features": [
+        "ppl_mean",
+        "ppl_variance",
+        "ppl_skewness",
+        "ppl_kurtosis",
+        "lex_ttr",
+        "lex_hapax_ratio",
+        "lex_yules_k",
+        "lex_bigram_entropy",
+        "burst_mean_burstiness",
+        "burst_vocab_concentration",
+        "burst_topic_coherence",
+        "sim_compression_ratio",
+        "sim_trigram_repetition",
+        "sim_para_sim_mean",
+        "sim_para_sim_max"
+      ],
+      "n_features": 15,
+      "note": "signals 1, 2, 3 and 5; the port reproduces the released caches for these, exactly where the computation is deterministic and to float32 where it runs a model",
+      "per_document_scores": "results/scores/syndet_recomputed_verified15_original_gen.csv",
+      "per_generator": {
+        "DeepSeek-R1-Distill-Llama-70B": {
+          "auroc_against_all_human": 0.06383928571428571,
+          "mean_words": 790.3,
+          "n_synthetic": 20
+        },
+        "Meta-Llama-3.3-70B-Instruct": {
+          "auroc_against_all_human": 0.1757440476190476,
+          "mean_words": 595.25,
+          "n_synthetic": 20
+        },
+        "gemma2:2b": {
+          "auroc_against_all_human": 0.2604761904761904,
+          "mean_words": 451.9,
+          "n_synthetic": 50
+        },
+        "llama-3.1-8b-instant": {
+          "auroc_against_all_human": 0.22678571428571428,
+          "mean_words": 536.76,
+          "n_synthetic": 50
+        },
+        "llama3.2:1b": {
+          "auroc_against_all_human": 0.2506547619047619,
+          "mean_words": 501.82,
+          "n_synthetic": 50
+        },
+        "llama3.2:3b": {
+          "auroc_against_all_human": 0.23154761904761906,
+          "mean_words": 521.92,
+          "n_synthetic": 50
+        },
+        "phi3:mini": {
+          "auroc_against_all_human": 0.2894503546099291,
+          "mean_words": 478.36170212765956,
+          "n_synthetic": 47
+        },
+        "qwen2.5:1.5b": {
+          "auroc_against_all_human": 0.28480320699708456,
+          "mean_words": 438.0,
+          "n_synthetic": 49
+        },
+        "qwen2.5:3b": {
+          "auroc_against_all_human": 0.1675,
+          "mean_words": 602.3,
+          "n_synthetic": 50
+        }
+      },
+      "probability_distribution": {
+        "fraction_above_0.99": 0.26038781163434904,
+        "median_human": 0.9962368011474609,
+        "median_synthetic": 0.013708066195249557
+      },
+      "signal1_convention_diagnostic": {
+        "auroc": 0.22958302491981247,
+        "auroc_with_signal1_in_nats": 0.23108654083395017,
+        "fraction_above_0.99": 0.21745152354570638,
+        "what": "the same model and the same rows, with signal 1 exponentiated as eval_ood_v2.py computed it and every other feature unchanged"
+      }
+    }
+  },
+  "fold_manifest": {
+    "path": "results/verified_indomain/evaluate-cached/folds.json",
+    "signature_sha256": "a99697e38b3aef4f356a45745cbb49399b653fe45f32fc1c5ffb4e0a91ecc9b1"
+  },
+  "resamples": 2000,
+  "seed": 42,
+  "shipped_result": {
+    "auroc": 0.2042764857881137,
+    "n_human": 400,
+    "n_synthetic": 387,
+    "note": "written by eval_original_gen.py, which trains on the caches and scores its own extractor's output through a StandardScaler, zero-filling any family that raises instead of declining the document, which is why its row count is the full split",
+    "path": "historical/results/original_gen_evaluation.json",
+    "recorded_mean_words_human": 189.8175,
+    "recorded_mean_words_synthetic": 523.1059431524548
+  },
+  "split": {
+    "categories_human": [
+      "blog_post",
+      "news_article",
+      "product_review",
+      "qa_explanation"
+    ],
+    "categories_in_both": [
+      "blog_post",
+      "news_article",
+      "product_review",
+      "qa_explanation"
+    ],
+    "categories_synthetic": [
+      "blog_post",
+      "howto_guide",
+      "news_article",
+      "product_review",
+      "qa_explanation"
+    ],
+    "composition_caveat": "the synthetic side carries a category the human side does not, so any figure over all 787 documents mixes the inverted length relationship with a difference in what the two classes are about; the restricted figures below drop it",
+    "direction": "the human documents are the shorter class here, the reverse of the benchmark, which is what makes this split a test of the length shortcut",
+    "files": [
+      "data/original_generation/original_gen_human.jsonl",
+      "data/original_generation/original_gen_synthetic.jsonl"
+    ],
+    "generators": [
+      "DeepSeek-R1-Distill-Llama-70B",
+      "Meta-Llama-3.3-70B-Instruct",
+      "gemma2:2b",
+      "llama-3.1-8b-instant",
+      "llama3.2:1b",
+      "llama3.2:3b",
+      "phi3:mini",
+      "qwen2.5:1.5b",
+      "qwen2.5:3b"
+    ],
+    "length_ratio_human_over_synthetic": 0.3628662653994725,
+    "mean_words_human": 189.8175,
+    "mean_words_synthetic": 523.1059431524548,
+    "n": 787,
+    "n_human": 400,
+    "n_synthetic": 387
+  },
+  "why": "the reported 0.204 was produced by a fourth implementation of the nineteen features, read through a StandardScaler the published in-domain path does not use, so it measured an implementation change rather than the effect of an inverted length relationship",
+  "xgb_params": {
+    "colsample_bytree": 0.8,
+    "device": "cpu",
+    "eval_metric": "logloss",
+    "learning_rate": 0.1,
+    "max_depth": 6,
+    "n_estimators": 200,
+    "n_jobs": 2,
+    "objective": "binary:logistic",
+    "random_state": 42,
+    "seed": 42,
+    "subsample": 0.8,
+    "tree_method": "hist"
+  }
+}
