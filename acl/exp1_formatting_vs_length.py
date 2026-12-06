@@ -27,6 +27,7 @@ Usage:
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import sys
@@ -271,3 +272,8 @@ def main():
 
 if __name__ == "__main__":
     main()
+    # On macOS, torch + xgboost (two OpenMP runtimes) can hang at interpreter shutdown after all results are
+    # written; exit directly so run_all.sh / run_offline.sh continue.
+    sys.stdout.flush()
+    sys.stderr.flush()
+    os._exit(0)

@@ -1,0 +1,692 @@
+
+=== start: offline mode on; torch 2.5.1 transformers 4.46.3 numpy 1.26.4   (2026-12-06 10:00)
+
+=== 1/3  Exp 2 (minimal): original prompt with truncated vs FULL input, 2 local models  (~3-5 h)   (2026-12-06 10:00)
+150 sources x 2 models x 2 conditions; 600 calls to make
+  20/600 done, 12.6s per call, ~2.0 h left
+  40/600 done, 9.8s per call, ~1.5 h left
+  60/600 done, 9.0s per call, ~1.4 h left
+  80/600 done, 8.8s per call, ~1.3 h left
+  100/600 done, 8.6s per call, ~1.2 h left
+  120/600 done, 8.5s per call, ~1.1 h left
+  140/600 done, 7.9s per call, ~1.0 h left
+  160/600 done, 7.7s per call, ~0.9 h left
+  180/600 done, 8.1s per call, ~0.9 h left
+  200/600 done, 8.5s per call, ~0.9 h left
+  220/600 done, 9.0s per call, ~0.9 h left
+  240/600 done, 9.6s per call, ~1.0 h left
+  260/600 done, 10.3s per call, ~1.0 h left
+  280/600 done, 10.4s per call, ~0.9 h left
+  300/600 done, 10.0s per call, ~0.8 h left
+  320/600 done, 9.9s per call, ~0.8 h left
+  340/600 done, 9.9s per call, ~0.7 h left
+  360/600 done, 9.9s per call, ~0.7 h left
+  380/600 done, 9.9s per call, ~0.6 h left
+  400/600 done, 9.9s per call, ~0.5 h left
+  420/600 done, 9.9s per call, ~0.5 h left
+  440/600 done, 9.7s per call, ~0.4 h left
+  460/600 done, 9.5s per call, ~0.4 h left
+  480/600 done, 9.6s per call, ~0.3 h left
+  500/600 done, 9.7s per call, ~0.3 h left
+  520/600 done, 10.0s per call, ~0.2 h left
+  540/600 done, 10.3s per call, ~0.2 h left
+  560/600 done, 10.7s per call, ~0.1 h left
+  580/600 done, 10.8s per call, ~0.1 h left
+  600/600 done, 10.6s per call, ~0.0 h left
+llama3.2:3b      P0-full       n= 150 ratio(long, vs full)=1.77 ratio(long, vs seen)=1.77 beta=0.69 wordcount AUROC=0.837 blank-line AUROC=0.938
+llama3.2:3b      P0-replica    n= 150 ratio(long, vs full)=2.41 ratio(long, vs seen)=1.37 beta=0.95 wordcount AUROC=0.980 blank-line AUROC=0.887
+qwen2.5:1.5b     P0-full       n=   5 ratio(long, vs full)=1.29 ratio(long, vs seen)=1.29 beta=0.88 wordcount AUROC=0.750 blank-line AUROC=0.875
+qwen2.5:1.5b     P0-replica    n=   5 ratio(long, vs full)=2.31 ratio(long, vs seen)=1.19 beta=0.75 wordcount AUROC=1.000 blank-line AUROC=0.750
+qwen2.5:1.5b     P1-length     n=   5 ratio(long, vs full)=1.15 ratio(long, vs seen)=1.15 beta=0.64 wordcount AUROC=0.750 blank-line AUROC=0.875
+qwen2.5:1.5b     P2-structure  n=   5 ratio(long, vs full)=1.46 ratio(long, vs seen)=1.46 beta=0.85 wordcount AUROC=0.625 blank-line AUROC=1.000
+qwen2.5:1.5b     P3-rephrase   n=   5 ratio(long, vs full)=1.21 ratio(long, vs seen)=1.21 beta=1.04 wordcount AUROC=0.688 blank-line AUROC=0.875
+qwen2.5:3b       P0-full       n= 150 ratio(long, vs full)=1.49 ratio(long, vs seen)=1.49 beta=0.73 wordcount AUROC=0.788 blank-line AUROC=0.808
+qwen2.5:3b       P0-replica    n= 150 ratio(long, vs full)=2.33 ratio(long, vs seen)=1.31 beta=0.86 wordcount AUROC=0.980 blank-line AUROC=0.717
+wrote results/exp2_prompt_sweep.json
+
+=== 2/3  Exp 4: RADAR + GPT-2 statistics on the FULL in-domain set  (~2-3 h)   (2026-12-06 11:46)
+reproduction check: word count 0.942 (paper 0.942), SynDet-Lite 0.987 (paper 0.987)
+[reversed_split] GPT-2 LRR              AUROC 0.988  word count 0.068  matched 0.966 (n=182)  rho(len) +0.71
+[reversed_split] GPT-2 log-likelihood   AUROC 0.981  word count 0.068  matched 0.962 (n=182)  rho(len) +0.68
+[reversed_split] GPT-2 log-rank         AUROC 0.988  word count 0.068  matched 0.970 (n=182)  rho(len) +0.70
+[out_of_domain] GPT-2 LRR              AUROC 0.664  word count 0.548  matched 0.655 (n=1034)  rho(len) +0.18
+[out_of_domain] GPT-2 log-likelihood   AUROC 0.744  word count 0.548  matched 0.745 (n=1034)  rho(len) +0.09
+[out_of_domain] GPT-2 log-rank         AUROC 0.731  word count 0.548  matched 0.730 (n=1034)  rho(len) +0.12
+  gpt2stats_in_domain: 200/9462  77s
+  gpt2stats_in_domain: 400/9462  151s
+  gpt2stats_in_domain: 600/9462  222s
+  gpt2stats_in_domain: 800/9462  294s
+  gpt2stats_in_domain: 1000/9462  366s
+  gpt2stats_in_domain: 1200/9462  436s
+  gpt2stats_in_domain: 1400/9462  500s
+  gpt2stats_in_domain: 1600/9462  559s
+  gpt2stats_in_domain: 1800/9462  610s
+  gpt2stats_in_domain: 2000/9462  669s
+  gpt2stats_in_domain: 2200/9462  726s
+  gpt2stats_in_domain: 2400/9462  782s
+  gpt2stats_in_domain: 2600/9462  841s
+  gpt2stats_in_domain: 2800/9462  897s
+  gpt2stats_in_domain: 3000/9462  953s
+  gpt2stats_in_domain: 3200/9462  1009s
+  gpt2stats_in_domain: 3400/9462  1065s
+  gpt2stats_in_domain: 3600/9462  1121s
+  gpt2stats_in_domain: 3800/9462  1176s
+  gpt2stats_in_domain: 4000/9462  1231s
+  gpt2stats_in_domain: 4200/9462  1286s
+  gpt2stats_in_domain: 4400/9462  1341s
+  gpt2stats_in_domain: 4600/9462  1398s
+  gpt2stats_in_domain: 4800/9462  1456s
+  gpt2stats_in_domain: 5000/9462  1512s
+  gpt2stats_in_domain: 5200/9462  1568s
+  gpt2stats_in_domain: 5400/9462  1623s
+  gpt2stats_in_domain: 5600/9462  1679s
+  gpt2stats_in_domain: 5800/9462  1736s
+  gpt2stats_in_domain: 6000/9462  1792s
+  gpt2stats_in_domain: 6200/9462  1847s
+  gpt2stats_in_domain: 6400/9462  1901s
+  gpt2stats_in_domain: 6600/9462  1957s
+  gpt2stats_in_domain: 6800/9462  2014s
+  gpt2stats_in_domain: 7000/9462  2070s
+  gpt2stats_in_domain: 7200/9462  2125s
+  gpt2stats_in_domain: 7400/9462  2181s
+  gpt2stats_in_domain: 7600/9462  2236s
+  gpt2stats_in_domain: 7800/9462  2292s
+  gpt2stats_in_domain: 8000/9462  2348s
+  gpt2stats_in_domain: 8200/9462  2404s
+  gpt2stats_in_domain: 8400/9462  2460s
+  gpt2stats_in_domain: 8600/9462  2517s
+  gpt2stats_in_domain: 8800/9462  2572s
+  gpt2stats_in_domain: 9000/9462  2626s
+  gpt2stats_in_domain: 9200/9462  2701s
+  gpt2stats_in_domain: 9400/9462  2780s
+[in_domain] GPT-2 LRR              AUROC 0.590  word count 0.942  matched 0.630 (n=2908)  rho(len) -0.09
+[in_domain] GPT-2 log-likelihood   AUROC 0.664  word count 0.942  matched 0.699 (n=2908)  rho(len) -0.20
+[in_domain] GPT-2 log-rank         AUROC 0.651  word count 0.942  matched 0.688 (n=2908)  rho(len) -0.18
+[reversed_split] RADAR (trained)        AUROC 0.730  word count 0.068  matched 0.960 (n=182)  rho(len) -0.01
+[out_of_domain] RADAR (trained)        AUROC 0.754  word count 0.548  matched 0.782 (n=1034)  rho(len) -0.62
+  radar_in_domain: 200/9462  147s
+  radar_in_domain: 400/9462  287s
+  radar_in_domain: 600/9462  422s
+  radar_in_domain: 800/9462  557s
+  radar_in_domain: 1000/9462  691s
+  radar_in_domain: 1200/9462  821s
+  radar_in_domain: 1400/9462  940s
+  radar_in_domain: 1600/9462  1046s
+  radar_in_domain: 1800/9462  1138s
+  radar_in_domain: 2000/9462  1244s
+  radar_in_domain: 2200/9462  1346s
+  radar_in_domain: 2400/9462  1447s
+  radar_in_domain: 2600/9462  1553s
+  radar_in_domain: 2800/9462  1654s
+  radar_in_domain: 3000/9462  1755s
+  radar_in_domain: 3200/9462  1856s
+  radar_in_domain: 3400/9462  1958s
+  radar_in_domain: 3600/9462  2058s
+  radar_in_domain: 3800/9462  2156s
+  radar_in_domain: 4000/9462  2253s
+  radar_in_domain: 4200/9462  2350s
+  radar_in_domain: 4400/9462  2448s
+  radar_in_domain: 4600/9462  2548s
+  radar_in_domain: 4800/9462  2651s
+  radar_in_domain: 5000/9462  2751s
+  radar_in_domain: 5200/9462  2850s
+  radar_in_domain: 5400/9462  2949s
+  radar_in_domain: 5600/9462  3050s
+  radar_in_domain: 5800/9462  3152s
+  radar_in_domain: 6000/9462  3255s
+  radar_in_domain: 6200/9462  3355s
+  radar_in_domain: 6400/9462  3452s
+  radar_in_domain: 6600/9462  3552s
+  radar_in_domain: 6800/9462  3654s
+  radar_in_domain: 7000/9462  3756s
+  radar_in_domain: 7200/9462  3855s
+  radar_in_domain: 7400/9462  3956s
+  radar_in_domain: 7600/9462  4057s
+  radar_in_domain: 7800/9462  4157s
+  radar_in_domain: 8000/9462  4259s
+  radar_in_domain: 8200/9462  4361s
+  radar_in_domain: 8400/9462  4464s
+  radar_in_domain: 8600/9462  4568s
+  radar_in_domain: 8800/9462  4669s
+  radar_in_domain: 9000/9462  4769s
+  radar_in_domain: 9200/9462  4906s
+  radar_in_domain: 9400/9462  5054s
+[in_domain] RADAR (trained)        AUROC 0.919  word count 0.942  matched 0.882 (n=2908)  rho(len) -0.61
+wrote results/exp4_more_detectors.json
+
+=== 3/3  Exp 1: formatting vs length, full counterfactual re-scoring  (~15-18 h)   (2026-12-06 13:58)
+reproduction check: word count 0.942 (paper 0.942), SynDet-Lite 0.987 (paper 0.987)
+single-cue AUROC: {'log_words': 0.942, 'has_blank_line': 0.976, 'blank_lines_per_100w': 0.976, 'newlines_per_100w': 0.88, 'markdown_lines_per_100w': 0.597, 'bold_markers': 0.513, 'em_dashes_per_1000w': 0.46}
+cross-validated logistic AUROC: {'length_only': 0.93, 'formatting_only': 0.956, 'length_plus_formatting': 0.981}
+[original] {'word count': (0.942, 0.6), 'blank-line flag': (0.976, 0.981), 'Fast-DetectGPT (GPT-2)': (0.637, 0.713), 'Binoculars (GPT-2)': (0.684, 0.709), 'SynDet-Lite 15 (trained on released)': (0.985, 0.899), 'SynDet-Lite 15 (retrained on condition)': (0.985, 0.899)}
+running Fast-DetectGPT (GPT-2) on 184 changed documents (placebo)
+scoring gpt2, sampling gpt2, cpu, torch.float32
+  100/184 scored=100 elapsed=32s 0.32s/doc
+{
+  "scoring_model": "gpt2",
+  "sampling_model": "gpt2",
+  "n_docs": 184,
+  "auroc": 0.1839080459770115,
+  "score_vs_word_count_pearson": -0.05226459427019274,
+  "runtime_seconds": 60.8
+}
+running Binoculars (GPT-2) on 184 changed documents (placebo)
+device cpu, observer gpt2, performer gpt2-medium
+184 documents from ~/Downloads/01_Research/WebMix-Collapse/webmix-acl-experiments/work/exp1/bench_placebo.jsonl
+  100/184 scored, 82s
+{
+  "observer": "gpt2",
+  "performer": "gpt2-medium",
+  "n_scored": 184,
+  "auroc_negated_score": 0.25229885057471263,
+  "seconds": 207.7
+}
+[placebo] {'word count': (0.942, 0.6), 'blank-line flag': (0.976, 0.981), 'Fast-DetectGPT (GPT-2)': (0.636, 0.711), 'Binoculars (GPT-2)': (0.683, 0.706), 'SynDet-Lite 15 (trained on released)': (0.985, 0.899), 'SynDet-Lite 15 (retrained on condition)': (0.985, 0.899)}
+running Fast-DetectGPT (GPT-2) on 3970 changed documents (syn_stripped)
+scoring gpt2, sampling gpt2, cpu, torch.float32
+  100/3975 scored=100 elapsed=21s 0.21s/doc
+  200/3975 scored=200 elapsed=40s 0.20s/doc
+  300/3975 scored=300 elapsed=60s 0.20s/doc
+  400/3975 scored=400 elapsed=80s 0.20s/doc
+  500/3975 scored=500 elapsed=100s 0.20s/doc
+  600/3975 scored=600 elapsed=118s 0.20s/doc
+  700/3975 scored=700 elapsed=138s 0.20s/doc
+  800/3975 scored=800 elapsed=157s 0.20s/doc
+  900/3975 scored=900 elapsed=176s 0.20s/doc
+  1000/3975 scored=1000 elapsed=196s 0.20s/doc
+  1100/3975 scored=1100 elapsed=215s 0.20s/doc
+  1200/3975 scored=1200 elapsed=234s 0.19s/doc
+  1300/3975 scored=1300 elapsed=253s 0.19s/doc
+  1400/3975 scored=1400 elapsed=273s 0.19s/doc
+  1500/3975 scored=1500 elapsed=293s 0.20s/doc
+  1600/3975 scored=1600 elapsed=312s 0.20s/doc
+  1700/3975 scored=1700 elapsed=332s 0.20s/doc
+  1800/3975 scored=1800 elapsed=351s 0.19s/doc
+  1900/3975 scored=1900 elapsed=371s 0.20s/doc
+  2000/3975 scored=2000 elapsed=390s 0.20s/doc
+  2100/3975 scored=2100 elapsed=410s 0.20s/doc
+  2200/3975 scored=2200 elapsed=429s 0.20s/doc
+  2300/3975 scored=2300 elapsed=449s 0.20s/doc
+  2400/3975 scored=2400 elapsed=469s 0.20s/doc
+  2500/3975 scored=2500 elapsed=488s 0.20s/doc
+  2600/3975 scored=2600 elapsed=509s 0.20s/doc
+  2700/3975 scored=2700 elapsed=528s 0.20s/doc
+  2800/3975 scored=2800 elapsed=548s 0.20s/doc
+  2900/3975 scored=2900 elapsed=567s 0.20s/doc
+  3000/3975 scored=3000 elapsed=587s 0.20s/doc
+  3100/3975 scored=3100 elapsed=606s 0.20s/doc
+  3200/3975 scored=3200 elapsed=626s 0.20s/doc
+  3300/3975 scored=3300 elapsed=645s 0.20s/doc
+  3400/3975 scored=3400 elapsed=666s 0.20s/doc
+  3500/3975 scored=3500 elapsed=687s 0.20s/doc
+  3600/3975 scored=3600 elapsed=711s 0.20s/doc
+  3700/3975 scored=3700 elapsed=753s 0.20s/doc
+  3800/3975 scored=3800 elapsed=794s 0.21s/doc
+  3900/3975 scored=3900 elapsed=816s 0.21s/doc
+{
+  "scoring_model": "gpt2",
+  "sampling_model": "gpt2",
+  "n_docs": 3975,
+  "auroc": 0.6483123425692695,
+  "score_vs_word_count_pearson": 0.11074514755640477,
+  "runtime_seconds": 832.1
+}
+running Binoculars (GPT-2) on 3970 changed documents (syn_stripped)
+device cpu, observer gpt2, performer gpt2-medium
+3975 documents from ~/Downloads/01_Research/WebMix-Collapse/webmix-acl-experiments/work/exp1/bench_syn_stripped.jsonl
+  100/3975 scored, 74s
+  200/3975 scored, 151s
+  300/3975 scored, 222s
+  400/3975 scored, 291s
+  500/3975 scored, 362s
+  600/3975 scored, 430s
+  700/3975 scored, 499s
+  800/3975 scored, 565s
+  900/3975 scored, 632s
+  1000/3975 scored, 700s
+  1100/3975 scored, 767s
+  1200/3975 scored, 831s
+  1300/3975 scored, 894s
+  1400/3975 scored, 958s
+  1500/3975 scored, 1024s
+  1600/3975 scored, 1090s
+  1700/3975 scored, 1156s
+  1800/3975 scored, 1220s
+  1900/3975 scored, 1284s
+  2000/3975 scored, 1350s
+  2100/3975 scored, 1416s
+  2200/3975 scored, 1484s
+  2300/3975 scored, 1551s
+  2400/3975 scored, 1614s
+  2500/3975 scored, 1679s
+  2600/3975 scored, 1745s
+  2700/3975 scored, 1812s
+  2800/3975 scored, 1879s
+  2900/3975 scored, 1945s
+  3000/3975 scored, 2012s
+  3100/3975 scored, 2078s
+  3200/3975 scored, 2144s
+  3300/3975 scored, 2207s
+  3400/3975 scored, 2273s
+  3500/3975 scored, 2338s
+  3600/3975 scored, 2407s
+  3700/3975 scored, 2474s
+  3800/3975 scored, 2573s
+  3900/3975 scored, 2706s
+{
+  "observer": "gpt2",
+  "performer": "gpt2-medium",
+  "n_scored": 3975,
+  "auroc_negated_score": 0.8206549118387909,
+  "seconds": 2806.9
+}
+  syn_stripped: 250 re-extracted, 101s
+  syn_stripped: 500 re-extracted, 192s
+  syn_stripped: 750 re-extracted, 275s
+  syn_stripped: 1000 re-extracted, 350s
+  syn_stripped: 1250 re-extracted, 423s
+  syn_stripped: 1500 re-extracted, 498s
+  syn_stripped: 1750 re-extracted, 572s
+  syn_stripped: 2000 re-extracted, 639s
+  syn_stripped: 2250 re-extracted, 706s
+  syn_stripped: 2500 re-extracted, 770s
+  syn_stripped: 2750 re-extracted, 836s
+  syn_stripped: 3000 re-extracted, 904s
+  syn_stripped: 3250 re-extracted, 967s
+  syn_stripped: 3500 re-extracted, 1033s
+  syn_stripped: 3750 re-extracted, 1100s
+[syn_stripped] {'word count': (0.945, 0.601), 'blank-line flag': (0.501, 0.502), 'Fast-DetectGPT (GPT-2)': (0.644, 0.776), 'Binoculars (GPT-2)': (0.694, 0.745), 'SynDet-Lite 15 (trained on released)': (0.975, 0.829), 'SynDet-Lite 15 (retrained on condition)': (0.981, 0.862)}
+running Fast-DetectGPT (GPT-2) on 5220 changed documents (hum_formatted)
+scoring gpt2, sampling gpt2, cpu, torch.float32
+  100/5225 scored=100 elapsed=34s 0.34s/doc
+  200/5225 scored=200 elapsed=74s 0.37s/doc
+  300/5225 scored=300 elapsed=112s 0.37s/doc
+  400/5225 scored=400 elapsed=148s 0.37s/doc
+  500/5225 scored=500 elapsed=186s 0.37s/doc
+  600/5225 scored=600 elapsed=222s 0.37s/doc
+  700/5225 scored=700 elapsed=261s 0.37s/doc
+  800/5225 scored=800 elapsed=298s 0.37s/doc
+  900/5225 scored=900 elapsed=336s 0.37s/doc
+  1000/5225 scored=1000 elapsed=373s 0.37s/doc
+  1100/5225 scored=1100 elapsed=409s 0.37s/doc
+  1200/5225 scored=1200 elapsed=447s 0.37s/doc
+  1300/5225 scored=1300 elapsed=485s 0.37s/doc
+  1400/5225 scored=1400 elapsed=524s 0.37s/doc
+  1500/5225 scored=1500 elapsed=559s 0.37s/doc
+  1600/5225 scored=1600 elapsed=597s 0.37s/doc
+  1700/5225 scored=1700 elapsed=634s 0.37s/doc
+  1800/5225 scored=1800 elapsed=674s 0.37s/doc
+  1900/5225 scored=1900 elapsed=713s 0.38s/doc
+  2000/5225 scored=2000 elapsed=751s 0.38s/doc
+  2100/5225 scored=2100 elapsed=790s 0.38s/doc
+  2200/5225 scored=2200 elapsed=828s 0.38s/doc
+  2300/5225 scored=2300 elapsed=866s 0.38s/doc
+  2400/5225 scored=2400 elapsed=904s 0.38s/doc
+  2500/5225 scored=2500 elapsed=940s 0.38s/doc
+  2600/5225 scored=2600 elapsed=976s 0.38s/doc
+  2700/5225 scored=2700 elapsed=1012s 0.37s/doc
+  2800/5225 scored=2800 elapsed=1049s 0.37s/doc
+  2900/5225 scored=2900 elapsed=1086s 0.37s/doc
+  3000/5225 scored=3000 elapsed=1124s 0.37s/doc
+  3100/5225 scored=3100 elapsed=1161s 0.37s/doc
+  3200/5225 scored=3200 elapsed=1197s 0.37s/doc
+  3300/5225 scored=3300 elapsed=1233s 0.37s/doc
+  3400/5225 scored=3400 elapsed=1270s 0.37s/doc
+  3500/5225 scored=3500 elapsed=1308s 0.37s/doc
+  3600/5225 scored=3600 elapsed=1342s 0.37s/doc
+  3700/5225 scored=3700 elapsed=1378s 0.37s/doc
+  3800/5225 scored=3800 elapsed=1414s 0.37s/doc
+  3900/5225 scored=3900 elapsed=1451s 0.37s/doc
+  4000/5225 scored=4000 elapsed=1487s 0.37s/doc
+  4100/5225 scored=4100 elapsed=1523s 0.37s/doc
+  4200/5225 scored=4200 elapsed=1559s 0.37s/doc
+  4300/5225 scored=4300 elapsed=1595s 0.37s/doc
+  4400/5225 scored=4400 elapsed=1631s 0.37s/doc
+  4500/5225 scored=4500 elapsed=1668s 0.37s/doc
+  4600/5225 scored=4600 elapsed=1704s 0.37s/doc
+  4700/5225 scored=4700 elapsed=1742s 0.37s/doc
+  4800/5225 scored=4800 elapsed=1779s 0.37s/doc
+  4900/5225 scored=4900 elapsed=1814s 0.37s/doc
+  5000/5225 scored=5000 elapsed=1849s 0.37s/doc
+  5100/5225 scored=5100 elapsed=1886s 0.37s/doc
+  5200/5225 scored=5200 elapsed=1924s 0.37s/doc
+{
+  "scoring_model": "gpt2",
+  "sampling_model": "gpt2",
+  "n_docs": 5225,
+  "auroc": 0.6617624521072797,
+  "score_vs_word_count_pearson": 0.12259412629181336,
+  "runtime_seconds": 1933.1
+}
+running Binoculars (GPT-2) on 5220 changed documents (hum_formatted)
+device cpu, observer gpt2, performer gpt2-medium
+5225 documents from ~/Downloads/01_Research/WebMix-Collapse/webmix-acl-experiments/work/exp1/bench_hum_formatted.jsonl
+  100/5225 scored, 131s
+  200/5225 scored, 255s
+  300/5225 scored, 368s
+  400/5225 scored, 481s
+  500/5225 scored, 595s
+  600/5225 scored, 705s
+  700/5225 scored, 816s
+  800/5225 scored, 928s
+  900/5225 scored, 1040s
+  1000/5225 scored, 1156s
+  1100/5225 scored, 1270s
+  1200/5225 scored, 1385s
+  1300/5225 scored, 1502s
+  1400/5225 scored, 1618s
+  1500/5225 scored, 1735s
+  1600/5225 scored, 1849s
+  1700/5225 scored, 1964s
+  1800/5225 scored, 2080s
+  1900/5225 scored, 2198s
+  2000/5225 scored, 2317s
+  2100/5225 scored, 2432s
+  2200/5225 scored, 2545s
+  2300/5225 scored, 2660s
+  2400/5225 scored, 2778s
+  2500/5225 scored, 2886s
+  2600/5225 scored, 2995s
+  2700/5225 scored, 3107s
+  2800/5225 scored, 3220s
+  2900/5225 scored, 3340s
+  3000/5225 scored, 3459s
+  3100/5225 scored, 3575s
+  3200/5225 scored, 3695s
+  3300/5225 scored, 3812s
+  3400/5225 scored, 3937s
+  3500/5225 scored, 4052s
+  3600/5225 scored, 4164s
+  3700/5225 scored, 4274s
+  3800/5225 scored, 4384s
+  3900/5225 scored, 4499s
+  4000/5225 scored, 4614s
+  4100/5225 scored, 4726s
+  4200/5225 scored, 4842s
+  4300/5225 scored, 4953s
+  4400/5225 scored, 5073s
+  4500/5225 scored, 5191s
+  4600/5225 scored, 5306s
+  4700/5225 scored, 5426s
+  4800/5225 scored, 5546s
+  4900/5225 scored, 5660s
+  5000/5225 scored, 5771s
+  5100/5225 scored, 5897s
+  5200/5225 scored, 6026s
+{
+  "observer": "gpt2",
+  "performer": "gpt2-medium",
+  "n_scored": 5225,
+  "auroc_negated_score": 0.7910727969348659,
+  "seconds": 6054.1
+}
+~/Downloads/01_Research/WebMix-Collapse/webmix-acl-experiments/.venv/lib/python3.11/site-packages/numpy/core/_methods.py:176: RuntimeWarning: overflow encountered in multiply
+  x = um.multiply(x, x, out=x)
+~/Downloads/01_Research/WebMix-Collapse/webmix-acl-experiments/.venv/lib/python3.11/site-packages/numpy/core/_methods.py:187: RuntimeWarning: overflow encountered in reduce
+  ret = umr_sum(x, axis, dtype, out, keepdims=keepdims, where=where)
+  hum_formatted: 250 re-extracted, 201s
+  hum_formatted: 500 re-extracted, 401s
+  hum_formatted: 750 re-extracted, 605s
+  hum_formatted: 1000 re-extracted, 860s
+  hum_formatted: 1250 re-extracted, 1090s
+  hum_formatted: 1500 re-extracted, 1276s
+  hum_formatted: 1750 re-extracted, 1431s
+  hum_formatted: 2000 re-extracted, 1569s
+  hum_formatted: 2250 re-extracted, 1700s
+  hum_formatted: 2500 re-extracted, 1913s
+  hum_formatted: 2750 re-extracted, 2132s
+  hum_formatted: 3000 re-extracted, 2385s
+  hum_formatted: 3250 re-extracted, 2650s
+  hum_formatted: 3500 re-extracted, 2909s
+  hum_formatted: 3750 re-extracted, 3200s
+  hum_formatted: 4000 re-extracted, 3384s
+  hum_formatted: 4250 re-extracted, 3549s
+  hum_formatted: 4500 re-extracted, 3802s
+  hum_formatted: 4750 re-extracted, 3986s
+  hum_formatted: 5000 re-extracted, 4212s
+[hum_formatted] {'word count': (0.942, 0.6), 'blank-line flag': (0.483, 0.495), 'Fast-DetectGPT (GPT-2)': (0.607, 0.677), 'Binoculars (GPT-2)': (0.666, 0.681), 'SynDet-Lite 15 (trained on released)': (0.978, 0.849), 'SynDet-Lite 15 (retrained on condition)': (0.98, 0.858)}
+running Fast-DetectGPT (GPT-2) on 9190 changed documents (swapped)
+scoring gpt2, sampling gpt2, cpu, torch.float32
+  100/9190 scored=100 elapsed=28s 0.28s/doc
+  200/9190 scored=200 elapsed=56s 0.28s/doc
+  300/9190 scored=300 elapsed=86s 0.29s/doc
+  400/9190 scored=400 elapsed=117s 0.29s/doc
+  500/9190 scored=500 elapsed=150s 0.30s/doc
+  600/9190 scored=600 elapsed=184s 0.31s/doc
+  700/9190 scored=700 elapsed=216s 0.31s/doc
+  800/9190 scored=800 elapsed=247s 0.31s/doc
+  900/9190 scored=900 elapsed=281s 0.31s/doc
+  1000/9190 scored=1000 elapsed=313s 0.31s/doc
+  1100/9190 scored=1100 elapsed=346s 0.31s/doc
+  1200/9190 scored=1200 elapsed=379s 0.32s/doc
+  1300/9190 scored=1300 elapsed=412s 0.32s/doc
+  1400/9190 scored=1400 elapsed=444s 0.32s/doc
+  1500/9190 scored=1500 elapsed=475s 0.32s/doc
+  1600/9190 scored=1600 elapsed=508s 0.32s/doc
+  1700/9190 scored=1700 elapsed=540s 0.32s/doc
+  1800/9190 scored=1800 elapsed=572s 0.32s/doc
+  1900/9190 scored=1900 elapsed=605s 0.32s/doc
+  2000/9190 scored=2000 elapsed=636s 0.32s/doc
+  2100/9190 scored=2100 elapsed=667s 0.32s/doc
+  2200/9190 scored=2200 elapsed=699s 0.32s/doc
+  2300/9190 scored=2300 elapsed=732s 0.32s/doc
+  2400/9190 scored=2400 elapsed=764s 0.32s/doc
+  2500/9190 scored=2500 elapsed=797s 0.32s/doc
+  2600/9190 scored=2600 elapsed=830s 0.32s/doc
+  2700/9190 scored=2700 elapsed=861s 0.32s/doc
+  2800/9190 scored=2800 elapsed=893s 0.32s/doc
+  2900/9190 scored=2900 elapsed=926s 0.32s/doc
+  3000/9190 scored=3000 elapsed=959s 0.32s/doc
+  3100/9190 scored=3100 elapsed=991s 0.32s/doc
+  3200/9190 scored=3200 elapsed=1023s 0.32s/doc
+  3300/9190 scored=3300 elapsed=1055s 0.32s/doc
+  3400/9190 scored=3400 elapsed=1082s 0.32s/doc
+  3500/9190 scored=3500 elapsed=1109s 0.32s/doc
+  3600/9190 scored=3600 elapsed=1136s 0.32s/doc
+  3700/9190 scored=3700 elapsed=1164s 0.31s/doc
+  3800/9190 scored=3800 elapsed=1191s 0.31s/doc
+  3900/9190 scored=3900 elapsed=1220s 0.31s/doc
+  4000/9190 scored=4000 elapsed=1247s 0.31s/doc
+  4100/9190 scored=4100 elapsed=1276s 0.31s/doc
+  4200/9190 scored=4200 elapsed=1304s 0.31s/doc
+  4300/9190 scored=4300 elapsed=1333s 0.31s/doc
+  4400/9190 scored=4400 elapsed=1362s 0.31s/doc
+  4500/9190 scored=4500 elapsed=1390s 0.31s/doc
+  4600/9190 scored=4600 elapsed=1418s 0.31s/doc
+  4700/9190 scored=4700 elapsed=1446s 0.31s/doc
+  4800/9190 scored=4800 elapsed=1474s 0.31s/doc
+  4900/9190 scored=4900 elapsed=1502s 0.31s/doc
+  5000/9190 scored=5000 elapsed=1530s 0.31s/doc
+  5100/9190 scored=5100 elapsed=1558s 0.31s/doc
+  5200/9190 scored=5200 elapsed=1586s 0.31s/doc
+  5300/9190 scored=5300 elapsed=1615s 0.30s/doc
+  5400/9190 scored=5400 elapsed=1644s 0.30s/doc
+  5500/9190 scored=5500 elapsed=1673s 0.30s/doc
+  5600/9190 scored=5600 elapsed=1701s 0.30s/doc
+  5700/9190 scored=5700 elapsed=1729s 0.30s/doc
+  5800/9190 scored=5800 elapsed=1758s 0.30s/doc
+  5900/9190 scored=5900 elapsed=1786s 0.30s/doc
+  6000/9190 scored=6000 elapsed=1813s 0.30s/doc
+  6100/9190 scored=6100 elapsed=1841s 0.30s/doc
+  6200/9190 scored=6200 elapsed=1872s 0.30s/doc
+  6300/9190 scored=6300 elapsed=1902s 0.30s/doc
+  6400/9190 scored=6400 elapsed=1931s 0.30s/doc
+  6500/9190 scored=6500 elapsed=1959s 0.30s/doc
+  6600/9190 scored=6600 elapsed=1987s 0.30s/doc
+  6700/9190 scored=6700 elapsed=2015s 0.30s/doc
+  6800/9190 scored=6800 elapsed=2043s 0.30s/doc
+  6900/9190 scored=6900 elapsed=2073s 0.30s/doc
+  7000/9190 scored=7000 elapsed=2101s 0.30s/doc
+  7100/9190 scored=7100 elapsed=2129s 0.30s/doc
+  7200/9190 scored=7200 elapsed=2157s 0.30s/doc
+  7300/9190 scored=7300 elapsed=2186s 0.30s/doc
+  7400/9190 scored=7400 elapsed=2214s 0.30s/doc
+  7500/9190 scored=7500 elapsed=2243s 0.30s/doc
+  7600/9190 scored=7600 elapsed=2271s 0.30s/doc
+  7700/9190 scored=7700 elapsed=2298s 0.30s/doc
+  7800/9190 scored=7800 elapsed=2327s 0.30s/doc
+  7900/9190 scored=7900 elapsed=2357s 0.30s/doc
+  8000/9190 scored=8000 elapsed=2386s 0.30s/doc
+  8100/9190 scored=8100 elapsed=2414s 0.30s/doc
+  8200/9190 scored=8200 elapsed=2444s 0.30s/doc
+  8300/9190 scored=8300 elapsed=2472s 0.30s/doc
+  8400/9190 scored=8400 elapsed=2500s 0.30s/doc
+  8500/9190 scored=8500 elapsed=2528s 0.30s/doc
+  8600/9190 scored=8600 elapsed=2558s 0.30s/doc
+  8700/9190 scored=8700 elapsed=2598s 0.30s/doc
+  8800/9190 scored=8800 elapsed=2639s 0.30s/doc
+  8900/9190 scored=8900 elapsed=2678s 0.30s/doc
+  9000/9190 scored=9000 elapsed=2719s 0.30s/doc
+  9100/9190 scored=9100 elapsed=2743s 0.30s/doc
+{
+  "scoring_model": "gpt2",
+  "sampling_model": "gpt2",
+  "n_docs": 9190,
+  "auroc": 0.6130868486831311,
+  "score_vs_word_count_pearson": -0.03672313278662832,
+  "runtime_seconds": 2763.7
+}
+running Binoculars (GPT-2) on 9190 changed documents (swapped)
+device cpu, observer gpt2, performer gpt2-medium
+9190 documents from ~/Downloads/01_Research/WebMix-Collapse/webmix-acl-experiments/work/exp1/bench_swapped.jsonl
+  100/9190 scored, 122s
+  200/9190 scored, 246s
+  300/9190 scored, 368s
+  400/9190 scored, 494s
+  500/9190 scored, 611s
+  600/9190 scored, 727s
+  700/9190 scored, 850s
+  800/9190 scored, 963s
+  900/9190 scored, 1076s
+  1000/9190 scored, 1199s
+  1100/9190 scored, 1316s
+  1200/9190 scored, 1438s
+  1300/9190 scored, 1550s
+  1400/9190 scored, 1657s
+  1500/9190 scored, 1758s
+  1600/9190 scored, 1851s
+  1700/9190 scored, 1945s
+  1800/9190 scored, 2042s
+  1900/9190 scored, 2136s
+  2000/9190 scored, 2224s
+  2100/9190 scored, 2313s
+  2200/9190 scored, 2406s
+  2300/9190 scored, 2501s
+  2400/9190 scored, 2600s
+  2500/9190 scored, 2694s
+  2600/9190 scored, 2791s
+  2700/9190 scored, 2885s
+  2800/9190 scored, 2971s
+  2900/9190 scored, 3063s
+  3000/9190 scored, 3155s
+  3100/9190 scored, 3248s
+  3200/9190 scored, 3341s
+  3300/9190 scored, 3432s
+  3400/9190 scored, 3522s
+  3500/9190 scored, 3613s
+  3600/9190 scored, 3700s
+  3700/9190 scored, 3787s
+  3800/9190 scored, 3877s
+  3900/9190 scored, 3967s
+  4000/9190 scored, 4055s
+  4100/9190 scored, 4148s
+  4200/9190 scored, 4238s
+  4300/9190 scored, 4333s
+  4400/9190 scored, 4423s
+  4500/9190 scored, 4514s
+  4600/9190 scored, 4608s
+  4700/9190 scored, 4698s
+  4800/9190 scored, 4786s
+  4900/9190 scored, 4877s
+  5000/9190 scored, 4964s
+  5100/9190 scored, 5056s
+  5200/9190 scored, 5144s
+  5300/9190 scored, 5237s
+  5400/9190 scored, 5328s
+  5500/9190 scored, 5422s
+  5600/9190 scored, 5516s
+  5700/9190 scored, 5610s
+  5800/9190 scored, 5699s
+  5900/9190 scored, 5792s
+  6000/9190 scored, 5884s
+  6100/9190 scored, 5972s
+  6200/9190 scored, 6058s
+  6300/9190 scored, 6152s
+  6400/9190 scored, 6245s
+  6500/9190 scored, 6337s
+  6600/9190 scored, 6428s
+  6700/9190 scored, 6519s
+  6800/9190 scored, 6609s
+  6900/9190 scored, 6697s
+  7000/9190 scored, 6786s
+  7100/9190 scored, 6877s
+  7200/9190 scored, 6967s
+  7300/9190 scored, 7054s
+  7400/9190 scored, 7144s
+  7500/9190 scored, 7235s
+  7600/9190 scored, 7323s
+  7700/9190 scored, 7412s
+  7800/9190 scored, 7500s
+  7900/9190 scored, 7588s
+  8000/9190 scored, 7681s
+  8100/9190 scored, 7775s
+  8200/9190 scored, 7868s
+  8300/9190 scored, 7959s
+  8400/9190 scored, 8053s
+  8500/9190 scored, 8145s
+  8600/9190 scored, 8241s
+  8700/9190 scored, 8328s
+  8800/9190 scored, 8438s
+  8900/9190 scored, 8566s
+  9000/9190 scored, 8699s
+  9100/9190 scored, 8833s
+{
+  "observer": "gpt2",
+  "performer": "gpt2-medium",
+  "n_scored": 9190,
+  "auroc_negated_score": 0.6779349431077912,
+  "seconds": 8945.0
+}
+~/Downloads/01_Research/WebMix-Collapse/webmix-acl-experiments/.venv/lib/python3.11/site-packages/numpy/core/_methods.py:176: RuntimeWarning: overflow encountered in multiply
+  x = um.multiply(x, x, out=x)
+~/Downloads/01_Research/WebMix-Collapse/webmix-acl-experiments/.venv/lib/python3.11/site-packages/numpy/core/_methods.py:187: RuntimeWarning: overflow encountered in reduce
+  ret = umr_sum(x, axis, dtype, out, keepdims=keepdims, where=where)
+  swapped: 250 re-extracted, 129s
+  swapped: 500 re-extracted, 242s
+  swapped: 750 re-extracted, 353s
+  swapped: 1000 re-extracted, 465s
+  swapped: 1250 re-extracted, 574s
+  swapped: 1500 re-extracted, 677s
+  swapped: 1750 re-extracted, 767s
+  swapped: 2000 re-extracted, 852s
+  swapped: 2250 re-extracted, 938s
+  swapped: 2500 re-extracted, 1023s
+  swapped: 2750 re-extracted, 1107s
+  swapped: 3000 re-extracted, 1189s
+  swapped: 3250 re-extracted, 1272s
+  swapped: 3500 re-extracted, 1355s
+  swapped: 3750 re-extracted, 1437s
+  swapped: 4000 re-extracted, 1519s
+  swapped: 4250 re-extracted, 1606s
+  swapped: 4500 re-extracted, 1691s
+  swapped: 4750 re-extracted, 1777s
+  swapped: 5000 re-extracted, 1863s
+  swapped: 5250 re-extracted, 1948s
+  swapped: 5500 re-extracted, 2035s
+  swapped: 5750 re-extracted, 2121s
+  swapped: 6000 re-extracted, 2206s
+  swapped: 6250 re-extracted, 2289s
+  swapped: 6500 re-extracted, 2375s
+  swapped: 6750 re-extracted, 2462s
+  swapped: 7000 re-extracted, 2548s
+  swapped: 7250 re-extracted, 2633s
+  swapped: 7500 re-extracted, 2718s
+  swapped: 7750 re-extracted, 2803s
+  swapped: 8000 re-extracted, 2888s
+  swapped: 8250 re-extracted, 2974s
+  swapped: 8500 re-extracted, 3058s
+  swapped: 8750 re-extracted, 3141s
+  swapped: 9000 re-extracted, 3277s
+[swapped] {'word count': (0.945, 0.601), 'blank-line flag': (0.008, 0.016), 'Fast-DetectGPT (GPT-2)': (0.611, 0.737), 'Binoculars (GPT-2)': (0.676, 0.716), 'SynDet-Lite 15 (trained on released)': (0.966, 0.764), 'SynDet-Lite 15 (retrained on condition)': (0.977, 0.83)}
+wrote results/exp1_formatting_vs_length.json
+run_offline.sh: line 40: 67189 Terminated: 15          "$PY" acl/exp1_formatting_vs_length.py --rescore --device cpu

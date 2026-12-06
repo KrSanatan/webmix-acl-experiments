@@ -1,0 +1,229 @@
+{
+ "stage_a_surface_cues": {
+  "n": 9462,
+  "single_cue_auroc": {
+   "log_words": 0.9419943741611152,
+   "has_blank_line": 0.9760019198464123,
+   "blank_lines_per_100w": 0.9760019198464123,
+   "newlines_per_100w": 0.8798370577945832,
+   "markdown_lines_per_100w": 0.597477686204367,
+   "bold_markers": 0.5129469302512456,
+   "em_dashes_per_1000w": 0.4595325971655979
+  },
+  "z_tests_binary_cues": {
+   "has_blank_line": {
+    "docs_with_cue": 3967,
+    "share_synthetic_given_cue": 1.0,
+    "base_rate": 0.4403931515535828,
+    "z": 70.9990164099018
+   },
+   "bold_markers": {
+    "docs_with_cue": 149,
+    "share_synthetic_given_cue": 0.8456375838926175,
+    "base_rate": 0.4403931515535828,
+    "z": 9.964336885983329
+   }
+  },
+  "has_blank_line_human_docs_with_cue": 0,
+  "has_blank_line_synthetic_docs_with_cue": 3967,
+  "bold_markers_human_docs_with_cue": 23,
+  "bold_markers_synthetic_docs_with_cue": 126,
+  "cross_validated_logistic_auroc": {
+   "length_only": 0.9298408082027658,
+   "formatting_only": 0.9555971159700991,
+   "length_plus_formatting": 0.9812367645149294
+  }
+ },
+ "stage_b_counterfactuals": {
+  "original": {
+   "word count": {
+    "n": 9462,
+    "auroc": 0.9419943741611152,
+    "cap_step3_matched_auroc": 0.5999282915412399,
+    "matched_n": 2908
+   },
+   "blank-line flag": {
+    "n": 9462,
+    "auroc": 0.9760019198464123,
+    "cap_step3_matched_auroc": 0.9807427785419532,
+    "matched_n": 2908
+   },
+   "Fast-DetectGPT (GPT-2)": {
+    "n": 9462,
+    "auroc": 0.6371218801079482,
+    "cap_step3_matched_auroc": 0.7132522529511152,
+    "matched_n": 2908
+   },
+   "Binoculars (GPT-2)": {
+    "n": 9462,
+    "auroc": 0.683793364519507,
+    "cap_step3_matched_auroc": 0.7088944031453336,
+    "matched_n": 2908
+   },
+   "SynDet-Lite 15 (trained on released)": {
+    "n": 9462,
+    "auroc": 0.9849191214844455,
+    "cap_step3_matched_auroc": 0.8991767717570842,
+    "matched_n": 2908
+   },
+   "SynDet-Lite 15 (retrained on condition)": {
+    "n": 9462,
+    "auroc": 0.9849191214844455,
+    "cap_step3_matched_auroc": 0.8991767717570842,
+    "matched_n": 2908
+   }
+  },
+  "placebo": {
+   "word count": {
+    "n": 9462,
+    "auroc": 0.9419943741611152,
+    "cap_step3_matched_auroc": 0.5999282915412399,
+    "matched_n": 2908
+   },
+   "blank-line flag": {
+    "n": 9462,
+    "auroc": 0.9760019198464123,
+    "cap_step3_matched_auroc": 0.9807427785419532,
+    "matched_n": 2908
+   },
+   "Fast-DetectGPT (GPT-2)": {
+    "n": 9462,
+    "auroc": 0.6364792119746567,
+    "cap_step3_matched_auroc": 0.7112816893680385,
+    "matched_n": 2908
+   },
+   "Binoculars (GPT-2)": {
+    "n": 9462,
+    "auroc": 0.6827290643943952,
+    "cap_step3_matched_auroc": 0.7064773172333022,
+    "matched_n": 2908
+   },
+   "SynDet-Lite 15 (trained on released)": {
+    "n": 9462,
+    "auroc": 0.9848647349005282,
+    "cap_step3_matched_auroc": 0.8990641951529623,
+    "matched_n": 2908
+   },
+   "SynDet-Lite 15 (retrained on condition)": {
+    "n": 9462,
+    "auroc": 0.9851050102960601,
+    "cap_step3_matched_auroc": 0.8987501158876807,
+    "matched_n": 2908
+   }
+  },
+  "syn_stripped": {
+   "word count": {
+    "n": 9462,
+    "auroc": 0.9445190900308711,
+    "cap_step3_matched_auroc": 0.6010725489923032,
+    "matched_n": 2836
+   },
+   "blank-line flag": {
+    "n": 9462,
+    "auroc": 0.5009599232061435,
+    "cap_step3_matched_auroc": 0.5021156558533145,
+    "matched_n": 2836
+   },
+   "Fast-DetectGPT (GPT-2)": {
+    "n": 9462,
+    "auroc": 0.6442995948426109,
+    "cap_step3_matched_auroc": 0.7756778155530049,
+    "matched_n": 2836
+   },
+   "Binoculars (GPT-2)": {
+    "n": 9462,
+    "auroc": 0.6940970388091333,
+    "cap_step3_matched_auroc": 0.7453285483238873,
+    "matched_n": 2836
+   },
+   "SynDet-Lite 15 (trained on released)": {
+    "n": 9462,
+    "auroc": 0.975081064336383,
+    "cap_step3_matched_auroc": 0.8293117305010534,
+    "matched_n": 2836
+   },
+   "SynDet-Lite 15 (retrained on condition)": {
+    "n": 9462,
+    "auroc": 0.980943394216848,
+    "cap_step3_matched_auroc": 0.8623898655409693,
+    "matched_n": 2836
+   }
+  },
+  "hum_formatted": {
+   "word count": {
+    "n": 9462,
+    "auroc": 0.9419943741611152,
+    "cap_step3_matched_auroc": 0.5999282915412399,
+    "matched_n": 2908
+   },
+   "blank-line flag": {
+    "n": 9462,
+    "auroc": 0.48308407282091653,
+    "cap_step3_matched_auroc": 0.4948418156808803,
+    "matched_n": 2908
+   },
+   "Fast-DetectGPT (GPT-2)": {
+    "n": 9462,
+    "auroc": 0.6067465424295801,
+    "cap_step3_matched_auroc": 0.6773961315273145,
+    "matched_n": 2908
+   },
+   "Binoculars (GPT-2)": {
+    "n": 9462,
+    "auroc": 0.66626465916721,
+    "cap_step3_matched_auroc": 0.6809474976775163,
+    "matched_n": 2908
+   },
+   "SynDet-Lite 15 (trained on released)": {
+    "n": 9462,
+    "auroc": 0.9778831291230412,
+    "cap_step3_matched_auroc": 0.8490846765267375,
+    "matched_n": 2908
+   },
+   "SynDet-Lite 15 (retrained on condition)": {
+    "n": 9462,
+    "auroc": 0.980330638704711,
+    "cap_step3_matched_auroc": 0.8578346694315733,
+    "matched_n": 2908
+   }
+  },
+  "swapped": {
+   "word count": {
+    "n": 9462,
+    "auroc": 0.9445190900308711,
+    "cap_step3_matched_auroc": 0.6010725489923032,
+    "matched_n": 2836
+   },
+   "blank-line flag": {
+    "n": 9462,
+    "auroc": 0.008042076180647771,
+    "cap_step3_matched_auroc": 0.01622002820874469,
+    "matched_n": 2836
+   },
+   "Fast-DetectGPT (GPT-2)": {
+    "n": 9462,
+    "auroc": 0.6113733224288233,
+    "cap_step3_matched_auroc": 0.7374686928688373,
+    "matched_n": 2836
+   },
+   "Binoculars (GPT-2)": {
+    "n": 9462,
+    "auroc": 0.6757593330210636,
+    "cap_step3_matched_auroc": 0.7163519209996001,
+    "matched_n": 2836
+   },
+   "SynDet-Lite 15 (trained on released)": {
+    "n": 9462,
+    "auroc": 0.9656650017573665,
+    "cap_step3_matched_auroc": 0.7639387603669127,
+    "matched_n": 2836
+   },
+   "SynDet-Lite 15 (retrained on condition)": {
+    "n": 9462,
+    "auroc": 0.9774901407320842,
+    "cap_step3_matched_auroc": 0.8298642677960775,
+    "matched_n": 2836
+   }
+  }
+ }
+}
